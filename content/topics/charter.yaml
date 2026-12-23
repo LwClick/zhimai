@@ -1,7 +1,7 @@
 id: charter
 title: 党章的演变
 category: 党史
-summary: 几名党员可以成立支部？哪一部党章首次增写总纲？从二大读到十大，看看党章改了什么。
+summary: 几名党员可以成立支部？哪一部党章首次增写总纲？从二大读到十二大，看看党章改了什么。
 view: timeline
 theme: book
 order: 2
@@ -70,4 +70,20 @@ items:
     quiz:
       q: 十大党章把「接班人」一词全部删掉了吗？
       a: 没有。删去的是指定林彪为接班人的段落，总纲仍然提到培养接班人。
+    explore: congress
+  - ref: cpc-11
+    label: 同级党委选举
+    focus: 十一大党章规定由谁选举纪委？
+    time: {start: "1977-08-18"}
+    quiz:
+      q: 按十一大党章的规定，县纪委由谁选举产生？
+      a: 由县委选举产生。第十三条规定各级纪委由同级党委选举。
+    explore: congress
+  - ref: cpc-12
+    label: 大会选举
+    focus: 十二大党章把选举中央纪委的职权交给谁？
+    time: {start: "1982-09-06"}
+    quiz:
+      q: 按十二大党章，中央纪委和中央纪委书记分别由谁选举？
+      a: 党的全国代表大会选举中央纪委。中央纪委全体会议选举书记，报中央委员会批准。
     explore: congress

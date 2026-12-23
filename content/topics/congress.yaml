@@ -1,7 +1,7 @@
 id: congress
-title: 从一大到十大
+title: 从一大到十二大
 category: 党史
-summary: 一大为什么转到嘉兴南湖？九大和十大又留下了哪些历史教训？沿时间轴读十次大会。
+summary: 一大为什么转到嘉兴南湖？十一大和十一届三中全会有什么区别？沿时间轴读十二次大会。
 view: timeline
 theme: lake
 order: 1
@@ -34,4 +34,10 @@ items:
     explore: charter
   - ref: cpc-10
     label: 中共十大
+    explore: charter
+  - ref: cpc-11
+    label: 中共十一大
+    explore: charter
+  - ref: cpc-12
+    label: 中共十二大
     explore: charter
