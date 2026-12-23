@@ -17,11 +17,12 @@ const next = info.entries[i + 1],
   prev = info.entries[i - 1]
 const related = catalog.find((c) => c.id === e.explore)
 const dest = related?.entries.find((r) => r.id === e.id)
+const titleBreak = e.title.indexOf('：') + 1
 const caption =
   e.time?.caption ??
   e.time?.start
     .split('-')
-    .map((v, j) => v + [' 年 ', ' 月 ', ' 日'][j])
+    .map((v, j) => Number(v) + [' 年 ', ' 月 ', ' 日'][j])
     .join('')
 ---
 
@@ -52,16 +53,19 @@ const caption =
       <article>
         <div class="eyebrow flex items-center gap-3">
           <i />
-          {caption ?? '自拟案例 · 第 ' + (i + 1) + ' 节'}
+          {caption ?? '案例练习 · 第 ' + (i + 1) + ' 节'}
           {e.place && '　/　' + e.place}
         </div>
-        <h1>{e.title}</h1>
+        <h1>
+          {e.title.slice(0, titleBreak)}
+          <span>{e.title.slice(titleBreak)}</span>
+        </h1>
         {e.summary && <p class="lead">{e.summary}</p>}
         <div class="prose" set:html={e.html} />
         {related && dest && (
           <a class="related flex items-center gap-3" href={dest.url}>
             <BookOpen size={19} />
-            <span>换个角度读　·　{related.title}</span>
+            <span>相关专题 · {related.title}</span>
             <ArrowRight size={18} />
           </a>
         )}

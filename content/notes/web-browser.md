@@ -1,21 +1,21 @@
 ---
 id: web-browser
-title: 第一款浏览器也能写网页吗？
-summary: 到 1990 年底，第一台 Web 服务器与浏览器已在 CERN 运转，浏览与编辑在同一个程序里完成。
+title: 第一款浏览器也能写网页
+summary: 1990 年 12 月，伯纳斯-李在一台 NeXT 电脑上开发了 WorldWideWeb。用它打开网页后，还能直接修改内容、添加链接。
 time: {start: "1990-12"}
 sources:
   - {label: CERN · A short history of the Web, url: "https://home.cern/science/computing/the-birth-of-the-web/short-history-web/"}
   - {label: CERN · 浏览器复原项目, url: "https://worldwideweb.cern.ch/"}
 quiz:
-  q: 最初的 WorldWideWeb 浏览器除了阅读还有什么功能？
-  a: 编辑网页内容并创建链接。
+  q: WorldWideWeb 和今天常用的浏览器有什么不同？
+  a: 它把浏览和编辑放在同一个程序里，写网页的人可以在浏览器里直接创建链接。
 ---
-## 同一个窗口里的读与写
+## 办公室里那台不能关的电脑
 
-伯纳斯-李在 NeXT 计算机上开发了 WorldWideWeb。它既能显示文档，也能修改页面、建立链接。浏览和写作曾经如此接近。
+这台 NeXT 电脑还承担了另一份工作。它是世界上第一台 Web 服务器。别人打开网页时，正是这台电脑在响应请求。
 
-## 一台不能关的机器
+它就放在伯纳斯-李的办公室里。为了防止有人顺手关机，他特意用红笔写了张提醒，贴在机器上，告诉大家这是一台服务器，千万别关。
 
-第一台服务器就放在办公室。为了避免有人误把它关掉，机器上贴了醒目的手写提醒。可以想象，关掉一台桌面电脑，就可能让别处的读者打不开网页。
+## 试试当年的浏览器
 
-在下方资料中打开 CERN 的复原项目，试试早期浏览器怎样创建一条链接。
+CERN 的团队在网页里复原了当年的操作界面。打开 [WorldWideWeb 复原项目](https://worldwideweb.cern.ch/)，可以看到用户当时怎样编辑文档、创建链接。

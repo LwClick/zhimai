@@ -14,13 +14,13 @@ export const base = import.meta.env.BASE_URL.replace(/\/?$/, '/')
 export const catalog = library.map((t) => ({
   ...t,
   art: base + t.theme + '.webp',
-  entries: t.entries.map(({ id, title, summary, version, label, time }) => ({
+  entries: t.entries.map(({ id, title, summary, label, time }) => ({
     id,
     label,
     title,
     summary,
     year: time?.start.slice(0, 4),
-    key: t.id + '/' + id + '/' + version,
+    key: t.id + '/' + id,
     url: base + 'read/' + t.id + '/' + id + '/',
   })),
 }))

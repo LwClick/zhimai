@@ -1,7 +1,7 @@
 id: congress
-title: 从一大到三大
+title: 从一大到六大
 category: 党史
-summary: 从上海到广州，沿三次会议读懂党的创立、第一部党章与国共合作的起点。
+summary: 一大为什么转到嘉兴南湖开会？七年后，六大的代表又为何远赴莫斯科？
 view: timeline
 theme: lake
 order: 1
@@ -13,4 +13,13 @@ items:
     explore: charter
   - ref: cpc-03
     label: 中共三大
+    explore: charter
+  - ref: cpc-04
+    label: 中共四大
+    explore: charter
+  - ref: cpc-05
+    label: 中共五大
+    explore: charter
+  - ref: cpc-06
+    label: 中共六大
     explore: charter

@@ -5,18 +5,14 @@
   --line: #dedfd6;
   --quiet: #646e67;
   --red: #a34230;
-  --serif: 'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', serif;
   --accent: var(--red);
 }
 body {
   background: var(--bg);
   color: var(--ink);
   font:
-    15px/1.65 system-ui,
-    'PingFang SC',
-    'Microsoft YaHei',
+    1rem/1.65 system-ui,
     sans-serif;
-  -webkit-font-smoothing: antialiased;
 }
 a,
 button,
@@ -63,9 +59,9 @@ nav,
 h1,
 h2,
 h3 {
-  font-family: var(--serif);
-  font-weight: 700;
-  line-height: 1.32;
+  font-weight: 600;
+  line-height: 1.38;
+  text-wrap: balance;
 }
 .brand {
   font-size: 29px;
@@ -83,7 +79,7 @@ nav a {
   height: 100%;
   position: relative;
   color: var(--quiet);
-  font-size: 15px;
+  font-size: 1rem;
 }
 nav .active {
   font-weight: 600;
@@ -105,7 +101,7 @@ nav .active {
   gap: 10px;
   color: var(--quiet);
   padding: 7px 13px;
-  font-size: 13px;
+  font-size: 0.875rem;
 }
 kbd {
   margin-left: 46px;
@@ -154,7 +150,7 @@ dialog::backdrop {
   background: #eeeae1;
 }
 small {
-  font-size: 13px;
+  font-size: 0.875rem;
   color: var(--quiet);
 }
 .lake {
@@ -213,10 +209,10 @@ small {
   padding: 36px 0 36px 5%;
 }
 .eyebrow {
-  font-size: 14px;
-  letter-spacing: 0.1em;
+  font-size: 0.9375rem;
+  letter-spacing: 0.04em;
   color: var(--accent);
-  font-weight: 550;
+  font-weight: 500;
 }
 .eyebrow i {
   width: 23px;
@@ -233,9 +229,9 @@ small {
 }
 .feature p {
   color: #424f48;
-  font-size: 16px;
+  font-size: 1.125rem;
   line-height: 1.9;
-  max-width: 385px;
+  max-width: 410px;
   text-wrap: pretty;
 }
 .solid {
@@ -279,7 +275,7 @@ small {
 }
 .shelfHead span {
   color: var(--quiet);
-  font-size: 13px;
+  font-size: 0.875rem;
 }
 .shelf {
   display: grid;
@@ -320,7 +316,7 @@ small {
 }
 .cover small {
   color: var(--accent);
-  font-weight: 550;
+  font-weight: 500;
 }
 .cover h3 {
   font-size: 24px;
@@ -329,14 +325,14 @@ small {
 .cover p,
 .study p {
   color: var(--quiet);
-  font-size: 14px;
+  font-size: 1rem;
 }
 .cover p {
   flex: 1;
 }
 .meta {
   margin-top: 20px;
-  font-size: 13px;
+  font-size: 0.875rem;
   color: var(--quiet);
 }
 .meta > svg {
@@ -347,11 +343,11 @@ footer.wrap {
   border-top: 1px solid var(--line);
   padding: 23px 0 32px;
   color: var(--quiet);
-  font-size: 13px;
+  font-size: 0.875rem;
 }
 .crumb {
   margin: 27px 0 34px;
-  font-size: 13px;
+  font-size: 0.875rem;
   color: var(--quiet);
 }
 .columns {
@@ -402,7 +398,8 @@ aside h2 {
   background: currentColor;
 }
 .toc span {
-  font: 14px Georgia;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
   color: var(--quiet);
 }
 article {
@@ -411,24 +408,28 @@ article {
 }
 article h1,
 .study h1 {
-  font-size: clamp(30px, 3vw, 41px);
+  font-size: clamp(1.875rem, 3vw, 2.625rem);
   margin: 14px 0 22px;
 }
+article h1 span {
+  display: inline-block;
+  max-width: 100%;
+}
 .lead {
-  font-size: 18px;
+  font-size: 1.25rem;
   color: var(--quiet);
   line-height: 1.9;
   padding-bottom: 24px;
   border-bottom: 1px solid var(--line);
 }
 .prose {
-  font-size: 17px;
-  line-height: 2;
+  font-size: 1.1875rem;
+  line-height: 1.9;
   overflow-wrap: anywhere;
   overflow-x: auto;
 }
 .prose h2 {
-  font-size: 24px;
+  font-size: 1.625rem;
   margin: 32px 0 12px;
 }
 .prose p,
@@ -450,7 +451,7 @@ article h1,
 }
 .prose table {
   width: 100%;
-  font-size: 15px;
+  font-size: 1rem;
   text-align: left;
 }
 .prose td,
@@ -465,7 +466,7 @@ article h1,
 details,
 .flip {
   margin: 25px 0;
-  font-size: 14px;
+  font-size: 1rem;
 }
 .related {
   padding: 15px;
@@ -499,7 +500,12 @@ details a {
 }
 .recall h3 {
   margin: 12px 0;
-  font-size: 21px;
+  font-size: 1.375rem;
+}
+.recall p {
+  font-size: 1.125rem;
+  line-height: 1.8;
+  margin-bottom: 10px;
 }
 .recall button {
   border: 1px solid #0002;
@@ -507,7 +513,7 @@ details a {
   padding: 7px 15px;
   gap: 8px;
   border-radius: 7px;
-  font-size: 14px;
+  font-size: 1rem;
   margin-top: 8px;
 }
 .recall button[aria-pressed='true'] {
@@ -532,7 +538,7 @@ details a {
 .record strong {
   display: block;
   margin-top: 6px;
-  font-size: 17px;
+  font-size: 1.125rem;
 }
 .record > small {
   flex-shrink: 0;
@@ -567,7 +573,7 @@ details a {
     grid-template-columns: 30% minmax(0, 1fr);
   }
   .toc a {
-    font-size: 14px;
+    font-size: 0.9375rem;
     gap: 8px;
   }
 }
@@ -588,7 +594,7 @@ details a {
     margin-left: 4px;
   }
   nav a {
-    font-size: 13px;
+    font-size: 0.875rem;
   }
   .search {
     border: none;
@@ -615,7 +621,7 @@ details a {
     margin: 12px 0 6px;
   }
   .feature p {
-    font-size: 14px;
+    font-size: 0.9375rem;
     max-width: 360px;
   }
   .feature img,
@@ -635,11 +641,13 @@ details a {
     background: linear-gradient(to bottom, var(--tint), transparent 46%);
   }
   .eyebrow {
-    font-size: 12px;
+    flex-wrap: wrap;
+    gap: 5px;
+    font-size: 0.875rem;
   }
   .solid {
     margin-top: 17px;
-    font-size: 14px;
+    font-size: 1rem;
     padding: 9px 15px;
   }
   .switch {
@@ -671,6 +679,7 @@ details a {
     display: block;
   }
   .crumb {
+    font-size: 0.8125rem;
     margin: 17px 0;
     flex-wrap: wrap;
   }
@@ -682,44 +691,52 @@ details a {
   }
   .toc {
     padding: 0;
-    display: flex;
-    overflow: auto;
     gap: 7px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .toc:has(> :only-child) {
+    grid-template-columns: 1fr;
+  }
+  .toc:has(> :nth-child(2):last-child) {
+    grid-template-columns: 1fr 1fr;
   }
   .toc a {
     display: block;
     text-align: center;
-    flex: 1;
-    white-space: nowrap;
+    overflow-wrap: anywhere;
     border: 1px solid var(--line);
     padding: 8px 5px;
-    font-size: 13px;
+    font-size: 0.875rem;
+  }
+  .timeline a:before {
+    display: none;
   }
   .toc a[aria-current] {
     border-color: var(--accent);
   }
   .toc span {
     display: block;
-    font-size: 12px;
+    font-size: 0.875rem;
     margin-bottom: 3px;
   }
   article {
     margin-top: 30px;
   }
   .prose {
-    font-size: 16px;
+    font-size: 1.125rem;
   }
   .lead {
-    font-size: 16px;
+    font-size: 1.125rem;
   }
   .prose h2 {
-    font-size: 21px;
+    font-size: 1.375rem;
   }
   .recall {
     padding: 18px;
   }
   .flip {
-    font-size: 13px;
+    font-size: 0.875rem;
   }
 }
 @media (max-width: 390px) {

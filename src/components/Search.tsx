@@ -72,7 +72,7 @@ export default function Search({ catalog }: { catalog: Catalog }) {
               </div>
             </a>
           ))}
-          {!hits.length && <p>没有找到相关内容，试试其他关键词。</p>}
+          {!hits.length && <p>没有匹配的笔记，换个关键词试试。</p>}
         </div>
       </dialog>
     </>

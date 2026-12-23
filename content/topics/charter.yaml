@@ -1,7 +1,7 @@
 id: charter
 title: 早期党章的演变
 category: 党史
-summary: 对照两份文件，看看入党手续发生了什么变化。
+summary: 谁可以入党？几名党员可以成立一个支部？翻开早期党章，看看这些规定是怎么变的。
 view: timeline
 theme: book
 order: 2
@@ -10,13 +10,32 @@ items:
     label: 第一部党章
     focus: 第一部党章
     quiz:
-      q: 1922 年党章第四条怎样规定小组的人数和组长选举？
-      a: 条文规定三至五名党员可成立一组，由组员推选组长。
+      q: 按 1922 年的党章，一个小组有几名党员？组长由谁选？
+      a: 一个小组三至五人，组长由组员推选。
     explore: congress
   - ref: cpc-03
     label: 第一次修正
     focus: 第一次修正
     quiz:
-      q: 三大修正章程时，入党手续有何新规定？
-      a: 首次规定新党员候补期。当时劳动者三个月，非劳动者六个月。
+      q: 三大修正党章时，给新党员规定了多长的候补期？
+      a: 当时规定，劳动者三个月，非劳动者六个月。
+    explore: congress
+  - ref: cpc-04
+    label: 支部的设立
+    focus: 支部成为基层单位
+    explore: congress
+  - ref: cpc-05
+    label: 会后修订
+    focus: 五大闭幕后的党章修订
+    time: {start: "1927-06-01"}
+    quiz:
+      q: 五大后的党章修正案由谁通过？
+      a: 中央政治局在 1927 年 6 月 1 日的会议上通过了修正案。
+    explore: congress
+  - ref: cpc-06
+    label: 党员条件
+    focus: 六大党章中的党员条件
+    quiz:
+      q: 六大党章对党员参加组织生活有什么要求？
+      a: 党员要参加党的一个组织，并在其中积极工作。
     explore: congress

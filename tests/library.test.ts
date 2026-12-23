@@ -40,3 +40,12 @@ test('正文不执行嵌入 HTML', () => {
   )
   assert.ok(!data[0].entries[0].html.includes('<script>'))
 })
+
+test('大会闭幕和会后修订分属两条时间线', () => {
+  const lib = compile(notes, topics)
+  const find = (topic: string) =>
+    lib.find((t) => t.id === topic)?.entries.find((e) => e.id === 'cpc-05')
+  assert.equal(find('congress')?.time?.end, '1927-05-09')
+  assert.equal(find('charter')?.time?.start, '1927-06-01')
+  assert.equal(find('charter')?.place, undefined)
+})

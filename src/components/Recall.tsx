@@ -8,10 +8,10 @@ export default function Recall({ id, quiz }: { id: string; quiz?: { q: string; a
   return (
     <div className="recall">
       <div className="flex justify-between">
-        <small>{quiz ? '合卷自测' : '阅读进度'}</small>
+        <small>{quiz ? '课后自测' : '阅读进度'}</small>
         <small role="status">
           {error
-            ? '存储不可用'
+            ? '浏览器未能保存进度'
             : state === 'done'
               ? '已掌握'
               : state === 'review'

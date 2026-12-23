@@ -11,6 +11,10 @@ const date = str.regex(/^\d{4}(?:-\d{2}(?:-\d{2})?)?$/).refine((v) => {
   return !Number.isNaN(+d) && d.toISOString().startsWith(full)
 }, '无效日期')
 const quiz = z.strictObject({ q: str, a: str })
+const time = z
+  .strictObject({ start: date, end: date.optional(), caption: str.optional() })
+  .refine((t) => !t.end || t.end.padEnd(10, '9') >= t.start, '时间区间倒置')
+
 const note = z
   .strictObject({
     id,
@@ -18,10 +22,7 @@ const note = z
     summary: str,
     quiz: quiz.optional(),
     original: z.boolean().optional(),
-    time: z
-      .strictObject({ start: date, end: date.optional(), caption: str.optional() })
-      .refine((t) => !t.end || t.end.padEnd(10, '9') >= t.start, '时间区间倒置')
-      .optional(),
+    time: time.optional(),
     place: str.optional(),
     sources: z
       .array(z.strictObject({ label: str, url: z.url({ protocol: /^https?$/ }) }))
@@ -43,6 +44,7 @@ const topic = z.strictObject({
         label: str,
         explore: id.optional(),
         focus: str.optional(),
+        time: time.optional(),
         quiz: quiz.optional(),
       }),
     )
@@ -105,6 +107,9 @@ export function compile(notes: Files, topics: Files) {
         .slice(0, 12)
       return {
         ...meta,
+        // A section may cover a later event in a different place from the main article.
+        time: item.time ?? meta.time,
+        place: item.time ? undefined : meta.place,
         title: item.focus || meta.title,
         summary: item.focus ? '' : meta.summary,
         version,

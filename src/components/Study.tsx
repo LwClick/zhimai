@@ -39,7 +39,7 @@ export default function Study({ catalog }: { catalog: Catalog }) {
         <div className="empty">
           <h2>{review ? '暂时没有待复习的内容' : '从一篇笔记开始'}</h2>
           <a className="solid" href={catalog[0].entries[0].url}>
-            阅读{catalog[0].title} →
+            阅读《{catalog[0].title}》 →
           </a>
         </div>
       )}
