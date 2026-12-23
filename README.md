@@ -2,7 +2,7 @@
 
 [在线阅读](https://lwclick.github.io/zhimai/) · [添加笔记与专题](CONTRIBUTING.md) · [当前进度](docs/STATUS.md) · [协作约定](AGENTS.md)
 
-同一份 Markdown 笔记可以有几种读法。按年份读中共一大到六大，或只看每次党章修订改了哪些条文。两个专题共用原文，各自保留自测题和学习记录。
+同一份 Markdown 笔记可以有几种读法。按年份读中共一大到八大，或只看每次党章修订改了哪些条文。两个专题共用原文，各自保留自测题和学习记录。
 
 ![知脉专题插图，湖上的船与远山](public/lake.webp)
 
@@ -10,12 +10,12 @@
 
 | 专题 | 适合带着什么问题读 |
 | --- | --- |
-| [从一大到六大](https://lwclick.github.io/zhimai/read/congress/cpc-01/) | 第一个纲领和第一部党章分别在哪次大会通过？ |
-| [早期党章的演变](https://lwclick.github.io/zhimai/read/charter/cpc-02/) | 第一次修正对入党手续做了什么调整？ |
+| [从一大到八大](https://lwclick.github.io/zhimai/read/congress/cpc-01/) | 为什么 1956 年和 1958 年的会议都叫八大？ |
+| [党章的演变](https://lwclick.github.io/zhimai/read/charter/cpc-02/) | 哪一部党章首次增写总纲？ |
 | [项目范围管理](https://lwclick.github.io/zhimai/read/scope/scope-boundary/) | 用一次灰度升级，练习区分范围、交付和验收。自拟练习，非官方考题。 |
 | [万维网的诞生](https://lwclick.github.io/zhimai/read/web/web-proposal/) | 第一款浏览器能写网页吗？ |
 
-阅读页右上角可以切换小号、标准、大号和特大四档字号，选择保存在当前浏览器中。
+手机上，超过六节的专题会收起目录，点「目录」可展开跳转。阅读页右上角可以切换小号、标准、大号和特大四档字号，选择保存在当前浏览器中。
 
 按 ⌘ K 或 Ctrl K 搜专题、标题、摘要和年份。阅读完一节，先回想，再展开答案。标成「待复习」的内容会出现在「我的学习」。记录按专题和笔记保存在当前浏览器。修改文字不会清空进度，换设备或清理站点存储后需重新标记。
 

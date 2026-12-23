@@ -378,6 +378,9 @@ aside h2 {
   padding: 23px 24px 6px;
   font-size: 23px;
 }
+.toc-toggle {
+  display: none;
+}
 .toc {
   padding: 10px 12px 20px;
 }
@@ -710,6 +713,31 @@ details a {
     border: none;
     background: none;
     border-radius: 0;
+    overflow: visible;
+  }
+  .toc-toggle[aria-expanded] {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--tint) 46%, white);
+    color: var(--accent);
+    font-size: 0.9375rem;
+  }
+  .toc-toggle span {
+    margin-left: auto;
+  }
+  .toc-toggle[aria-expanded='true'] {
+    margin-bottom: 7px;
+  }
+  .toc-toggle[aria-expanded='true'] svg {
+    transform: rotate(180deg);
+  }
+  .toc-toggle[aria-expanded='false'] ~ .toc {
+    display: none;
   }
   .toc {
     padding: 0;

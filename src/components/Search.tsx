@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Search as Glass, X, ArrowUpRight } from 'lucide-react'
 import type { Catalog } from '../lib/data'
+import { searchCatalog } from '../lib/search'
 export default function Search({ catalog }: { catalog: Catalog }) {
   const dialog = useRef<HTMLDialogElement>(null),
     field = useRef<HTMLInputElement>(null)
@@ -20,16 +21,7 @@ export default function Search({ catalog }: { catalog: Catalog }) {
     document.addEventListener('keydown', key)
     return () => document.removeEventListener('keydown', key)
   }, [])
-  const hits = catalog.flatMap((t) =>
-    t.entries
-      .filter((e) =>
-        [t.title, t.category, e.label, e.title, e.summary, e.year]
-          .join(' ')
-          .toLowerCase()
-          .includes(query.trim().toLowerCase()),
-      )
-      .map((e) => ({ ...e, topic: t.title })),
-  )
+  const hits = searchCatalog(catalog, query)
   return (
     <>
       <button className="search" onClick={open} aria-label="搜索知识">
@@ -53,7 +45,8 @@ export default function Search({ catalog }: { catalog: Catalog }) {
             placeholder="搜索专题、标题、摘要或年份"
             aria-label="搜索关键词"
             onKeyDown={(e) => {
-              if (e.key === 'Enter' && hits.length) location.href = hits[0].url
+              if (e.key === 'Enter' && !e.nativeEvent.isComposing && hits.length)
+                location.href = hits[0].url
             }}
           />
           <button aria-label="关闭" onClick={() => dialog.current?.close()}>

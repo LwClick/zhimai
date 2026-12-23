@@ -1,7 +1,7 @@
 id: congress
-title: 从一大到六大
+title: 从一大到八大
 category: 党史
-summary: 一大为什么转到嘉兴南湖开会？七年后，六大的代表又为何远赴莫斯科？
+summary: 从嘉兴南湖到北京政协礼堂，沿着时间轴读八次大会，看看代表们讨论了哪些问题。
 view: timeline
 theme: lake
 order: 1
@@ -22,4 +22,10 @@ items:
     explore: charter
   - ref: cpc-06
     label: 中共六大
+    explore: charter
+  - ref: cpc-07
+    label: 中共七大
+    explore: charter
+  - ref: cpc-08
+    label: 中共八大
     explore: charter

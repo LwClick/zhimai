@@ -3,7 +3,14 @@ import Layout from '../../../components/Layout.astro'
 import ReadingSize from '../../../components/ReadingSize.astro'
 import Recall from '../../../components/Recall'
 import { library, catalog, base } from '../../../lib/data'
-import { ChevronRight, ArrowRight, ArrowLeft, ArrowUpRight, BookOpen } from 'lucide-react'
+import {
+  ChevronDown,
+  ChevronRight,
+  ArrowRight,
+  ArrowLeft,
+  ArrowUpRight,
+  BookOpen,
+} from 'lucide-react'
 export function getStaticPaths() {
   return library.flatMap((t) =>
     t.entries.map((entry, i) => ({
@@ -47,7 +54,28 @@ const caption =
           <img src={info.art} alt="" />
         </div>
         <h2>{t.title}</h2>
-        <div class:list={['toc', { timeline: t.view === 'timeline' }]}>
+        {info.entries.length > 6 && (
+          <button class="toc-toggle" aria-controls="topic-entries">
+            目录
+            <span>
+              {e.label} · {i + 1} / {info.entries.length}
+            </span>
+            <ChevronDown size={17} />
+          </button>
+        )}
+        <script is:inline>
+          const toggle = document.querySelector('.toc-toggle')
+          if (toggle) {
+            toggle.setAttribute('aria-expanded', 'false')
+            toggle.addEventListener('click', () => {
+              toggle.setAttribute(
+                'aria-expanded',
+                String(toggle.getAttribute('aria-expanded') !== 'true'),
+              )
+            })
+          }
+        </script>
+        <div id="topic-entries" class:list={['toc', { timeline: t.view === 'timeline' }]}>
           {info.entries.map((n, j) => (
             <a href={n.url} aria-current={j === i ? 'page' : undefined}>
               <span>{n.year || String(j + 1).padStart(2, '0')}</span>

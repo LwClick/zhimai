@@ -1,7 +1,7 @@
 id: charter
-title: 早期党章的演变
+title: 党章的演变
 category: 党史
-summary: 谁可以入党？几名党员可以成立一个支部？翻开早期党章，看看这些规定是怎么变的。
+summary: 几名党员可以成立支部？哪一部党章首次增写总纲？从二大读到八大，看看党章改了什么。
 view: timeline
 theme: book
 order: 2
@@ -38,4 +38,20 @@ items:
     quiz:
       q: 六大党章对党员参加组织生活有什么要求？
       a: 党员要参加党的一个组织，并在其中积极工作。
+    explore: congress
+  - ref: cpc-07
+    label: 增写总纲
+    focus: 七大党章首次增写总纲
+    time: {start: "1945-06-11"}
+    quiz:
+      q: 七大党章把毛泽东思想写在了什么位置？
+      a: 写在第一章「党员」之前新增加的总纲里。七大把毛泽东思想确立为全党的指导思想。
+    explore: congress
+  - ref: cpc-08
+    label: 大会任期
+    focus: 八大党章中的任期和开会次数
+    time: {start: "1956-09-26"}
+    quiz:
+      q: 八大党章第三十一条中的「五年」和「每年一次」分别指什么？
+      a: 全国代表大会每届任期五年，通常每年开一次会。特殊情况下，中央委员会可以决定延期或提前召开。
     explore: congress

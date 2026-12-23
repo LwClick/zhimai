@@ -49,3 +49,25 @@ test('大会闭幕和会后修订分属两条时间线', () => {
   assert.equal(find('charter')?.time?.start, '1927-06-01')
   assert.equal(find('charter')?.place, undefined)
 })
+
+test('七大和八大的党章页按通过日展示，保留原文和各自的自测', () => {
+  const lib = compile(notes, topics)
+  for (const [id, start, end, adopted] of [
+    ['cpc-07', '1945-04-23', '1945-06-11', '1945-06-11'],
+    ['cpc-08', '1956-09-15', '1956-09-27', '1956-09-26'],
+  ]) {
+    const find = (topic: string) =>
+      lib.find((t) => t.id === topic)?.entries.find((e) => e.id === id)
+    const congress = find('congress')
+    const charter = find('charter')
+    assert.ok(congress && charter)
+    assert.equal(congress.time?.start, start)
+    assert.equal(congress.time?.end, end)
+    assert.deepEqual(charter.time, { start: adopted })
+    assert.equal(congress.explore, 'charter')
+    assert.equal(charter.explore, 'congress')
+    assert.ok(congress.html.includes(charter.html.trim()))
+    assert.ok(congress.quiz && charter.quiz)
+    assert.notEqual(congress.quiz.q, charter.quiz.q)
+  }
+})
