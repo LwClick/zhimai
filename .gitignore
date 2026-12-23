@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+.env*
+*.local
+*.log
+coverage/
+private/
+raw/
+drafts/
+test-results/

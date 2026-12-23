@@ -1,0 +1,57 @@
+---
+import { catalog, base } from '../lib/data'
+import '../styles/global.css'
+import Search from './Search'
+const { title, learning = false } = Astro.props
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="以时间轴和章节探索党史、科技与项目管理，阅读原始资料，练习主动回忆。"
+    />
+    <title>{title} · 知脉</title>
+    <link rel="icon" href={base + 'mark.svg'} type="image/svg+xml" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a href={base} class="brand">
+          <img width="36" height="36" alt="" src={base + 'mark.svg'} />
+          知脉
+        </a>
+        <nav>
+          <a href={base} class:list={{ active: !learning }}>
+            专题书架
+          </a>
+          <a href={base + 'study/'} class:list={{ active: learning }}>
+            我的学习
+          </a>
+        </nav>
+        <Search catalog={catalog} client:load />
+        <a
+          class="repo"
+          href="https://github.com/LwClick/zhimai"
+          target="_blank"
+          rel="noopener"
+          aria-label="GitHub 仓库"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 .7a11.6 11.6 0 00-3.67 22.61c.58.1.79-.25.79-.56v-2.17c-3.22.7-3.9-1.37-3.9-1.37-.53-1.35-1.29-1.7-1.29-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.78 1.19 1.78 1.19 1.04 1.77 2.72 1.26 3.39.96.1-.75.4-1.26.74-1.55-2.57-.29-5.28-1.29-5.28-5.73 0-1.27.45-2.3 1.19-3.12-.12-.3-.52-1.48.11-3.08 0 0 .97-.31 3.19 1.19A11 11 0 0112 6.27c.99 0 1.98.13 2.9.39 2.22-1.5 3.19-1.19 3.19-1.19.63 1.6.23 2.78.11 3.08a4.5 4.5 0 011.19 3.12c0 4.45-2.71 5.43-5.3 5.72.42.36.79 1.07.79 2.16v3.2c0 .31.21.67.8.56A11.6 11.6 0 0012 .7Z" />
+          </svg>
+        </a>
+      </div>
+    </header>
+    <main class="wrap">
+      <slot />
+    </main>
+    <footer class="wrap flex justify-between">
+      <span>知脉　/　开放专题知识库</span>
+      <a href="https://github.com/LwClick/zhimai/blob/main/CONTRIBUTING.md">参与共建 ↗</a>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,16 @@
+id: congress
+title: 从一大到三大
+category: 党史
+summary: 从上海到广州，沿三次会议读懂党的创立、第一部党章与国共合作的起点。
+view: timeline
+theme: lake
+order: 1
+items:
+  - ref: cpc-01
+    label: 中共一大
+  - ref: cpc-02
+    label: 中共二大
+    explore: charter
+  - ref: cpc-03
+    label: 中共三大
+    explore: charter

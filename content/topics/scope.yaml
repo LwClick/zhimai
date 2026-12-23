@@ -1,0 +1,14 @@
+id: scope
+title: 项目范围管理
+category: 软考高项
+summary: 从一次灰度升级出发，练习划定范围、拆解工作与验收。
+view: outline
+theme: blocks
+order: 3
+items:
+  - ref: scope-boundary
+    label: 划定边界
+  - ref: scope-breakdown
+    label: 拆解工作
+  - ref: scope-check
+    label: 核对与验收

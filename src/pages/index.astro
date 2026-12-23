@@ -1,0 +1,9 @@
+---
+import Layout from '../components/Layout.astro'
+import Shelf from '../components/Shelf'
+import { catalog } from '../lib/data'
+---
+
+<Layout title="专题书架">
+  <Shelf client:load catalog={catalog} />
+</Layout>

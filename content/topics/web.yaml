@@ -1,0 +1,14 @@
+id: web
+title: 万维网的诞生
+category: 科技史
+summary: 从一份提案到开放共享，回到万维网最初的四年。
+view: timeline
+theme: globe
+order: 4
+items:
+  - ref: web-proposal
+    label: 最初的提案
+  - ref: web-browser
+    label: 浏览与编辑
+  - ref: web-open
+    label: 开放软件

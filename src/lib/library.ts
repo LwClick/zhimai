@@ -1,0 +1,122 @@
+import { parse } from 'yaml'
+import { z } from 'zod'
+import MarkdownIt from 'markdown-it'
+import { createHash } from 'node:crypto'
+
+const str = z.string().trim().min(1)
+const id = str.regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
+const date = str.regex(/^\d{4}(?:-\d{2}(?:-\d{2})?)?$/).refine((v) => {
+  const full = (v + '-01-01').slice(0, 10)
+  const d = new Date(full)
+  return !Number.isNaN(+d) && d.toISOString().startsWith(full)
+}, '无效日期')
+const quiz = z.strictObject({ q: str, a: str })
+const note = z
+  .strictObject({
+    id,
+    title: str,
+    summary: str,
+    quiz: quiz.optional(),
+    original: z.boolean().optional(),
+    time: z
+      .strictObject({ start: date, end: date.optional(), caption: str.optional() })
+      .refine((t) => !t.end || t.end.padEnd(10, '9') >= t.start, '时间区间倒置')
+      .optional(),
+    place: str.optional(),
+    sources: z
+      .array(z.strictObject({ label: str, url: z.url({ protocol: /^https?$/ }) }))
+      .default([]),
+  })
+  .refine((n) => n.original || n.sources.length, '请提供出处或明确标记原创')
+const topic = z.strictObject({
+  id,
+  title: str,
+  category: str,
+  summary: str,
+  order: z.number(),
+  view: z.enum(['timeline', 'outline']),
+  theme: z.enum(['lake', 'book', 'blocks', 'globe']).default('book'),
+  items: z
+    .array(
+      z.strictObject({
+        ref: id,
+        label: str,
+        explore: id.optional(),
+        focus: str.optional(),
+        quiz: quiz.optional(),
+      }),
+    )
+    .min(1),
+})
+const md = new MarkdownIt({ html: false }).disable('image')
+// Use Markdown tokens so fenced examples containing "##" do not split a note.
+function sectionText(body: string, focus: string) {
+  const tokens = md.parse(body, {})
+  const headings = tokens.flatMap((token, i) =>
+    token.type === 'heading_open' && token.level === 0 && token.tag === 'h2' && token.map
+      ? [{ title: tokens[i + 1].content, start: token.map[0], end: token.map[1] }]
+      : [],
+  )
+  const index = headings.findIndex((h) => h.title === focus)
+  if (index === -1) throw Error('不存在的段落 ' + focus)
+  if (headings.some((h, i) => i !== index && h.title === focus)) throw Error('段落重名 ' + focus)
+  const text = body
+    .split(/\r?\n/)
+    .slice(headings[index].end, headings[index + 1]?.start)
+    .join('\n')
+    .trim()
+  if (!text) throw Error('空段落 ' + focus)
+  return text
+}
+
+function unique(entries: { id: string }[]) {
+  if (new Set(entries.map((x) => x.id)).size !== entries.length) throw Error('重复 ID')
+}
+function extract(file: string, raw: string) {
+  const parts = /^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/.exec(raw)
+  if (!parts || !parts[2].trim()) throw Error(file + ' 缺少元数据或正文')
+  const meta = note.parse(parse(parts[1]))
+  return { ...meta, body: parts[2] }
+}
+type Files = Record<string, string>
+export function compile(notes: Files, topics: Files) {
+  const pages = Object.entries(notes).map(([f, s]) => extract(f, s))
+  const routes = Object.values(topics)
+    .map((s) => topic.parse(parse(s)))
+    .sort((a, b) => a.order - b.order)
+  unique(pages)
+  unique(routes)
+  const index = new Map(pages.map((p) => [p.id, p]))
+  return routes.map(({ items, ...t }) => {
+    unique(items.map((i) => ({ id: i.ref })))
+    const entries = items.map((item) => {
+      const page = index.get(item.ref)
+      if (!page) throw Error(t.id + ' 不存在的引用 ' + item.ref)
+      if (
+        item.explore &&
+        !routes.find((route) => route.id === item.explore)?.items.some((i) => i.ref === item.ref)
+      )
+        throw Error('专题缺少目标页 ' + item.explore + '/' + item.ref)
+      const { body, ...meta } = page
+      const text = item.focus ? sectionText(body, item.focus) : body
+      const version = createHash('sha256')
+        .update(JSON.stringify([page, item]))
+        .digest('hex')
+        .slice(0, 12)
+      return {
+        ...meta,
+        title: item.focus || meta.title,
+        summary: item.focus ? '' : meta.summary,
+        version,
+        label: item.label,
+        explore: item.explore,
+        quiz: item.quiz || meta.quiz,
+        html: md.render(text),
+      }
+    })
+    if (t.view === 'timeline')
+      entries.sort((a, b) => (a.time?.start ?? 'z').localeCompare(b.time?.start ?? 'z'))
+    return { ...t, entries }
+  })
+}
+export type Topic = ReturnType<typeof compile>[number]

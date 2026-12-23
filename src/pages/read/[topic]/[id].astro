@@ -1,0 +1,100 @@
+---
+import Layout from '../../../components/Layout.astro'
+import Recall from '../../../components/Recall'
+import { library, catalog, base } from '../../../lib/data'
+import { ChevronRight, ArrowRight, ArrowLeft, ArrowUpRight, BookOpen } from 'lucide-react'
+export function getStaticPaths() {
+  return library.flatMap((t) =>
+    t.entries.map((entry, i) => ({
+      params: { topic: t.id, id: entry.id },
+      props: { t, entry, i },
+    })),
+  )
+}
+const { t, entry: e, i } = Astro.props
+const info = catalog.find((c) => c.id === t.id)!
+const next = info.entries[i + 1],
+  prev = info.entries[i - 1]
+const related = catalog.find((c) => c.id === e.explore)
+const dest = related?.entries.find((r) => r.id === e.id)
+const caption =
+  e.time?.caption ??
+  e.time?.start
+    .split('-')
+    .map((v, j) => v + [' 年 ', ' 月 ', ' 日'][j])
+    .join('')
+---
+
+<Layout title={e.title}>
+  <div class={'read ' + t.theme}>
+    <div class="crumb flex items-center gap-2">
+      <a href={base}>专题书架</a>
+      <ChevronRight size={14} />
+      <a href={info.entries[0].url}>{t.title}</a>
+      <ChevronRight size={14} />
+      {e.label}
+    </div>
+    <div class="columns">
+      <aside>
+        <div class="mini">
+          <img src={info.art} alt="" />
+        </div>
+        <h2>{t.title}</h2>
+        <div class:list={['toc', { timeline: t.view === 'timeline' }]}>
+          {info.entries.map((n, j) => (
+            <a href={n.url} aria-current={j === i ? 'page' : undefined}>
+              <span>{n.year || String(j + 1).padStart(2, '0')}</span>
+              {n.label}
+            </a>
+          ))}
+        </div>
+      </aside>
+      <article>
+        <div class="eyebrow flex items-center gap-3">
+          <i />
+          {caption ?? '自拟案例 · 第 ' + (i + 1) + ' 节'}
+          {e.place && '　/　' + e.place}
+        </div>
+        <h1>{e.title}</h1>
+        {e.summary && <p class="lead">{e.summary}</p>}
+        <div class="prose" set:html={e.html} />
+        {related && dest && (
+          <a class="related flex items-center gap-3" href={dest.url}>
+            <BookOpen size={19} />
+            <span>换个角度读　·　{related.title}</span>
+            <ArrowRight size={18} />
+          </a>
+        )}
+        {e.sources.length > 0 && (
+          <details>
+            <summary>资料来源 · {e.sources.length}</summary>
+            {e.sources.map((s) => (
+              <a target="_blank" rel="noopener" href={s.url}>
+                {s.label}
+                <ArrowUpRight size={14} />
+              </a>
+            ))}
+          </details>
+        )}
+        <Recall client:load id={info.entries[i].key} quiz={e.quiz} />
+        <div class="flip flex items-center justify-between gap-4">
+          {prev ? (
+            <a href={prev.url}>
+              <ArrowLeft size={17} />
+              {prev.label}
+            </a>
+          ) : (
+            <a href={base}>
+              <ArrowLeft size={17} />
+              书架
+            </a>
+          )}
+          <a href={next?.url ?? base + 'study/'}>
+            {next ? '下一节 · ' + next.label : '查看学习记录'}
+            <ArrowRight size={17} />
+          </a>
+        </div>
+      </article>
+    </div>
+  </div>
+</Layout>

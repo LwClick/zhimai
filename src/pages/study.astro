@@ -1,0 +1,9 @@
+---
+import Layout from '../components/Layout.astro'
+import { catalog } from '../lib/data'
+import Study from '../components/Study'
+---
+
+<Layout title="我的学习" learning>
+  <Study client:load catalog={catalog} />
+</Layout>

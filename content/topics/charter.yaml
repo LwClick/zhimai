@@ -1,0 +1,22 @@
+id: charter
+title: 早期党章的演变
+category: 党史
+summary: 对照两份文件，看看入党手续发生了什么变化。
+view: timeline
+theme: book
+order: 2
+items:
+  - ref: cpc-02
+    label: 第一部党章
+    focus: 第一部党章
+    quiz:
+      q: 1922 年党章第四条怎样规定小组的人数和组长选举？
+      a: 条文规定三至五名党员可成立一组，由组员推选组长。
+    explore: congress
+  - ref: cpc-03
+    label: 第一次修正
+    focus: 第一次修正
+    quiz:
+      q: 三大修正章程时，入党手续有何新规定？
+      a: 首次规定新党员候补期。当时劳动者三个月，非劳动者六个月。
+    explore: congress
