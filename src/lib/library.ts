@@ -15,12 +15,34 @@ const time = z
   .strictObject({ start: date, end: date.optional(), caption: str.optional() })
   .refine((t) => !t.end || t.end.padEnd(10, '9') >= t.start, '时间区间倒置')
 
+const group = z.strictObject({ name: str, duties: z.array(str).min(1) })
+const link = z
+  .strictObject({ from: str, action: str, to: str })
+  .refine((edge) => edge.from !== edge.to, '关系两端不能相同')
+const visual = z.discriminatedUnion('type', [
+  z.strictObject({
+    type: z.literal('organization'),
+    title: str,
+    root: str,
+    groups: z.array(group).min(1),
+  }),
+  z.strictObject({ type: z.literal('relations'), title: str, links: z.array(link).min(1) }),
+  z.strictObject({
+    type: z.literal('comparison'),
+    title: str,
+    columns: z.tuple([str, str]).refine(([a, b]) => a !== b, '对比对象不能相同'),
+    rows: z.array(z.tuple([str, str, str])).min(1),
+  }),
+])
+export type Visual = z.infer<typeof visual>
+
 const note = z
   .strictObject({
     id,
     title: str,
     summary: str,
     quiz: quiz.optional(),
+    visual: visual.optional(),
     original: z.boolean().optional(),
     time: time.optional(),
     place: str.optional(),
@@ -111,6 +133,7 @@ export function compile(notes: Files, topics: Files) {
         .slice(0, 12)
       return {
         ...meta,
+        visual: item.focus ? undefined : meta.visual,
         // A section may cover a later event in a different place from the main article.
         time: item.time ?? meta.time,
         place: item.time ? undefined : meta.place,

@@ -3,6 +3,13 @@ id: scope-check
 title: 测试通过后，谁来验收？
 summary: 日志显示，暂停后平台没有再派发任务。客户看着屏幕问：“可这 20 台怎么还在升级？”
 original: true
+visual:
+  type: relations
+  title: 从测试到验收，谁把什么交给谁？
+  links:
+    - {from: 测试人员, action: 提供任务日志, to: 项目经理}
+    - {from: 项目经理, action: 提交测试结果, to: 客户代表}
+    - {from: 客户代表, action: 反馈验收意见, to: 项目经理}
 quiz:
   q: 如果双方早已约定暂停后必须自动回滚，该怎么办？
   a: 这是已有要求没有实现。团队需要修复、重新验证，再提交客户验收。

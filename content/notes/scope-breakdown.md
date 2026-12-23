@@ -3,6 +3,17 @@ id: scope-breakdown
 title: 灰度升级要交付哪些成果？
 summary: 项目计划里列了开发、测试和上线。验收前一天，运维来要操作手册，大家才发现还没人写。
 original: true
+visual:
+  type: organization
+  title: 这份手册由谁负责？（自拟分工）
+  root: 灰度升级项目组
+  groups:
+    - name: 开发组
+      duties: [实现设备分组, 实现暂停派发]
+    - name: 文档组
+      duties: [编写操作手册, 根据试用反馈修订]
+    - name: 测试组
+      duties: [核对任务日志, 组织运维试用手册]
 quiz:
   q: 操作手册已经写进了范围说明书，但工作分解结构里没有，应该怎么补？
   a: 把手册列为交付物，补上编写和验证手册的工作，并确定负责人。

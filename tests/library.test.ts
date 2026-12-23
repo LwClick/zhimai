@@ -96,3 +96,36 @@ test('大会和党章时间轴按届次连续排列，各节可自测并能返�
     }
   }
 })
+
+test('案例按阅读顺序呈现三种图，跨专题只摘录段落时不带全文图', () => {
+  const scope = compile(notes, topics).find((t) => t.id === 'scope')!
+  assert.deepEqual(
+    scope.entries.map((e) => e.visual?.type),
+    ['comparison', 'organization', 'relations'],
+  )
+  const withChart = notes[second].replace(
+    'quiz:',
+    `visual:
+  type: relations
+  title: 示例
+  links: [{from: 甲, action: 交给, to: 乙}]
+quiz:`,
+  )
+  const lib = compile({ ...notes, [second]: withChart }, topics)
+  const entry = (topic: string) =>
+    lib.find((t) => t.id === topic)!.entries.find((e) => e.id === 'cpc-02')!
+  assert.equal(entry('congress').visual?.type, 'relations')
+  assert.equal(entry('charter').visual, undefined)
+})
+
+test('图表拒绝空职责、同一人物指向自己、不完整的对比行和未知类型', () => {
+  for (const spec of [
+    'type: organization, root: 团队, groups: [{name: 甲, duties: []}]',
+    'type: relations, links: [{from: 甲, action: 提交, to: 甲}]',
+    'type: comparison, columns: [甲, 乙], rows: [[时间, 今天]]',
+    'type: html',
+  ]) {
+    const raw = notes[first].replace('quiz:', 'visual: {title: 示例, ' + spec + '}\nquiz:')
+    assert.throws(() => compile({ ...notes, [first]: raw }, topics), /visual/)
+  }
+})

@@ -1,0 +1,255 @@
+---
+import { Network, Users, Columns2, ArrowRight } from 'lucide-react'
+import type { Visual } from '../lib/library'
+interface Props {
+  visual: Visual
+}
+const { visual } = Astro.props
+const Icon = { organization: Network, relations: Users, comparison: Columns2 }[visual.type]
+---
+
+<figure>
+  <figcaption>
+    <Icon size={22} aria-hidden="true" />
+    {visual.title}
+  </figcaption>
+  {visual.type === 'organization' && (
+    <div class="tree">
+      <strong>{visual.root}</strong>
+      <ul class="branches" role="list">
+        {visual.groups.map((group) => (
+          <li>
+            <b>{group.name}</b>
+            <ul role="list">
+              {group.duties.map((duty) => (
+                <li>{duty}</li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )}
+  {visual.type === 'relations' && (
+    <ul class="links" role="list">
+      {visual.links.map((link) => (
+        <li>
+          <b>{link.from}</b>
+          <span>
+            {link.action}
+            <ArrowRight size={18} aria-hidden="true" />
+          </span>
+          <b>{link.to}</b>
+        </li>
+      ))}
+    </ul>
+  )}
+  {visual.type === 'comparison' && (
+    <div class="compare">
+      {visual.rows.map(([label, left, right]) => (
+        <section>
+          <h3>{label}</h3>
+          <dl>
+            {visual.columns.map((column, i) => (
+              <div>
+                <dt>{column}</dt>
+                <dd>{i === 0 ? left : right}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ))}
+    </div>
+  )}
+</figure>
+
+<style>
+  figure {
+    container-type: inline-size;
+    margin-block: 2em;
+    font-size: var(--reading-size);
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    --wire: color-mix(in srgb, var(--accent) 58%, var(--bg));
+    --wash: color-mix(in srgb, var(--tint) 42%, var(--bg));
+  }
+  figcaption {
+    display: flex;
+    align-items: center;
+    gap: 0.55em;
+    font-weight: 650;
+    margin-bottom: 1em;
+  }
+  figcaption :global(svg) {
+    flex: none;
+    color: var(--accent);
+  }
+  .tree,
+  .links,
+  .compare {
+    font-size: 0.92em;
+  }
+  .tree,
+  .links {
+    text-align: center;
+  }
+  .tree strong,
+  b {
+    display: block;
+    padding: 0.45em 0.65em;
+    border-radius: 0.45em;
+    background: var(--wash);
+    color: var(--accent);
+  }
+  .tree strong {
+    width: fit-content;
+    margin: auto;
+    background: var(--accent);
+    color: white;
+    padding-inline: 1.25em;
+  }
+  .branches {
+    display: flex;
+    padding-top: 1em;
+    position: relative;
+  }
+  .branches > li {
+    flex: 1;
+    position: relative;
+    padding: 1em 0.3em 0;
+  }
+  .branches::before,
+  .branches > li::before,
+  .branches > li::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    height: 1em;
+    border-left: 1px solid var(--wire);
+  }
+  .branches > li::after {
+    left: 0;
+    right: 0;
+    height: 0;
+    border: 0;
+    border-top: 1px solid var(--wire);
+  }
+  .branches > li:first-child::after {
+    left: 50%;
+  }
+  .branches > li:last-child::after {
+    right: 50%;
+  }
+  .branches ul {
+    margin-top: 0.5em;
+  }
+  .branches ul li + li {
+    margin-top: 0.25em;
+  }
+  .links li {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr 1fr;
+    align-items: center;
+    gap: 0.65em;
+  }
+  .links li + li,
+  section + section {
+    margin-top: 0.85em;
+  }
+  .links span {
+    font-size: 0.92em;
+    position: relative;
+    padding-bottom: 0.22em;
+    color: var(--quiet);
+    border-bottom: 2px solid var(--wire);
+  }
+  .links :global(svg) {
+    position: absolute;
+    bottom: -10px;
+    right: -4px;
+    color: var(--wire);
+  }
+  section {
+    border-top: 1px solid var(--line);
+    padding-top: 0.55em;
+  }
+  h3 {
+    font-size: 1em;
+    margin-bottom: 0.45em;
+  }
+  dl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75em;
+  }
+  dl div {
+    border-left: 3px solid var(--wire);
+    padding-left: 0.75em;
+  }
+  dl div + div {
+    border-color: var(--line);
+  }
+  dt {
+    color: var(--accent);
+    font-weight: 600;
+  }
+  @container (max-width: 25em) {
+    .tree {
+      text-align: left;
+    }
+    .tree strong {
+      margin: 0;
+    }
+    .branches {
+      display: block;
+      padding: 0 0 0 1em;
+      margin-left: 1em;
+    }
+    .branches::before {
+      display: none;
+    }
+    .branches > li {
+      padding: 1em 0 0;
+    }
+    .branches > li::before {
+      left: -1em;
+      height: 100%;
+    }
+    .branches > li:last-child::before {
+      height: 2.25em;
+    }
+    .branches > li::after,
+    .branches > li:first-child::after {
+      left: -1em;
+      top: 2.25em;
+      width: 1em;
+    }
+    .branches ul {
+      padding-left: 0.65em;
+    }
+    dl {
+      grid-template-columns: 1fr;
+    }
+    .links li {
+      grid-template-columns: 1fr;
+      gap: 0.32em;
+    }
+    .links span {
+      border: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35em;
+    }
+    .links :global(svg) {
+      position: static;
+      transform: rotate(90deg);
+    }
+    .links li + li {
+      border-top: 1px solid var(--line);
+      padding-top: 0.85em;
+    }
+  }
+</style>

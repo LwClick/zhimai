@@ -15,6 +15,8 @@
 | [项目范围管理](https://lwclick.github.io/zhimai/read/scope/scope-boundary/) | 用一次灰度升级，练习区分范围、交付和验收。自拟练习，非官方考题。 |
 | [万维网的诞生](https://lwclick.github.io/zhimai/read/web/web-proposal/) | 第一款浏览器能写网页吗？ |
 
+项目范围管理案例配有[暂停与回滚对比](https://lwclick.github.io/zhimai/read/scope/scope-boundary/)、[项目组分工图](https://lwclick.github.io/zhimai/read/scope/scope-breakdown/)和[验收人物关系图](https://lwclick.github.io/zhimai/read/scope/scope-check/)。图表随正文字号调整，窄屏改为纵向阅读。写法见[配图说明](CONTRIBUTING.md#给一篇笔记配图)。
+
 手机上，超过六节的专题会收起目录，点「目录」可展开跳转。长目录会自动定位到当前节。阅读页右上角可以切换小号、标准、大号和特大四档字号，选择保存在当前浏览器中。
 
 按 ⌘ K 或 Ctrl K 搜专题、标题、摘要和年份。阅读完一节，先回想，再展开答案。标成「待复习」的内容会出现在「我的学习」。记录按专题和笔记保存在当前浏览器。修改文字不会清空进度，换设备或清理站点存储后需重新标记。

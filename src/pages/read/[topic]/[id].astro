@@ -1,4 +1,5 @@
 ---
+import KnowledgeVisual from '../../../components/KnowledgeVisual.astro'
 import Layout from '../../../components/Layout.astro'
 import ReadingSize from '../../../components/ReadingSize.astro'
 import Recall from '../../../components/Recall'
@@ -110,6 +111,7 @@ const caption =
         </h1>
         {e.summary && <p class="lead">{e.summary}</p>}
         <div class="prose" set:html={e.html} />
+        {e.visual && <KnowledgeVisual visual={e.visual} />}
         {related && dest && (
           <a class="related flex items-center gap-3" href={dest.url}>
             <BookOpen size={19} />

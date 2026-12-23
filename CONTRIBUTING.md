@@ -32,6 +32,18 @@ quiz:
 
 史实与外部资料请提供 `sources`，每条包含 `label` 和 `url`。只有自拟内容可以用 `original: true` 代替出处。日期可选，参考[二大笔记](content/notes/cpc-02.md)，用引号保留年、月、日精度。正文采用 Markdown，禁用嵌入 HTML 和图片加载。自测题可选。
 
+## 给一篇笔记配图
+
+在 Markdown 文件头里加一个可选的 `visual`，填写 `title`，按下表选择一种类型。各项用纯文本，图中文字也要有出处。自拟分工应标明性质。
+
+| 类型 | 字段 | 示例 |
+| --- | --- | --- |
+| `organization` 组织结构 | `root` 为组织名，`groups` 中每组填 `name` 和职责列表 `duties` | [项目组分工](content/notes/scope-breakdown.md) |
+| `relations` 人物关系 | `links` 每项按 `from`、`action`、`to` 写明谁对谁做了什么 | [验收交接](content/notes/scope-check.md) |
+| `comparison` 知识对比 | `columns` 填两个对象，`rows` 每行依次填比较项、左侧说明、右侧说明 | [暂停与回滚](content/notes/scope-boundary.md) |
+
+图在全文末尾显示，只引用某个 `focus` 段落时省略。保留正文里的关键信息，避免读者必须靠颜色或箭头才能理解。
+
 ## 让读者找到它
 
 在 `content/topics/` 的 YAML 中添加一项，例如在 [scope.yaml](content/topics/scope.yaml) 的 items 末尾增加：
