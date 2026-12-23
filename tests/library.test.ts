@@ -129,3 +129,21 @@ test('图表拒绝空职责、同一人物指向自己、不完整的对比行�
     assert.throws(() => compile({ ...notes, [first]: raw }, topics), /visual/)
   }
 })
+
+test('组织体系十节各有条文和自测，正文中的跨专题链接能定位到已有章节', () => {
+  const lib = compile(notes, topics)
+  const entries = lib.find((t) => t.id === 'organization')!.entries
+  assert.equal(entries.length, 10)
+  for (const entry of entries) {
+    assert.ok(entry.sources.some((s) => s.label.includes('条')))
+    assert.ok(entry.quiz?.q && entry.quiz.a)
+  }
+  const routes = new Set(lib.flatMap((t) => t.entries.map((e) => t.id + '/' + e.id)))
+  for (const topic of lib) {
+    for (const entry of topic.entries) {
+      for (const [, target] of entry.html.matchAll(/href="\.\.\/\.\.\/([^"]+)\/"/g)) {
+        assert.ok(routes.has(target), target)
+      }
+    }
+  }
+})

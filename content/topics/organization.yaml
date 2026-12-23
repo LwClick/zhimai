@@ -1,0 +1,28 @@
+id: organization
+title: 党的组织体系
+category: 党章与组织
+summary: 全国代表大会选举哪些机构？党组和基层党委怎样产生？按党章和相关条例查阅组织设置、职权与程序。
+view: outline
+theme: book
+order: 5
+items:
+  - ref: org-overview
+    label: 组织体系概览
+  - ref: org-congress
+    label: 全国代表大会
+  - ref: org-central
+    label: 中央委员会
+  - ref: org-politburo
+    label: 中央政治局与常委会
+  - ref: org-secretariat
+    label: 中央书记处
+  - ref: org-discipline
+    label: 中央纪委
+  - ref: org-local
+    label: 地方组织
+  - ref: org-primary
+    label: 基层党委、党总支与党支部
+  - ref: org-groups
+    label: 党组与党委
+  - ref: org-map
+    label: 组织体系图

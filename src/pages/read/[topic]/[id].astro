@@ -102,7 +102,7 @@ const caption =
       <article>
         <div class="eyebrow flex items-center gap-3">
           <i />
-          {caption ?? '案例练习 · 第 ' + (i + 1) + ' 节'}
+          {caption ?? (e.original ? '案例练习' : t.category) + ' · 第 ' + (i + 1) + ' 节'}
           {e.place && '　/　' + e.place}
         </div>
         <h1>
