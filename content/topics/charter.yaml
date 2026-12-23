@@ -1,7 +1,7 @@
 id: charter
 title: 党章的演变
 category: 党史
-summary: 几名党员可以成立支部？哪一部党章首次增写总纲？从二大读到十二大，看看党章改了什么。
+summary: 几名党员可以成立支部？哪一部党章首次增写总纲？从二大读到十四大，看看党章改了什么。
 view: timeline
 theme: book
 order: 2
@@ -86,4 +86,20 @@ items:
     quiz:
       q: 按十二大党章，中央纪委和中央纪委书记分别由谁选举？
       a: 党的全国代表大会选举中央纪委。中央纪委全体会议选举书记，报中央委员会批准。
+    explore: congress
+  - ref: cpc-13
+    label: 差额选举
+    focus: 十三大怎样修改差额选举的规定？
+    time: {start: "1987-11-01"}
+    quiz:
+      q: 按十三大修正后的第十一条，差额选举只能用在预选阶段吗？
+      a: 也可以直接用于正式选举，让候选人数多于应选人数。
+    explore: congress
+  - ref: cpc-14
+    label: 基本路线
+    focus: 十四大党章怎样表述基本路线？
+    time: {start: "1992-10-18"}
+    quiz:
+      q: 社会主义初级阶段的基本路线在哪次大会提出，又在哪次大会写入党章？
+      a: 1987 年十三大提出，1992 年十四大写入党章总纲。
     explore: congress
