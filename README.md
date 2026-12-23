@@ -2,7 +2,7 @@
 
 [在线阅读](https://lwclick.github.io/zhimai/) · [添加笔记与专题](CONTRIBUTING.md) · [当前进度](docs/STATUS.md) · [协作约定](AGENTS.md)
 
-同一份 Markdown 笔记可以有几种读法。按年份读中共一大到十四大，或只看每次党章修订改了哪些条文。两个专题共用原文，各自保留自测题和学习记录。
+同一份 Markdown 笔记可以有几种读法。按年份读中共一大到十六大，或只看每次党章修订改了哪些条文。两个专题共用原文，各自保留自测题和学习记录。
 
 ![知脉专题插图，湖上的船与远山](public/lake.webp)
 
@@ -10,8 +10,8 @@
 
 | 专题 | 适合带着什么问题读 |
 | --- | --- |
-| [从一大到十四大](https://lwclick.github.io/zhimai/read/congress/cpc-01/) | 十三大「三步走」的每一步看什么指标？ |
-| [党章的演变](https://lwclick.github.io/zhimai/read/charter/cpc-02/) | 十三大提出的基本路线在哪次大会写入党章？ |
+| [从一大到十六大](https://lwclick.github.io/zhimai/read/congress/cpc-01/) | 从总体小康到全面小康，目标有哪些变化？ |
+| [党章的演变](https://lwclick.github.io/zhimai/read/charter/cpc-02/) | 邓小平理论在哪次大会列入党的行动指南？ |
 | [项目范围管理](https://lwclick.github.io/zhimai/read/scope/scope-boundary/) | 用一次灰度升级，练习区分范围、交付和验收。自拟练习，非官方考题。 |
 | [万维网的诞生](https://lwclick.github.io/zhimai/read/web/web-proposal/) | 第一款浏览器能写网页吗？ |
 

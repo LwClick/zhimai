@@ -1,7 +1,7 @@
 id: congress
-title: 从一大到十四大
+title: 从一大到十六大
 category: 党史
-summary: 一大为什么转到嘉兴南湖？十三大「三步走」的每一步看什么指标？沿时间轴读十四次大会。
+summary: 一大为什么转到嘉兴南湖？从总体小康到全面小康，目标有哪些变化？沿时间轴读十六次大会。
 view: timeline
 theme: lake
 order: 1
@@ -46,4 +46,10 @@ items:
     explore: charter
   - ref: cpc-14
     label: 中共十四大
+    explore: charter
+  - ref: cpc-15
+    label: 中共十五大
+    explore: charter
+  - ref: cpc-16
+    label: 中共十六大
     explore: charter
