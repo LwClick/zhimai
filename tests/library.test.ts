@@ -147,3 +147,29 @@ test('组织体系十节各有条文和自测，正文中的跨专题链接能�
     }
   }
 })
+
+test('中央组织沿革按年份排列，各节注明对照年份、来源与自测', () => {
+  const topic = compile(notes, topics).find((t) => t.id === 'central-history')!
+  assert.equal(topic.view, 'timeline')
+  assert.deepEqual(
+    topic.entries.map((e) => e.time?.start.slice(0, 4)),
+    [
+      '1921',
+      '1923',
+      '1927',
+      '1928',
+      '1945',
+      '1969',
+      '1977',
+      '1980',
+      '1987',
+      '1992',
+      '2007',
+      '2022',
+    ],
+  )
+  for (const entry of topic.entries) {
+    assert.ok(entry.time?.caption?.includes(entry.time.start.slice(0, 4)))
+    assert.ok(entry.sources.length >= 2 && entry.quiz?.q && entry.quiz.a)
+  }
+})

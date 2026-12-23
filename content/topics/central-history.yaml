@@ -1,0 +1,32 @@
+id: central-history
+title: 历届中央组织机构沿革
+category: 党章与组织
+summary: 从一大选举中央局到二十大党章，按年份对照机构名称、选举程序和工作关系。各节标明所据文件和适用年份。
+view: timeline
+theme: lake
+order: 6
+items:
+  - ref: central-1921
+    label: 中央局与中央执行委员会
+  - ref: central-1923
+    label: 委员长与总书记
+  - ref: central-1927
+    label: 五大选举与会后修章
+  - ref: central-1928
+    label: 中央审查委员会
+  - ref: central-1945
+    label: 政治局、常委会与书记处
+  - ref: central-1969
+    label: 中央全会的职权
+  - ref: central-1977
+    label: 中央纪委的选举
+  - ref: central-1980
+    label: 恢复设立中央书记处
+  - ref: central-1987
+    label: 书记处成员的产生
+  - ref: central-1992
+    label: 中央顾问委员会
+  - ref: central-2007
+    label: 中央政治局报告工作
+  - ref: central-2022
+    label: 条号与程序对照

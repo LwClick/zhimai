@@ -13,6 +13,7 @@
 | [从一大到二十大](https://lwclick.github.io/zhimai/read/congress/cpc-01/) | 2035 年和本世纪中叶分别对应什么目标？ |
 | [党章的演变](https://lwclick.github.io/zhimai/read/charter/cpc-02/) | 科学发展观写入党章和列入行动指南分别是哪一年？ |
 | [党的组织体系](https://lwclick.github.io/zhimai/read/organization/org-overview/) | 全国代表大会选举哪些机构？党组和基层党委怎样产生？ |
+| [历届中央组织机构沿革](https://lwclick.github.io/zhimai/read/central-history/central-1921/) | 中央局在不同时期指什么？中央书记处成员的产生办法怎样调整？ |
 | [项目范围管理](https://lwclick.github.io/zhimai/read/scope/scope-boundary/) | 用一次灰度升级，练习区分范围、交付和验收。自拟练习，非官方考题。 |
 | [万维网的诞生](https://lwclick.github.io/zhimai/read/web/web-proposal/) | 第一款浏览器能写网页吗？ |
 
@@ -107,7 +108,7 @@ npm run --silent review -- "$DRAFT_FILE"
 npm run --silent outline -- congress
 ```
 
-替换为 `charter`、`organization`、`scope` 或 `web` 可以导出其他专题。输出 JSON 包含笔记 ID、内容版本、摘要口播、问题和出处。每节暂分配 15 秒，实际时长需试读校正。工具不生成配音或视频。
+替换为 `charter`、`organization`、`central-history`、`scope` 或 `web` 可以导出其他专题。输出 JSON 包含笔记 ID、内容版本、摘要口播、问题和出处。每节暂分配 15 秒，实际时长需试读校正。工具不生成配音或视频。
 
 ## 许可
 
