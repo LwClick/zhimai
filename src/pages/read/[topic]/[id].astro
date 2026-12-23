@@ -63,18 +63,6 @@ const caption =
             <ChevronDown size={17} />
           </button>
         )}
-        <script is:inline>
-          const toggle = document.querySelector('.toc-toggle')
-          if (toggle) {
-            toggle.setAttribute('aria-expanded', 'false')
-            toggle.addEventListener('click', () => {
-              toggle.setAttribute(
-                'aria-expanded',
-                String(toggle.getAttribute('aria-expanded') !== 'true'),
-              )
-            })
-          }
-        </script>
         <div id="topic-entries" class:list={['toc', { timeline: t.view === 'timeline' }]}>
           {info.entries.map((n, j) => (
             <a href={n.url} aria-current={j === i ? 'page' : undefined}>
@@ -83,6 +71,32 @@ const caption =
             </a>
           ))}
         </div>
+        <script is:inline>
+          ;(() => {
+            const toggle = document.querySelector('.toc-toggle')
+            if (!toggle) return
+            const toc = document.getElementById('topic-entries')
+            const current = toc.querySelector('[aria-current]')
+            const mobile = matchMedia('(max-width: 750px)')
+            function revealCurrent() {
+              if (!current.getClientRects().length) return
+              // Scroll only the directory, keeping the article and keyboard focus in place.
+              const panel = mobile.matches ? toc : toc.closest('aside')
+              const top = current.getBoundingClientRect().top - panel.getBoundingClientRect().top
+              if (top < 0 || top + current.offsetHeight > panel.clientHeight) {
+                panel.scrollTop += top - (panel.clientHeight - current.offsetHeight) / 2
+              }
+            }
+            toggle.setAttribute('aria-expanded', 'false')
+            toggle.addEventListener('click', () => {
+              const expanded = toggle.getAttribute('aria-expanded') !== 'true'
+              toggle.setAttribute('aria-expanded', String(expanded))
+              if (expanded) revealCurrent()
+            })
+            mobile.addEventListener('change', revealCurrent)
+            revealCurrent()
+          })()
+        </script>
       </aside>
       <article>
         <div class="eyebrow flex items-center gap-3">

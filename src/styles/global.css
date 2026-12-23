@@ -736,6 +736,12 @@ details a {
   .toc-toggle[aria-expanded='true'] svg {
     transform: rotate(180deg);
   }
+  .toc-toggle[aria-expanded='true'] ~ .toc {
+    max-height: 55vh;
+    overflow-y: auto;
+    padding: 7px;
+    scroll-padding: 7px;
+  }
   .toc-toggle[aria-expanded='false'] ~ .toc {
     display: none;
   }
@@ -817,7 +823,7 @@ details a {
 
 @media (min-width: 751px) {
   aside {
-    max-height: calc(100vh - 64px);
+    max-height: max(18rem, calc(100vh - 11rem));
     overflow-y: auto;
   }
   .timeline a {

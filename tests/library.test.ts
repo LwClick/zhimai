@@ -50,7 +50,7 @@ test('大会闭幕和会后修订分属两条时间线', () => {
   assert.equal(find('charter')?.place, undefined)
 })
 
-test('七大至十六大的党章页按通过日展示，保留原文和各自的自测', () => {
+test('七大至二十大的党章页按通过日展示，保留原文和各自的自测', () => {
   const lib = compile(notes, topics)
   for (const [id, start, end, adopted] of [
     ['cpc-07', '1945-04-23', '1945-06-11', '1945-06-11'],
@@ -63,6 +63,10 @@ test('七大至十六大的党章页按通过日展示，保留原文和各自�
     ['cpc-14', '1992-10-12', '1992-10-18', '1992-10-18'],
     ['cpc-15', '1997-09-12', '1997-09-18', '1997-09-18'],
     ['cpc-16', '2002-11-08', '2002-11-14', '2002-11-14'],
+    ['cpc-17', '2007-10-15', '2007-10-21', '2007-10-21'],
+    ['cpc-18', '2012-11-08', '2012-11-14', '2012-11-14'],
+    ['cpc-19', '2017-10-18', '2017-10-24', '2017-10-24'],
+    ['cpc-20', '2022-10-16', '2022-10-22', '2022-10-22'],
   ]) {
     const find = (topic: string) =>
       lib.find((t) => t.id === topic)?.entries.find((e) => e.id === id)
@@ -77,5 +81,20 @@ test('七大至十六大的党章页按通过日展示，保留原文和各自�
     assert.ok(congress.html.includes(charter.html.trim()))
     assert.ok(congress.quiz && charter.quiz)
     assert.notEqual(congress.quiz.q, charter.quiz.q)
+  }
+})
+
+test('大会和党章时间轴按届次连续排列，各节可自测并能返回对应专题', () => {
+  const lib = compile(notes, topics)
+  const ids = Array.from({ length: 20 }, (_, i) => 'cpc-' + String(i + 1).padStart(2, '0'))
+  for (const topic of ['congress', 'charter']) {
+    const entries = lib.find((t) => t.id === topic)!.entries
+    const expected = topic === 'congress' ? ids : ids.slice(1)
+    assert.deepEqual(entries.slice(0, expected.length).map((e) => e.id), expected)
+    for (const entry of entries) {
+      assert.ok(entry.quiz && entry.sources.length, entry.id)
+      if (entry.id !== 'cpc-01')
+        assert.equal(entry.explore, topic === 'congress' ? 'charter' : 'congress')
+    }
   }
 })

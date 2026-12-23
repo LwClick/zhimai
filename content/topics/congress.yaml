@@ -1,7 +1,7 @@
 id: congress
-title: 从一大到十六大
+title: 从一大到二十大
 category: 党史
-summary: 一大为什么转到嘉兴南湖？从总体小康到全面小康，目标有哪些变化？沿时间轴读十六次大会。
+summary: 一大为什么转到嘉兴南湖？2035 年和本世纪中叶分别对应什么目标？沿时间轴读二十次大会。
 view: timeline
 theme: lake
 order: 1
@@ -52,4 +52,16 @@ items:
     explore: charter
   - ref: cpc-16
     label: 中共十六大
+    explore: charter
+  - ref: cpc-17
+    label: 中共十七大
+    explore: charter
+  - ref: cpc-18
+    label: 中共十八大
+    explore: charter
+  - ref: cpc-19
+    label: 中共十九大
+    explore: charter
+  - ref: cpc-20
+    label: 中共二十大
     explore: charter
