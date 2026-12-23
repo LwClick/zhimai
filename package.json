@@ -11,7 +11,8 @@
     "preview": "astro preview",
     "draft": "node scripts/draft.ts",
     "review": "node scripts/review.ts",
-    "outline": "node scripts/outline.ts"
+    "outline": "node scripts/outline.ts",
+    "personal": "node scripts/personal.ts"
   },
   "engines": {
     "node": ">=24.16"

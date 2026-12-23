@@ -38,6 +38,24 @@ npm run dev
 
 > 用 $zhimai 把我指定的 Markdown 整理为仓库外的待审稿。保留原件，给出可复用的笔记和一道自测，不发布。
 
+## 个人知识库与软考高项
+
+个人笔记和待审草稿分别保存在仓库外的 `~/ZhiMai/private/` 和 `~/ZhiMai/drafts/`。可用 `ZHIMAI_HOME` 指定其他仓库外目录。只有本地命令会用到它，公开书架、搜索、提纲和构建都不需要个人目录。
+
+第一次整理高项，可以新建一份模板，或把指定的普通 Markdown、已有草稿复制到笔记本。以下命令彼此独立，导入前将 `NOTE_FILE` 设为选定文件的路径。
+
+```sh
+npm run --silent personal -- new gaoxiang scope-check
+npm run --silent personal -- import gaoxiang scope-reading "$NOTE_FILE"
+npm run --silent personal -- list gaoxiang
+npm run --silent personal -- search gaoxiang "范围"
+```
+
+- 笔记本和短名用小写英文、数字和连字符。第一条命令默认创建 `~/ZhiMai/private/gaoxiang/scope-check.private.md`。用本地编辑器修改标题，填写书名、版次、章、节、页码，分开记录教材摘录、个人理解和自拟练习。
+- 导入保留原件和已有文件头，加入 `private: true`。同名不覆盖。保留后缀和私有标记。目录与搜索只读指定笔记本顶层的个人笔记，临时在内存中匹配文件头和正文，输出标题和文件名。搜索词可能留在终端历史中。
+- 个人笔记是本机明文文件。请自行选择可信的存储和备份位置。工具不联网、不生成公开搜索索引，也不会同步到站点。批量制稿跳过个人笔记目录和私有后缀。
+- 准备投稿时，在仓库外另写可公开的草稿，核对授权、出处和隐私后再试检。不要直接去掉个人笔记标记投稿。Git 默认忽略私有后缀，公开笔记校验拒绝私有字段。启动和构建时还会检查公开目录中的链接、私有文件和未登记的静态资源。新增公开插图时须在 [静态资源清单](scripts/read-library.ts) 中登记文件名。
+
 ## 从个人笔记到公开内容
 
 将一份无 YAML 文件头的 Markdown 复制成待审草稿，原件保留。相同短名与内容不会覆盖之前的编辑，内容改变会产生另一份草稿。可用环境变量 ZHIMAI_HOME 指定仓库外的个人目录，默认使用主目录下的 ZhiMai。

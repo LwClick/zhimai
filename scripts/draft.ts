@@ -6,29 +6,14 @@ import {
   realpathSync,
   writeFileSync,
 } from 'node:fs'
-import { basename, dirname, join, resolve, sep } from 'node:path'
-import { homedir } from 'node:os'
+import { basename, dirname, join, sep } from 'node:path'
+import { workspaceDirectory } from './workspace.ts'
 import { createHash } from 'node:crypto'
 import { stringify } from 'yaml'
 
 const hash = (value: string) => createHash('sha256').update(value).digest('hex').slice(0, 12)
 const stat = (path: string) => lstatSync(path, { throwIfNoEntry: false })
 const inside = (path: string, root: string) => path === root || path.startsWith(root + sep)
-
-// Resolve existing ancestors without creating anything during a preview.
-function outputDirectory() {
-  const home = resolve(process.env.ZHIMAI_HOME || join(homedir(), 'ZhiMai'))
-  let parent = home
-  while (!stat(parent)) parent = dirname(parent)
-  const dir = join(realpathSync(parent), home.slice(parent.length), 'drafts')
-  if (stat(dir)?.isSymbolicLink()) throw Error('草稿目录不能是符号链接')
-  const root = realpathSync(join(import.meta.dirname, '..'))
-  if (inside(dir, root)) throw Error('请把草稿目录放在项目仓库之外')
-  for (let p = dir; p !== dirname(p); p = dirname(p)) {
-    if (stat(join(p, '.git'))) throw Error('草稿目录不能位于 Git 仓库内')
-  }
-  return dir
-}
 
 function readBody(path: string) {
   const raw = new TextDecoder('utf-8', { fatal: true }).decode(readFileSync(path))
@@ -45,7 +30,12 @@ function save(target: string, id: string, raw: string) {
 }
 
 function single(source: string, id: string, dir: string) {
-  if (!stat(source)?.isFile()) throw Error('请选择普通 Markdown 文件')
+  if (
+    !stat(source)?.isFile() ||
+    /\.private\.md$/i.test(source) ||
+    inside(realpathSync(source), join(dirname(dir), 'private'))
+  )
+    throw Error('请选择普通 Markdown 文件')
   const raw = readBody(source)
   const target = join(dir, id + '-' + hash(raw) + '.md')
   const existing = stat(target)
@@ -58,12 +48,14 @@ function single(source: string, id: string, dir: string) {
 }
 
 function collect(inputs: string[], dir: string) {
+  const personal = join(dirname(dir), 'private')
   const files = new Set<string>()
   const visited = new Set<string>()
   function visit(input: string) {
     const info = lstatSync(input)
     if (info.isSymbolicLink()) throw Error('不接受符号链接：' + input)
     const path = realpathSync(input)
+    if (inside(path, personal) || /\.private\.md$/i.test(path)) throw Error('个人笔记不能批量制稿')
     if (inside(path, dir)) throw Error('不能将草稿目录作为输入')
     if (info.isFile() && /\.md$/i.test(path)) {
       files.add(path)
@@ -74,7 +66,13 @@ function collect(inputs: string[], dir: string) {
     visited.add(path)
     for (const entry of readdirSync(path, { withFileTypes: true })) {
       const child = join(path, entry.name)
-      if (entry.name.startsWith('.') || child === dir) continue
+      if (
+        entry.name.startsWith('.') ||
+        child === dir ||
+        child === personal ||
+        /\.private\.md$/i.test(entry.name)
+      )
+        continue
       if (entry.isDirectory() || (entry.isFile() && /\.md$/i.test(entry.name))) visit(child)
     }
   }
@@ -132,10 +130,10 @@ if (args[0] === '--batch') {
   const inputs = args.slice(1).filter((arg) => arg !== '--write')
   if (!inputs.length || inputs.some((arg) => arg.startsWith('-')))
     throw Error('用法：npm run draft -- --batch <文件或目录> ... [--write]')
-  batch(inputs, outputDirectory(), write)
+  batch(inputs, workspaceDirectory('drafts'), write)
 } else {
   const [source, id] = args
   if (args.length !== 2 || !/\.md$/i.test(source) || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id))
     throw Error('用法：npm run draft -- <笔记.md> <英文短名>')
-  single(source, id, outputDirectory())
+  single(source, id, workspaceDirectory('drafts'))
 }

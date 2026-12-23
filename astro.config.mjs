@@ -1,6 +1,9 @@
+import { checkPublicInputs } from './scripts/read-library.ts'
 import { defineConfig } from 'astro/config'
 import react from '@astrojs/react'
 import tailwindcss from '@tailwindcss/vite'
+
+checkPublicInputs()
 
 export default defineConfig({
   site: 'https://lwclick.github.io',

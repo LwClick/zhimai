@@ -10,3 +10,4 @@ private/
 raw/
 drafts/
 test-results/
+*.private.md

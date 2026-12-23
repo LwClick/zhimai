@@ -1,15 +1,13 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { compile } from '../src/lib/library.ts'
-import { readFileSync, readdirSync } from 'node:fs'
-const read = (dir: string) =>
-  Object.fromEntries(
-    readdirSync(dir)
-      .filter((f) => !f.startsWith('.'))
-      .map((f) => [f, readFileSync(dir + '/' + f, 'utf8')]),
-  )
-const notes = read('content/notes'),
-  topics = read('content/topics')
+import { readLibrary } from '../scripts/read-library.ts'
+import { join } from 'node:path'
+
+const { notes, topics } = readLibrary()
+const second = join('content', 'notes', 'cpc-02.md')
+const first = join('content', 'notes', 'cpc-01.md')
+
 test('同一知识页有不同入口，章节保持作者顺序', () => {
   const lib = compile(notes, topics)
   const views = lib
@@ -26,18 +24,15 @@ test('同一知识页有不同入口，章节保持作者顺序', () => {
 test('拒绝重复、失效引用、无效时间、错别字标题', () => {
   const patch = (field: string, value: string) => ({
     ...notes,
-    'cpc-02.md': notes['cpc-02.md'].replace(field, value),
+    [second]: notes[second].replace(field, value),
   })
-  assert.throws(() => compile({ ...notes, copy: notes['cpc-02.md'] }, topics), /重复/)
+  assert.throws(() => compile({ ...notes, copy: notes[second] }, topics), /重复/)
   assert.throws(() => compile(patch('id: cpc-02', 'id: foo'), topics), /不存在/)
   assert.throws(() => compile(patch('1922-07-16', '1922-02-31'), topics), /无效日期/)
   assert.throws(() => compile(patch('## 第一部党章', '## 其他'), topics), /不存在的段落/)
 })
 test('正文不执行嵌入 HTML', () => {
-  const data = compile(
-    { ...notes, 'cpc-01.md': notes['cpc-01.md'] + '\n<script>alert(1)</script>' },
-    topics,
-  )
+  const data = compile({ ...notes, [first]: notes[first] + '\n<script>alert(1)</script>' }, topics)
   assert.ok(!data[0].entries[0].html.includes('<script>'))
 })
 
@@ -90,7 +85,10 @@ test('大会和党章时间轴按届次连续排列，各节可自测并能返�
   for (const topic of ['congress', 'charter']) {
     const entries = lib.find((t) => t.id === topic)!.entries
     const expected = topic === 'congress' ? ids : ids.slice(1)
-    assert.deepEqual(entries.slice(0, expected.length).map((e) => e.id), expected)
+    assert.deepEqual(
+      entries.slice(0, expected.length).map((e) => e.id),
+      expected,
+    )
     for (const entry of entries) {
       assert.ok(entry.quiz && entry.sources.length, entry.id)
       if (entry.id !== 'cpc-01')
