@@ -1,7 +1,7 @@
 id: meetings
 title: 重要历史会议
 category: 党史
-summary: 从八七会议到十一届六中全会，按时间查阅八次会议的地点、议程和文件，区分报告、决议与公报的日期。
+summary: 从八七会议到二十届三中全会，按时间查阅十七次会议的议程与文件，对照不同年份的决定、建议和公报。
 view: timeline
 theme: globe
 cover: microphone
@@ -23,3 +23,21 @@ items:
     label: 十一届三中全会
   - ref: meeting-sixth-plenum
     label: 十一届六中全会
+  - ref: meeting-1984
+    label: 十二届三中全会
+  - ref: meeting-1988
+    label: 十三届三中全会
+  - ref: meeting-1993
+    label: 十四届三中全会
+  - ref: meeting-1998
+    label: 十五届三中全会
+  - ref: meeting-2003
+    label: 十六届三中全会
+  - ref: meeting-2008
+    label: 十七届三中全会
+  - ref: meeting-2013
+    label: 十八届三中全会
+  - ref: meeting-2018
+    label: 十九届三中全会
+  - ref: meeting-2024
+    label: 二十届三中全会

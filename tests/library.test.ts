@@ -131,7 +131,7 @@ test('图表拒绝空职责、同一人物指向自己、不完整的对比行�
   }
 })
 
-test('组织体系十节各有条文和自测，正文中的跨专题链接能定位到已有章节', () => {
+test('组织体系十节各有条文和自测', () => {
   const lib = compile(notes, topics)
   const entries = lib.find((t) => t.id === 'organization')!.entries
   assert.equal(entries.length, 10)
@@ -139,11 +139,16 @@ test('组织体系十节各有条文和自测，正文中的跨专题链接能�
     assert.ok(entry.sources.some((s) => s.label.includes('条')))
     assert.ok(entry.quiz?.q && entry.quiz.a)
   }
-  const routes = new Set(lib.flatMap((t) => t.entries.map((e) => t.id + '/' + e.id)))
+})
+
+test('同专题与跨专题的正文链接均可定位到已有章节', () => {
+  const lib = compile(notes, topics)
+  const routes = new Set(lib.flatMap((t) => t.entries.map((e) => `/read/${t.id}/${e.id}/`)))
   for (const topic of lib) {
     for (const entry of topic.entries) {
-      for (const [, target] of entry.html.matchAll(/href="\.\.\/\.\.\/([^"]+)\/"/g)) {
-        assert.ok(routes.has(target), target)
+      const base = `https://example.org/read/${topic.id}/${entry.id}/`
+      for (const [, target] of entry.html.matchAll(/href="(\.\.\/[^"]+)"/g)) {
+        assert.ok(routes.has(new URL(target, base).pathname), base + ' → ' + target)
       }
     }
   }
@@ -197,10 +202,21 @@ test('会议时间轴区分同年不同月份，保留会期、地点、出处�
       '1949-03-05',
       '1978-12-18',
       '1981-06-27',
+      '1984-10-20',
+      '1988-09-26',
+      '1993-11-11',
+      '1998-10-12',
+      '2003-10-11',
+      '2008-10-09',
+      '2013-11-09',
+      '2018-02-26',
+      '2024-07-15',
     ],
   )
   for (const e of entries) {
     assert.ok(e.place && e.sources.length && e.quiz?.q && e.quiz.a)
-    if (e.id !== 'meeting-august') assert.ok(e.time?.end)
+    const oneDay = ['meeting-august', 'meeting-1984'].includes(e.id)
+    assert.equal(!!e.time?.end, !oneDay, e.id)
+    if (e.time?.end) assert.ok(e.time.end > e.time.start)
   }
 })

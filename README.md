@@ -14,7 +14,7 @@
 | [党章的演变](https://lwclick.github.io/zhimai/read/charter/cpc-02/) | 科学发展观写入党章和列入行动指南分别是哪一年？ |
 | [党的组织体系](https://lwclick.github.io/zhimai/read/organization/org-overview/) | 全国代表大会选举哪些机构？党组和基层党委怎样产生？ |
 | [历届中央组织机构沿革](https://lwclick.github.io/zhimai/read/central-history/central-1921/) | 中央局在不同时期指什么？中央书记处成员的产生办法怎样调整？ |
-| [重要历史会议](https://lwclick.github.io/zhimai/read/meetings/meeting-august/) | 遵义会议与扎西会议分别处理了哪一步？同一次全会的决议与公报为什么日期不同？ |
+| [重要历史会议](https://lwclick.github.io/zhimai/read/meetings/meeting-august/) | 遵义会议与扎西会议分别处理了哪一步？[十二届至二十届三中全会](https://lwclick.github.io/zhimai/read/meetings/meeting-1984/)分别审议了哪些文件？ |
 | [项目范围管理](https://lwclick.github.io/zhimai/read/scope/scope-boundary/) | 用一次灰度升级，练习区分范围、交付和验收。自拟练习，非官方考题。 |
 | [万维网的诞生](https://lwclick.github.io/zhimai/read/web/web-proposal/) | 第一款浏览器能写网页吗？ |
 
