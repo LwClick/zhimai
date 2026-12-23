@@ -1,0 +1,61 @@
+<label class="reading-size">
+  字号
+  <select aria-label="正文字号" id="reading-size">
+    <option value="small">小号</option>
+    <option value="normal" selected>
+      标准
+    </option>
+    <option value="large">大号</option>
+    <option value="larger">特大</option>
+  </select>
+</label>
+
+<script is:inline>
+  // Apply the saved size before the article is painted.
+  ;(() => {
+    const select = document.getElementById('reading-size')
+    const reader = select.closest('.read')
+    const key = 'zhimai:reading-size'
+    function apply(value) {
+      select.value = value
+      if (select.selectedIndex < 0) select.value = 'normal'
+      reader.dataset.size = select.value
+    }
+    function restore() {
+      try {
+        apply(localStorage.getItem(key) || 'normal')
+      } catch {
+        // The selector still works on this page without browser storage.
+      }
+    }
+    restore()
+    window.addEventListener('pageshow', restore)
+    select.addEventListener('change', () => {
+      apply(select.value)
+      try {
+        localStorage.setItem(key, select.value)
+      } catch {}
+    })
+  })()
+</script>
+
+<style>
+  .reading-size {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.875rem;
+    color: var(--quiet);
+    margin-left: auto;
+    white-space: nowrap;
+  }
+  select {
+    appearance: auto;
+    padding: 4px 6px;
+    cursor: pointer;
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: var(--bg);
+  }
+</style>

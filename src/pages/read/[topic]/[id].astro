@@ -1,5 +1,6 @@
 ---
 import Layout from '../../../components/Layout.astro'
+import ReadingSize from '../../../components/ReadingSize.astro'
 import Recall from '../../../components/Recall'
 import { library, catalog, base } from '../../../lib/data'
 import { ChevronRight, ArrowRight, ArrowLeft, ArrowUpRight, BookOpen } from 'lucide-react'
@@ -28,12 +29,17 @@ const caption =
 
 <Layout title={e.title}>
   <div class={'read ' + t.theme}>
-    <div class="crumb flex items-center gap-2">
-      <a href={base}>专题书架</a>
-      <ChevronRight size={14} />
-      <a href={info.entries[0].url}>{t.title}</a>
-      <ChevronRight size={14} />
-      {e.label}
+    <div class="reading-bar">
+      <div class="crumb flex items-center gap-2">
+        <a href={base}>专题书架</a>
+        <ChevronRight size={14} />
+        <a href={info.entries[0].url}>{t.title}</a>
+        <span class="current-crumb flex items-center gap-2">
+          <ChevronRight size={14} />
+          {e.label}
+        </span>
+      </div>
+      <ReadingSize />
     </div>
     <div class="columns">
       <aside>
