@@ -1,12 +1,8 @@
-import { readFileSync, readdirSync } from 'node:fs'
 import { compile } from '../src/lib/library.ts'
-const read = (dir: string, ext: string) =>
-  Object.fromEntries(
-    readdirSync(dir, { recursive: true, encoding: 'utf8' })
-      .filter((f) => f.endsWith(ext))
-      .map((f) => [f, readFileSync(dir + '/' + f, 'utf8')]),
-  )
-const library = compile(read('content/notes', '.md'), read('content/topics', '.yaml'))
+import { readLibrary } from './read-library.ts'
+
+const { notes, topics } = readLibrary()
+const library = compile(notes, topics)
 const topic = library.find((t) => t.id === process.argv[2])
 if (!topic) throw Error('可选专题：' + library.map((t) => t.id).join('、'))
 const sections = topic.entries.map((e, i) => {

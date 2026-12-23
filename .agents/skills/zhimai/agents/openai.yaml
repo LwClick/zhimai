@@ -1,0 +1,4 @@
+interface:
+  display_name: "知脉内容助手"
+  short_description: "核查知脉笔记来源、识别重复内容，编排专题与自测并检查草稿"
+  default_prompt: "请用 $zhimai 核对指定资料，查找已有笔记，整理待审稿和自测，列出尚未核实的内容。"

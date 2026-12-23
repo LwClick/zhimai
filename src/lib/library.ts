@@ -1,4 +1,4 @@
-import { parse } from 'yaml'
+import { parse, parseDocument } from 'yaml'
 import { z } from 'zod'
 import MarkdownIt from 'markdown-it'
 import { createHash } from 'node:crypto'
@@ -74,15 +74,19 @@ function sectionText(body: string, focus: string) {
 function unique(entries: { id: string }[]) {
   if (new Set(entries.map((x) => x.id)).size !== entries.length) throw Error('重复 ID')
 }
-function extract(file: string, raw: string) {
+export function parseNote(file: string, raw: string) {
   const parts = /^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/.exec(raw)
   if (!parts || !parts[2].trim()) throw Error(file + ' 缺少元数据或正文')
-  const meta = note.parse(parse(parts[1]))
+  // Inspect diagnostics before conversion so YAML warnings never log draft excerpts.
+  const header = parseDocument(parts[1])
+  if (header.errors.length) throw header.errors[0]
+  if (header.warnings.length) throw Error(file + ' 文件头含不支持的 YAML 语法')
+  const meta = note.parse(header.toJS())
   return { ...meta, body: parts[2] }
 }
 type Files = Record<string, string>
 export function compile(notes: Files, topics: Files) {
-  const pages = Object.entries(notes).map(([f, s]) => extract(f, s))
+  const pages = Object.entries(notes).map(([f, s]) => parseNote(f, s))
   const routes = Object.values(topics)
     .map((s) => topic.parse(parse(s)))
     .sort((a, b) => a.order - b.order)

@@ -3,7 +3,7 @@
 ## 开始一轮工作
 
 1. 先读 [当前进度](docs/STATUS.md)，再看 `git status -sb` 和 `git log -3 --oneline`。以用户本轮要求和实际工作区为准，保留已有改动。
-2. 做内容先读 [写作与投稿规范](CONTRIBUTING.md)，对照同专题的一份笔记和 YAML。改功能时参考 [运行说明](README.md) 和相关测试。只读本轮需要的材料。
+2. 采集、核实、导入或编辑知脉内容时，先读 [知脉 Skill](.agents/skills/zhimai/SKILL.md) 和 [写作与投稿规范](CONTRIBUTING.md)，对照同专题的一份笔记和 YAML。改功能时参考 [运行说明](README.md) 和相关测试。只读本轮需要的材料。
 3. 用户只说「继续」时，以进度页的下一项为起点。建议中的选题不代表已完成，也不构成发布授权。
 
 ## 长期约定
@@ -22,7 +22,7 @@
 | 书架、搜索、专题目录 | `src/lib/data.ts`、`src/components/` |
 | 阅读页、字号和样式 | `src/pages/read/[topic]/[id].astro`、`src/components/ReadingSize.astro`、`src/styles/global.css` |
 | 阅读进度、自测 | `src/lib/progress.ts`、`src/components/Recall.tsx`、`tests/progress.test.ts` |
-| 草稿和视频提纲 | `scripts/draft.ts`、`scripts/outline.ts`、`tests/tools.test.ts` |
+| 草稿、试检和视频提纲 | `scripts/draft.ts`、`scripts/review.ts`、`scripts/outline.ts`、`tests/tools.test.ts` |
 
 ## 收尾与交接
 

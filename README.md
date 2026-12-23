@@ -30,6 +30,14 @@ npm run dev
 
 提交前运行 `npm run check`、`npm test`、`npm run build`。用 `npm run preview` 查看静态构建。GitHub Actions 在主分支推送时按仓库名设置 SITE_BASE，发布 dist 目录。自行部署时请相应调整站点域名和仓库链接。
 
+## 用知脉 Skill 整理内容
+
+项目内的 [知脉 Skill](.agents/skills/zhimai/SKILL.md) 约定了资料采集、逐项核实、查重、编排和交付流程。Codex 可用 `$zhimai`，Claude Code 的项目入口 `.claude/skills/zhimai` 链接到同一目录。若助手未识别入口，可让它直接阅读该文件和[工作示例](.agents/skills/zhimai/references/workflow.md)。不使用 AI 也能运行下方命令。
+
+> 用 $zhimai 检查万维网专题中 CERN 开放软件的日期。列出原始出处、现有笔记和有待确认的内容，只审阅，不改文件。
+
+> 用 $zhimai 把我指定的 Markdown 整理为仓库外的待审稿。保留原件，给出可复用的笔记和一道自测，不发布。
+
 ## 从个人笔记到公开内容
 
 将一份无 YAML 文件头的 Markdown 复制成待审草稿，原件保留。相同短名与内容不会覆盖之前的编辑，内容改变会产生另一份草稿。可用环境变量 ZHIMAI_HOME 指定仓库外的个人目录，默认使用主目录下的 ZhiMai。
@@ -39,6 +47,17 @@ npm run draft -- "$HOME/ZhiMai/notes/example.md" example
 ```
 
 脚本只读指定文件，不会自动上传或发布。检查 `~/ZhiMai/drafts/` 中的草稿，补上摘要和出处，移除私人资料，再按[贡献说明](CONTRIBUTING.md)加入公开仓库。不要把未获授权的教材、内部文档和 AI 生成的未核实资料放进 Git。
+
+## 只读检查草稿
+
+在仓库根目录执行。第一个命令用公开笔记演示，第二个命令的参数换成已经补齐文件头的草稿路径。
+
+```sh
+npm run --silent review -- content/notes/cpc-02.md
+npm run --silent review -- "$DRAFT_FILE"
+```
+
+检查只读取指定文件和公开内容，不联网、不写入。结果中的 `matches` 列出 ID、标题、正文或来源网址相同的笔记。共用来源不等于内容重复。遇到同 ID 时会在内存中试改，检查其他专题引用的段落是否仍然存在。上例的 `usedBy` 包含 `congress` 和 `charter`。新稿未接入专题时列表为空。命令通过只说明结构和已有引用有效，史实、版权和隐私仍需逐项核实。
 
 ## 导出视频提纲
 
