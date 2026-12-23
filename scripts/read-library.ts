@@ -1,8 +1,9 @@
 import { lstatSync, readdirSync, readFileSync } from 'node:fs'
+import { covers } from '../src/lib/covers.ts'
 import { join } from 'node:path'
 
 const reserved = new Set(['private', 'drafts', 'raw'])
-const assets = new Set(['blocks.webp', 'book.webp', 'globe.webp', 'lake.webp', 'mark.svg'])
+const assets = new Set([...covers.map((name) => name + '.webp'), 'mark.svg'])
 
 function directory(path: string) {
   if (!lstatSync(path).isDirectory()) throw Error('公开目录不能使用符号链接')

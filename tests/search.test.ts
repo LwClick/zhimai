@@ -11,6 +11,7 @@ const topic = {
   order: 1,
   art: '',
   theme: 'lake',
+  cover: 'lake',
   view: 'timeline',
 } as const
 const catalog: Catalog = [

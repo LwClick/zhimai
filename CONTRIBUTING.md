@@ -55,7 +55,9 @@ quiz:
     label: 发布验收
 ```
 
-专题用 `outline` 按作者编排，或 `timeline` 按起始日期排序，未定年条目放最后。可选主题有 lake、book、blocks、globe。使用 `focus` 只展示一个二级标题下的内容，可在专题条目中覆盖 quiz。使用 `explore` 指向也包含同一 ref 的另一专题。若引用的段落发生在另一个时间，可单独填写 `time`，该视图将使用新日期并省略原会议地点。参见 [charter.yaml](content/topics/charter.yaml)。
+专题用 `outline` 按作者编排，或 `timeline` 按起始日期排序，未定年条目放最后。`theme` 选择配色，可用 lake、book、blocks、globe。每个专题单独填写 `cover`。例如 `cover: archive` 对应 `public/archive.webp`。在[封面清单](src/lib/covers.ts)登记短名，检查书架、精选横幅和阅读页的裁切。使用独立插图，避免不同专题重复配图。历史专题的装饰性插图不作为史料。
+
+使用 `focus` 只展示一个二级标题下的内容，可在专题条目中覆盖 quiz。使用 `explore` 指向也包含同一 ref 的另一专题。若引用的段落发生在另一个时间，可单独填写 `time`，该视图将使用新日期并省略原会议地点。参见 [charter.yaml](content/topics/charter.yaml)。
 
 ## 提交前
 

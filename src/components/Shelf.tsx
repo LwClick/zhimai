@@ -30,7 +30,7 @@ export default function Shelf({ catalog }: { catalog: Catalog }) {
   const { url, label } = start(hero)
   return (
     <>
-      <section className={'feature ' + hero.theme}>
+      <section className={'feature ' + hero.theme} data-cover={hero.cover}>
         <img key={hero.id} src={hero.art} alt="" fetchPriority="high" />
         <div className="featureText" aria-live="polite">
           <div className="eyebrow flex items-center gap-3">
@@ -38,7 +38,7 @@ export default function Shelf({ catalog }: { catalog: Catalog }) {
             精选专题 <span>/</span>{' '}
             {hero.view === 'timeline' ? period || hero.category : hero.category}
           </div>
-          <h1>{hero.title}</h1>
+          <h1 className={hero.title.length >= 9 ? 'long-title' : undefined}>{hero.title}</h1>
           <p>{hero.summary}</p>
           <a className="solid" href={url}>
             {label}

@@ -14,6 +14,7 @@
 | [党章的演变](https://lwclick.github.io/zhimai/read/charter/cpc-02/) | 科学发展观写入党章和列入行动指南分别是哪一年？ |
 | [党的组织体系](https://lwclick.github.io/zhimai/read/organization/org-overview/) | 全国代表大会选举哪些机构？党组和基层党委怎样产生？ |
 | [历届中央组织机构沿革](https://lwclick.github.io/zhimai/read/central-history/central-1921/) | 中央局在不同时期指什么？中央书记处成员的产生办法怎样调整？ |
+| [重要历史会议](https://lwclick.github.io/zhimai/read/meetings/meeting-august/) | 遵义会议与扎西会议分别处理了哪一步？同一次全会的决议与公报为什么日期不同？ |
 | [项目范围管理](https://lwclick.github.io/zhimai/read/scope/scope-boundary/) | 用一次灰度升级，练习区分范围、交付和验收。自拟练习，非官方考题。 |
 | [万维网的诞生](https://lwclick.github.io/zhimai/read/web/web-proposal/) | 第一款浏览器能写网页吗？ |
 
@@ -58,7 +59,7 @@ npm run --silent personal -- search gaoxiang "范围"
 - 笔记本和短名用小写英文、数字和连字符。第一条命令默认创建 `~/ZhiMai/private/gaoxiang/scope-check.private.md`。用本地编辑器修改标题，填写书名、版次、章、节、页码，分开记录教材摘录、个人理解和自拟练习。
 - 导入保留原件和已有文件头，加入 `private: true`。同名不覆盖。保留后缀和私有标记。目录与搜索只读指定笔记本顶层的个人笔记，临时在内存中匹配文件头和正文，输出标题和文件名。搜索词可能留在终端历史中。
 - 个人笔记是本机明文文件。请自行选择可信的存储和备份位置。工具不联网、不生成公开搜索索引，也不会同步到站点。批量制稿跳过个人笔记目录和私有后缀。
-- 准备投稿时，在仓库外另写可公开的草稿，核对授权、出处和隐私后再试检。不要直接去掉个人笔记标记投稿。Git 默认忽略私有后缀，公开笔记校验拒绝私有字段。启动和构建时还会检查公开目录中的链接、私有文件和未登记的静态资源。新增公开插图时须在 [静态资源清单](scripts/read-library.ts) 中登记文件名。
+- 准备投稿时，在仓库外另写可公开的草稿，核对授权、出处和隐私后再试检。不要直接去掉个人笔记标记投稿。Git 默认忽略私有后缀，公开笔记校验拒绝私有字段。启动和构建时还会检查公开目录中的链接、私有文件和未登记的静态资源。新增公开插图时须在 [封面清单](src/lib/covers.ts) 中登记 WebP 文件的短名。
 
 ## 从个人笔记到公开内容
 
@@ -108,7 +109,7 @@ npm run --silent review -- "$DRAFT_FILE"
 npm run --silent outline -- congress
 ```
 
-替换为 `charter`、`organization`、`central-history`、`scope` 或 `web` 可以导出其他专题。输出 JSON 包含笔记 ID、内容版本、摘要口播、问题和出处。每节暂分配 15 秒，实际时长需试读校正。工具不生成配音或视频。
+替换为 `charter`、`organization`、`central-history`、`meetings`、`scope` 或 `web` 可以导出其他专题。输出 JSON 包含笔记 ID、内容版本、摘要口播、问题和出处。每节暂分配 15 秒，实际时长需试读校正。工具不生成配音或视频。
 
 ## 许可
 

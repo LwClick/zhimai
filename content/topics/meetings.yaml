@@ -1,0 +1,25 @@
+id: meetings
+title: 重要历史会议
+category: 党史
+summary: 从八七会议到十一届六中全会，按时间查阅八次会议的地点、议程和文件，区分报告、决议与公报的日期。
+view: timeline
+theme: globe
+cover: microphone
+order: 7
+items:
+  - ref: meeting-august
+    label: 八七会议
+  - ref: meeting-gutian
+    label: 古田会议
+  - ref: meeting-zunyi
+    label: 遵义会议
+  - ref: meeting-wayaobao
+    label: 瓦窑堡会议
+  - ref: meeting-luochuan
+    label: 洛川会议
+  - ref: meeting-xibaipo
+    label: 七届二中全会
+  - ref: meeting-third-plenum
+    label: 十一届三中全会
+  - ref: meeting-sixth-plenum
+    label: 十一届六中全会

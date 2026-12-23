@@ -176,8 +176,7 @@ small {
   overflow: hidden;
   margin-top: 34px;
   background: var(--tint);
-  min-height: 360px;
-  aspect-ratio: 1200/390;
+  min-height: clamp(360px, 31vw, 390px);
   display: flex;
   align-items: center;
 }
@@ -196,15 +195,16 @@ small {
   background: linear-gradient(to right, var(--tint), transparent 36%);
   z-index: -1;
 }
-.feature.lake img {
+.feature[data-cover='lake'] img {
   width: 100%;
   object-position: 70%;
 }
-.feature.lake:after {
+.feature[data-cover='lake']:after {
   width: 100%;
   background: linear-gradient(to right, transparent 20%, var(--tint) 34%, transparent 56%);
 }
 .featureText {
+  container-type: inline-size;
   width: 48%;
   padding: 36px 0 36px 5%;
 }
@@ -226,6 +226,9 @@ small {
   font-size: clamp(38px, 4.5vw, 62px);
   margin: 18px 0 12px;
   letter-spacing: 0.025em;
+}
+.feature h1.long-title {
+  font-size: clamp(1.5rem, 9.5cqw, 3rem);
 }
 .feature p {
   color: #424f48;
@@ -576,13 +579,10 @@ details a {
   font-size: 25px;
 }
 @media (max-width: 950px) {
-  .feature {
-    aspect-ratio: auto;
-  }
-  .feature.lake img {
+  .feature[data-cover='lake'] img {
     object-position: 66%;
   }
-  .feature.lake:after {
+  .feature[data-cover='lake']:after {
     width: 100%;
     background: linear-gradient(to right, var(--tint) 32%, transparent 63%);
   }
@@ -633,8 +633,8 @@ details a {
   .feature {
     margin-top: 20px;
     display: block;
-    min-height: 410px;
-    aspect-ratio: auto;
+    --cover-height: clamp(164px, 44vw, 242px);
+    padding-bottom: calc(var(--cover-height) - 18px);
   }
   .featureText {
     padding: 24px;
@@ -649,17 +649,20 @@ details a {
     max-width: 360px;
   }
   .feature img,
-  .feature.lake img {
+  .feature[data-cover='lake'] img {
     width: 100%;
     top: auto;
     bottom: 0;
-    height: 53%;
+    height: var(--cover-height);
+    object-position: center;
+  }
+  .feature[data-cover='lake'] img {
     object-position: right center;
   }
   .feature:after,
-  .feature.lake:after {
+  .feature[data-cover='lake']:after {
     width: 100%;
-    height: 54%;
+    height: calc(var(--cover-height) + 1px);
     top: auto;
     bottom: 0;
     background: linear-gradient(to bottom, var(--tint), transparent 46%);
@@ -678,6 +681,12 @@ details a {
     bottom: 10px;
     right: 12px;
     padding: 3px;
+  }
+  @media (min-width: 360px) {
+    .switch {
+      bottom: calc(var(--cover-height) + 9px);
+      right: 18px;
+    }
   }
   .shelfHead {
     margin: 28px 0 15px;
@@ -811,7 +820,7 @@ details a {
   .feature h1 {
     font-size: 31px;
   }
-  .feature.lake img {
+  .feature[data-cover='lake'] img {
     object-position: 90% center;
   }
 }

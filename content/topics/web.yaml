@@ -4,6 +4,7 @@ category: 科技史
 summary: 第一台 Web 服务器放在办公室里。三年后，全世界已有五百多台。
 view: timeline
 theme: globe
+cover: globe
 order: 4
 items:
   - ref: web-proposal

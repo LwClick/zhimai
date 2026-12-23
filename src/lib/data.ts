@@ -13,7 +13,7 @@ export const library = compile(notes, topics)
 export const base = import.meta.env.BASE_URL.replace(/\/?$/, '/')
 export const catalog = library.map((t) => ({
   ...t,
-  art: base + t.theme + '.webp',
+  art: base + t.cover + '.webp',
   entries: t.entries.map(({ id, title, summary, label, time }) => ({
     id,
     label,

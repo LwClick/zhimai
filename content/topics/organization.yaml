@@ -4,6 +4,7 @@ category: 党章与组织
 summary: 全国代表大会选举哪些机构？党组和基层党委怎样产生？按党章和相关条例查阅组织设置、职权与程序。
 view: outline
 theme: book
+cover: ginkgo
 order: 5
 items:
   - ref: org-overview

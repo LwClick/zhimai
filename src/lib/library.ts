@@ -1,4 +1,5 @@
 import { parse, parseDocument } from 'yaml'
+import { covers } from './covers.ts'
 import { z } from 'zod'
 import MarkdownIt from 'markdown-it'
 import { createHash } from 'node:crypto'
@@ -58,6 +59,7 @@ const topic = z.strictObject({
   summary: str,
   order: z.number(),
   view: z.enum(['timeline', 'outline']),
+  cover: z.enum(covers),
   theme: z.enum(['lake', 'book', 'blocks', 'globe']).default('book'),
   items: z
     .array(

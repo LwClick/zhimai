@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { compile } from '../src/lib/library.ts'
@@ -171,5 +172,35 @@ test('中央组织沿革按年份排列，各节注明对照年份、来源与�
   for (const entry of topic.entries) {
     assert.ok(entry.time?.caption?.includes(entry.time.start.slice(0, 4)))
     assert.ok(entry.sources.length >= 2 && entry.quiz?.q && entry.quiz.a)
+  }
+})
+
+test('各专题封面均存在，且不重复使用同一张图', () => {
+  const lib = compile(notes, topics)
+  const images = lib.map(({ cover }) => readFileSync(join('public', cover + '.webp')))
+  for (const [i, image] of images.entries()) {
+    assert.equal(image.toString('ascii', 8, 12), 'WEBP')
+    assert.ok(!images.slice(0, i).some((other) => other.equals(image)), lib[i].id)
+  }
+})
+
+test('会议时间轴区分同年不同月份，保留会期、地点、出处和自测', () => {
+  const entries = compile(notes, topics).find((t) => t.id === 'meetings')!.entries
+  assert.deepEqual(
+    entries.map((e) => e.time?.start),
+    [
+      '1927-08-07',
+      '1929-12-28',
+      '1935-01-15',
+      '1935-12-17',
+      '1937-08-22',
+      '1949-03-05',
+      '1978-12-18',
+      '1981-06-27',
+    ],
+  )
+  for (const e of entries) {
+    assert.ok(e.place && e.sources.length && e.quiz?.q && e.quiz.a)
+    if (e.id !== 'meeting-august') assert.ok(e.time?.end)
   }
 })
