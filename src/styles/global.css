@@ -816,6 +816,10 @@ details a {
 }
 
 @media (min-width: 751px) {
+  aside {
+    max-height: calc(100vh - 64px);
+    overflow-y: auto;
+  }
   .timeline a {
     position: relative;
   }

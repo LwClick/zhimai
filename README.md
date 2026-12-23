@@ -2,7 +2,7 @@
 
 [在线阅读](https://lwclick.github.io/zhimai/) · [添加笔记与专题](CONTRIBUTING.md) · [当前进度](docs/STATUS.md) · [协作约定](AGENTS.md)
 
-同一份 Markdown 笔记可以有几种读法。按年份读中共一大到八大，或只看每次党章修订改了哪些条文。两个专题共用原文，各自保留自测题和学习记录。
+同一份 Markdown 笔记可以有几种读法。按年份读中共一大到十大，或只看每次党章修订改了哪些条文。两个专题共用原文，各自保留自测题和学习记录。
 
 ![知脉专题插图，湖上的船与远山](public/lake.webp)
 
@@ -10,8 +10,8 @@
 
 | 专题 | 适合带着什么问题读 |
 | --- | --- |
-| [从一大到八大](https://lwclick.github.io/zhimai/read/congress/cpc-01/) | 为什么 1956 年和 1958 年的会议都叫八大？ |
-| [党章的演变](https://lwclick.github.io/zhimai/read/charter/cpc-02/) | 哪一部党章首次增写总纲？ |
+| [从一大到十大](https://lwclick.github.io/zhimai/read/congress/cpc-01/) | 为什么 1956 年和 1958 年的会议都叫八大？ |
+| [党章的演变](https://lwclick.github.io/zhimai/read/charter/cpc-02/) | 八大和九大党章里的「五年」含义相同吗？ |
 | [项目范围管理](https://lwclick.github.io/zhimai/read/scope/scope-boundary/) | 用一次灰度升级，练习区分范围、交付和验收。自拟练习，非官方考题。 |
 | [万维网的诞生](https://lwclick.github.io/zhimai/read/web/web-proposal/) | 第一款浏览器能写网页吗？ |
 

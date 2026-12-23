@@ -1,7 +1,7 @@
 id: congress
-title: 从一大到八大
+title: 从一大到十大
 category: 党史
-summary: 从嘉兴南湖到北京政协礼堂，沿着时间轴读八次大会，看看代表们讨论了哪些问题。
+summary: 一大为什么转到嘉兴南湖？九大和十大又留下了哪些历史教训？沿时间轴读十次大会。
 view: timeline
 theme: lake
 order: 1
@@ -28,4 +28,10 @@ items:
     explore: charter
   - ref: cpc-08
     label: 中共八大
+    explore: charter
+  - ref: cpc-09
+    label: 中共九大
+    explore: charter
+  - ref: cpc-10
+    label: 中共十大
     explore: charter

@@ -1,7 +1,7 @@
 id: charter
 title: 党章的演变
 category: 党史
-summary: 几名党员可以成立支部？哪一部党章首次增写总纲？从二大读到八大，看看党章改了什么。
+summary: 几名党员可以成立支部？哪一部党章首次增写总纲？从二大读到十大，看看党章改了什么。
 view: timeline
 theme: book
 order: 2
@@ -54,4 +54,20 @@ items:
     quiz:
       q: 八大党章第三十一条中的「五年」和「每年一次」分别指什么？
       a: 全国代表大会每届任期五年，通常每年开一次会。特殊情况下，中央委员会可以决定延期或提前召开。
+    explore: congress
+  - ref: cpc-09
+    label: 大会间隔
+    focus: 从八大到九大，「五年」指什么？
+    time: {start: "1969-04-14"}
+    quiz:
+      q: 八大和九大党章都写了「五年」，含义相同吗？
+      a: 八大党章规定每届任期五年，九大党章规定通常每五年举行一次全国代表大会。
+    explore: congress
+  - ref: cpc-10
+    label: 总纲删改
+    focus: 十大党章删去了哪段话？
+    time: {start: "1973-08-28"}
+    quiz:
+      q: 十大党章把「接班人」一词全部删掉了吗？
+      a: 没有。删去的是指定林彪为接班人的段落，总纲仍然提到培养接班人。
     explore: congress

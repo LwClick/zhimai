@@ -50,11 +50,13 @@ test('大会闭幕和会后修订分属两条时间线', () => {
   assert.equal(find('charter')?.place, undefined)
 })
 
-test('七大和八大的党章页按通过日展示，保留原文和各自的自测', () => {
+test('七大至十大的党章页按通过日展示，保留原文和各自的自测', () => {
   const lib = compile(notes, topics)
   for (const [id, start, end, adopted] of [
     ['cpc-07', '1945-04-23', '1945-06-11', '1945-06-11'],
     ['cpc-08', '1956-09-15', '1956-09-27', '1956-09-26'],
+    ['cpc-09', '1969-04-01', '1969-04-24', '1969-04-14'],
+    ['cpc-10', '1973-08-24', '1973-08-28', '1973-08-28'],
   ]) {
     const find = (topic: string) =>
       lib.find((t) => t.id === topic)?.entries.find((e) => e.id === id)
