@@ -10,6 +10,10 @@
 
 | 专题 | 适合带着什么问题读 |
 | --- | --- |
+| [党的基础知识](https://lwclick.github.io/zhimai/read/basics/basics-start/) | 根本宗旨、初心使命、最高理想和阶段目标有什么区别？ |
+| [党的指导思想](https://lwclick.github.io/zhimai/read/theory/theory-guide/) | 六项行动指南怎样读？理论写进党章和列入行动指南是同一年吗？ |
+| [中国共产党百年历程](https://lwclick.github.io/zhimai/read/history/history-early/) | 四个历史时期怎样衔接？三份历史决议各回顾哪些年份？ |
+| [中国共产党人精神谱系](https://lwclick.github.io/zhimai/read/spirits/spirits-found/) | 对照首批名单和历史背景，选读十五项，附四十六项资料索引。 |
 | [从一大到二十大](https://lwclick.github.io/zhimai/read/congress/cpc-01/) | 2035 年和本世纪中叶分别对应什么目标？ |
 | [党章的演变](https://lwclick.github.io/zhimai/read/charter/cpc-02/) | 科学发展观写入党章和列入行动指南分别是哪一年？ |
 | [党的组织体系](https://lwclick.github.io/zhimai/read/organization/org-overview/) | 全国代表大会选举哪些机构？党组和基层党委怎样产生？ |
@@ -19,6 +23,8 @@
 | [万维网的诞生](https://lwclick.github.io/zhimai/read/web/web-proposal/) | 第一款浏览器能写网页吗？ |
 
 项目范围管理案例配有[暂停与回滚对比](https://lwclick.github.io/zhimai/read/scope/scope-boundary/)、[项目组分工图](https://lwclick.github.io/zhimai/read/scope/scope-breakdown/)和[验收人物关系图](https://lwclick.github.io/zhimai/read/scope/scope-check/)。图表随正文字号调整，窄屏改为纵向阅读。写法见[配图说明](CONTRIBUTING.md#给一篇笔记配图)。
+
+书架可以按党史与党建、软考高项、科技史筛选。专题数和独立笔记数随筛选变化，精选区仍可切换全站专题。
 
 手机上，超过六节的专题会收起目录，点「目录」可展开跳转。长目录会自动定位到当前节。阅读页右上角可以切换小号、标准、大号和特大四档字号，选择保存在当前浏览器中。
 
@@ -109,7 +115,7 @@ npm run --silent review -- "$DRAFT_FILE"
 npm run --silent outline -- congress
 ```
 
-替换为 `charter`、`organization`、`central-history`、`meetings`、`scope` 或 `web` 可以导出其他专题。输出 JSON 包含笔记 ID、内容版本、摘要口播、问题和出处。每节暂分配 15 秒，实际时长需试读校正。工具不生成配音或视频。
+替换为 `basics`、`theory`、`history`、`spirits`、`charter`、`organization`、`central-history`、`meetings`、`scope` 或 `web` 可以导出其他专题。输出 JSON 包含笔记 ID、内容版本、摘要口播、问题和出处。每节暂分配 15 秒，实际时长需试读校正。工具不生成配音或视频。
 
 ## 许可
 

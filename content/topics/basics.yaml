@@ -1,0 +1,29 @@
+id: basics
+title: 党的基础知识
+category: 党史与党建
+summary: 从七一纪念日读起，分清宗旨、初心、理想与阶段目标，再查入党程序和组织生活。
+view: outline
+theme: lake
+cover: compass
+order: -3
+items:
+- ref: basics-start
+  label: 建党与纪念日
+- ref: basics-purpose
+  label: 性质、宗旨与初心
+- ref: basics-ideals
+  label: 理想与中国梦
+- ref: basics-goals
+  label: 两个百年与两步走
+- ref: basics-line
+  label: 基本路线与社会主要矛盾
+- ref: basics-layout
+  label: 五位一体与四个全面
+- ref: basics-terms
+  label: 两个确立、两个维护与四个自信
+- ref: basics-join
+  label: 入党、党籍与党龄
+- ref: basics-life
+  label: 三会一课与组织生活
+- ref: basics-rules
+  label: 六大纪律与五种处分

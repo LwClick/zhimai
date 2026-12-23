@@ -1,7 +1,7 @@
 id: meetings
 title: 重要历史会议
-category: 党史
-summary: 从八七会议到二十届三中全会，按时间查阅十七次会议的议程与文件，对照不同年份的决定、建议和公报。
+category: 党史与党建
+summary: 从八七会议到二十届三中全会，按时间查阅十九次会议，了解工作重心的变化，对照三份历史决议。
 view: timeline
 theme: globe
 cover: microphone
@@ -17,6 +17,8 @@ items:
     label: 瓦窑堡会议
   - ref: meeting-luochuan
     label: 洛川会议
+  - ref: meeting-1945
+    label: 六届七中全会
   - ref: meeting-xibaipo
     label: 七届二中全会
   - ref: meeting-third-plenum
@@ -39,5 +41,7 @@ items:
     label: 十八届三中全会
   - ref: meeting-2018
     label: 十九届三中全会
+  - ref: meeting-2021
+    label: 十九届六中全会
   - ref: meeting-2024
     label: 二十届三中全会

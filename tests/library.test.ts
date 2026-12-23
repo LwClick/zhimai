@@ -199,6 +199,7 @@ test('会议时间轴区分同年不同月份，保留会期、地点、出处�
       '1935-01-15',
       '1935-12-17',
       '1937-08-22',
+      '1944-05-21',
       '1949-03-05',
       '1978-12-18',
       '1981-06-27',
@@ -210,6 +211,7 @@ test('会议时间轴区分同年不同月份，保留会期、地点、出处�
       '2008-10-09',
       '2013-11-09',
       '2018-02-26',
+      '2021-11-08',
       '2024-07-15',
     ],
   )
@@ -219,4 +221,29 @@ test('会议时间轴区分同年不同月份，保留会期、地点、出处�
     assert.equal(!!e.time?.end, !oneDay, e.id)
     if (e.time?.end) assert.ok(e.time.end > e.time.start)
   }
+})
+
+test('党史与党建九个专题可按分类查到，每节有自测和出处，精神谱系索引逐项可查', () => {
+  const topicsInCategory = compile(notes, topics).filter((t) => t.category === '党史与党建')
+  for (const id of [
+    'basics',
+    'theory',
+    'history',
+    'congress',
+    'charter',
+    'organization',
+    'central-history',
+    'meetings',
+    'spirits',
+  ]) {
+    const topic = topicsInCategory.find((t) => t.id === id)
+    assert.ok(topic, id)
+    for (const entry of topic.entries) {
+      assert.ok(entry.sources.length && entry.quiz?.q && entry.quiz.a, entry.id)
+      assert.ok(!entry.html.includes('~'), entry.id)
+    }
+  }
+  const index = topicsInCategory.find((t) => t.id === 'spirits')!.entries[0]
+  const videos = new Set(index.html.match(/https:\/\/www\.12371\.cn\/[^"]+\/VIDE\d+\.shtml/g))
+  assert.equal(videos.size, 46)
 })

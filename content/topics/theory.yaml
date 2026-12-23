@@ -1,0 +1,23 @@
+id: theory
+title: 党的指导思想
+category: 党史与党建
+summary: 对照党章总纲读六项行动指南，分清理论的形成、名称的使用和写入党章的时间。
+view: outline
+theme: book
+cover: lamp
+order: -2
+items:
+- ref: theory-guide
+  label: 行动指南与理论体系
+- ref: theory-marx
+  label: 马克思列宁主义
+- ref: theory-mao
+  label: 毛泽东思想
+- ref: theory-deng
+  label: 邓小平理论
+- ref: theory-three
+  label: “三个代表”重要思想
+- ref: theory-science
+  label: 科学发展观
+- ref: theory-new
+  label: 习近平新时代中国特色社会主义思想

@@ -1,0 +1,37 @@
+id: spirits
+title: 中国共产党人精神谱系
+category: 党史与党建
+summary: 从首批名单选读十五项。把井冈山、瑞金、延安等地的历史事件与后来概括的精神内涵对照起来。
+view: outline
+theme: blocks
+cover: pine
+order: 8
+items:
+- ref: spirits-found
+  label: 建党精神
+- ref: spirits-jinggang
+  label: 井冈山精神
+- ref: spirits-soviet
+  label: 苏区精神
+- ref: spirits-march
+  label: 长征精神
+- ref: spirits-zunyi
+  label: 遵义会议精神
+- ref: spirits-yanan
+  label: 延安精神
+- ref: spirits-resistance
+  label: 抗战精神
+- ref: spirits-xibaipo
+  label: 西柏坡精神
+- ref: spirits-science
+  label: “两弹一星”精神
+- ref: spirits-lei
+  label: 雷锋精神
+- ref: spirits-jiao
+  label: 焦裕禄精神
+- ref: spirits-canal
+  label: 红旗渠精神
+- ref: spirits-reform
+  label: 改革开放精神
+- ref: spirits-space
+  label: 载人航天精神

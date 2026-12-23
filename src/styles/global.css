@@ -848,3 +848,29 @@ details a {
     background: var(--line);
   }
 }
+
+.categories {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 16px 0 22px;
+}
+.categories button {
+  padding: 9px 15px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  font-size: 15px;
+}
+.categories button[aria-pressed='true'] {
+  background: #254e44;
+  color: white;
+}
+@media (max-width: 480px) {
+  .categories {
+    gap: 5px;
+  }
+  .categories button {
+    padding: 10px 9px;
+    font-size: 14px;
+  }
+}

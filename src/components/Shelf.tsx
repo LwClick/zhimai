@@ -13,6 +13,9 @@ import { useProgress } from '../lib/progress'
 export default function Shelf({ catalog }: { catalog: Catalog }) {
   const [index, setIndex] = useState(0)
   const { progress } = useProgress()
+  const [category, setCategory] = useState('全部')
+  const categories = ['全部', ...new Set(catalog.map((t) => t.category))]
+  const visible = catalog.filter((t) => category === '全部' || t.category === category)
   const hero = catalog[index]
   const years = hero.entries.flatMap((e) => (e.year ? [e.year] : []))
   const period =
@@ -65,40 +68,45 @@ export default function Shelf({ catalog }: { catalog: Catalog }) {
       <div className="shelfHead flex items-center justify-between">
         <h2>专题书架</h2>
         <span>
-          {catalog.length} 个专题　/　
-          {new Set(catalog.flatMap((t) => t.entries.map((e) => e.id))).size} 篇笔记
+          {visible.length} 个专题　/　
+          {new Set(visible.flatMap((t) => t.entries.map((e) => e.id))).size} 篇笔记
         </span>
       </div>
+      <div role="group" aria-label="筛选专题" className="categories">
+        {categories.map((name) => (
+          <button key={name} aria-pressed={category === name} onClick={() => setCategory(name)}>
+            {name}
+          </button>
+        ))}
+      </div>
       <div className="shelf">
-        {catalog
-          .filter((t) => t.id !== hero.id)
-          .map((t) => {
-            const read = t.entries.filter((e) => progress[e.key]?.state === 'done').length
-            return (
-              <a className={'cover ' + t.theme} href={start(t).url} key={t.id}>
-                <div className="picture">
-                  <img src={t.art} loading="lazy" alt="" />
+        {visible.map((t) => {
+          const read = t.entries.filter((e) => progress[e.key]?.state === 'done').length
+          return (
+            <a className={'cover ' + t.theme} href={start(t).url} key={t.id}>
+              <div className="picture">
+                <img src={t.art} loading="lazy" alt="" />
+              </div>
+              <div className="coverInfo">
+                <small className="flex gap-2 items-center">
+                  {t.view === 'timeline' ? <Waypoints size={15} /> : <ListTree size={15} />}
+                  {t.category} <span>·</span> {t.view === 'timeline' ? '时间轴' : '章节'}
+                </small>
+                <h3>{t.title}</h3>
+                <p>{t.summary}</p>
+                <div className="meta flex items-center justify-between">
+                  <span className="flex gap-2 items-center">
+                    <BookOpen size={15} />
+                    {read
+                      ? '已掌握 ' + read + ' / ' + t.entries.length
+                      : '共 ' + t.entries.length + ' 节'}
+                  </span>
+                  <ArrowUpRight size={19} />
                 </div>
-                <div className="coverInfo">
-                  <small className="flex gap-2 items-center">
-                    {t.view === 'timeline' ? <Waypoints size={15} /> : <ListTree size={15} />}
-                    {t.category} <span>·</span> {t.view === 'timeline' ? '时间轴' : '章节'}
-                  </small>
-                  <h3>{t.title}</h3>
-                  <p>{t.summary}</p>
-                  <div className="meta flex items-center justify-between">
-                    <span className="flex gap-2 items-center">
-                      <BookOpen size={15} />
-                      {read
-                        ? '已掌握 ' + read + ' / ' + t.entries.length
-                        : '共 ' + t.entries.length + ' 节'}
-                    </span>
-                    <ArrowUpRight size={19} />
-                  </div>
-                </div>
-              </a>
-            )
-          })}
+              </div>
+            </a>
+          )
+        })}
       </div>
     </>
   )

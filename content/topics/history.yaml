@@ -1,0 +1,19 @@
+id: history
+title: 中国共产党百年历程
+category: 党史与党建
+summary: 从 1921 年到 2021 年，沿四个历史时期读大会、会议与文件。最后对照三份历史决议。
+view: outline
+theme: globe
+cover: ridge
+order: -1
+items:
+- ref: history-early
+  label: 1921—1949：从建党到建国
+- ref: history-build
+  label: 1949—1978：改造与建设
+- ref: history-reform
+  label: 1978—2012：改革开放
+- ref: history-century
+  label: 2012—2021：走到建党百年
+- ref: history-resolutions
+  label: 三个历史决议对照
