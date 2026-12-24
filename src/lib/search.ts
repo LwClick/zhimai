@@ -35,15 +35,27 @@ const aliases = new Map(
     党的初心和使命: '初心使命',
     党的初心使命: '初心使命',
     '10个明确': '十个明确',
+    '2个确立': '两个确立',
+    '2个维护': '两个维护',
+    '2个务必': '两个务必',
     '3个务必': '三个务必',
     '4个意识': '四个意识',
     '4个自信': '四个自信',
     '14个坚持': '十四个坚持',
     '6个必须坚持': '六个必须坚持',
-    '8大': '中共八大',
-    中共第八次全国代表大会: '中共八大',
+    '13个方面成就': '十三个方面成就',
   }),
 )
+
+const congressNumbers =
+  '一 二 三 四 五 六 七 八 九 十 十一 十二 十三 十四 十五 十六 十七 十八 十九 二十'.split(' ')
+for (const [i, number] of congressNumbers.entries()) {
+  const label = '中共' + number + '大'
+  for (const prefix of ['', '中共', '中国共产党']) {
+    aliases.set(prefix + (i + 1) + '大', label)
+    for (const n of [number, i + 1]) aliases.set(prefix + '第' + n + '次全国代表大会', label)
+  }
+}
 
 // Avoid counting 十八大 as 八大, or 二十大 as 十大.
 export function matchPosition(value: string, term: string) {
@@ -56,7 +68,10 @@ export function matchPosition(value: string, term: string) {
 }
 
 export function searchCatalog(catalog: SearchTopic[], query: string) {
-  const input = query.trim().toLowerCase()
+  const input = query
+    .trim()
+    .toLowerCase()
+    .replace(/[０-９]/g, (d) => d.normalize('NFKC'))
   const alias = aliases.get(input)
   const terms = alias ? [input, alias] : [input]
   return catalog
@@ -86,14 +101,19 @@ export function searchCatalog(catalog: SearchTopic[], query: string) {
         const end = Math.max(start + 110, pos + term.length)
         const snippet =
           (start ? '…' : '') + context.slice(start, end) + (end < context.length ? '…' : '')
+        const section = block ? block.section : undefined
+        const sectionSources = section
+          ? entry.sources?.filter((s) => s.sections?.includes(section))
+          : undefined
         return [
           {
+            sectionSources,
             ...entry,
             topic: topic.title,
             rank,
             snippet,
             term,
-            url: block && (rank > 2 || alias) ? entry.url + '#' + block.id : entry.url,
+            url: block && (rank > 2 || alias || section) ? entry.url + '#' + block.id : entry.url,
           },
         ]
       }),

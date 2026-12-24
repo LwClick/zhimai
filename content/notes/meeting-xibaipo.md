@@ -5,7 +5,12 @@ summary: 1949 年 3 月，七届二中全会在西柏坡讨论工作重心转移
 time: {start: "1949-03-05", end: "1949-03-13", caption: 1949 年 3 月 5 日至 13 日}
 place: 河北平山西柏坡村
 sources:
-  - {label: 二十大报告 · 开篇, url: "https://www.12371.cn/2022/10/25/ARTI1666705047474465.shtml"}
+  - label: 毛泽东在七届二中全会上的报告 · 1949 年 3 月 5 日
+    url: https://www.marxists.org/chinese/maozedong/marxist.org-chinese-mao-19490305.htm
+    sections: [全国执政前的两项作风要求, 3 月 5 日的报告]
+  - label: 二十大报告 · 开篇
+    url: https://www.12371.cn/2022/10/25/ARTI1666705047474465.shtml
+    sections: [全国执政前的两项作风要求]
   - {label: 2021 年历史决议 · 第一、二部分, url: "https://www.12371.cn/2021/11/16/ARTI1637053281483114.shtml"}
   - {label: 共产党员网 · 西柏坡会议，开幕报告和全会决议, url: "https://news.12371.cn/2015/04/13/ARTI1428889774780878.shtml"}
   - {label: 共产党员网 · 中共七届二中全会的会期和议题, url: "https://www.12371.cn/2022/11/15/VIDE1668470102928507.shtml"}

@@ -2,6 +2,21 @@ import { useEffect, useRef, useState } from 'react'
 import { Search as Glass, X, ArrowUpRight } from 'lucide-react'
 import type { buildSearchIndex } from '../lib/search'
 import { matchPosition, searchCatalog } from '../lib/search'
+function Sources({ title, items }: { title: string; items: { url: string; label: string }[] }) {
+  return (
+    <details>
+      <summary>
+        {title} · {items.length}
+      </summary>
+      {items.map((s) => (
+        <a key={s.url + s.label} href={s.url} target="_blank" rel="noopener">
+          {s.label} ↗
+        </a>
+      ))}
+    </details>
+  )
+}
+
 function Highlight({ text, term }: { text: string; term: string }) {
   const at = matchPosition(text, term)
   if (!term || at < 0) return text
@@ -149,14 +164,12 @@ export default function Search({ indexUrl }: { indexUrl: string }) {
               </a>
               {query.trim() &&
                 (e.sources?.length ? (
-                  <details key={query}>
-                    <summary>笔记出处 · {e.sources.length}</summary>
-                    {e.sources.map((s) => (
-                      <a key={s.url + s.label} href={s.url} target="_blank" rel="noopener">
-                        {s.label} ↗
-                      </a>
-                    ))}
-                  </details>
+                  <div key={query}>
+                    {e.sectionSources?.length ? (
+                      <Sources title="本节出处" items={e.sectionSources} />
+                    ) : null}
+                    <Sources title="笔记出处" items={e.sources} />
+                  </div>
                 ) : (
                   <small className="px-4">原创案例</small>
                 ))}

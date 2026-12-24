@@ -121,3 +121,66 @@ test('每个视图的正文锚点唯一且可达，索引不包含 HTML 和自�
     }
   assert.doesNotMatch(JSON.stringify(index), /"(html|quiz|visual|version)":/)
 })
+
+test('大会数字、全角数字与全称均命中对应届次', () => {
+  for (const [i, entry] of index.find((t) => t.title === '从一大到二十大')!.entries.entries()) {
+    for (const prefix of ['', '中共', '中国共产党']) {
+      for (const q of [
+        prefix + (i + 1) + '大',
+        prefix + '第' + entry.label.slice(2, -1) + '次全国代表大会',
+        prefix + '第' + (i + 1) + '次全国代表大会',
+      ]) {
+        assert.equal(find(q)[0].key, entry.key, q)
+      }
+    }
+  }
+  assert.equal(find('１８大')[0].id, 'cpc-18')
+  assert.equal(find('13个方面成就')[0].id, 'theory-new')
+})
+
+test('按二级标题关联出处，列表、表格沿用所在节，未标注时只列整篇出处', () => {
+  for (const [q, count] of [
+    ['两个结合', 2],
+    ['十个明确', 2],
+    ['强军目标涉及', 2],
+    ['十四个坚持', 1],
+    ['推动构建人类命运共同体、全面从严治党', 1],
+    ['十三个方面成就', 2],
+    ['六个必须坚持', 1],
+  ] as const) {
+    const hit = find(q).find((h) => h.id === 'theory-new')!
+    assert.equal(hit.sectionSources?.length, count, q)
+  }
+  assert.equal(find('北京政协礼堂')[0].sectionSources, undefined)
+  const path = Object.keys(notes).find((k) => k.endsWith('theory-new.md'))!
+  assert.throws(
+    () =>
+      compile(
+        { ...notes, [path]: notes[path].replace('## 十个明确分别说了什么？', '## 改名') },
+        topics,
+      ),
+    /不存在的段落/,
+  )
+})
+
+test('基础知识和会议速查区分历史决议、党章与两份报告', () => {
+  for (const [query, alias] of [
+    ['两个确立', '2个确立'],
+    ['两个维护', '2个维护'],
+    ['四个意识', '4个意识'],
+    ['四个自信', '4个自信'],
+    ['两个务必', '2个务必'],
+    ['三个务必', '3个务必'],
+  ]) {
+    const hit = find(query)[0]
+    assert.equal(hit.id, query === '两个务必' ? 'meeting-xibaipo' : 'basics-terms')
+    assert.match(hit.url, /#p-/)
+    assert.equal(find(alias)[0].url, hit.url)
+    assert.deepEqual(
+      hit.sectionSources?.map((s) => s.url.split('/').pop()),
+      query.endsWith('务必')
+        ? ['marxist.org-chinese-mao-19490305.htm', 'ARTI1666705047474465.shtml']
+        : ['ARTI1637053281483114.shtml', 'ARTI1666788342244946.shtml'],
+    )
+  }
+})

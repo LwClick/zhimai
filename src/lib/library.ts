@@ -48,7 +48,13 @@ const note = z
     time: time.optional(),
     place: str.optional(),
     sources: z
-      .array(z.strictObject({ label: str, url: z.url({ protocol: /^https?$/ }) }))
+      .array(
+        z.strictObject({
+          label: str,
+          sections: z.array(str).min(1).optional(),
+          url: z.url({ protocol: /^https?$/ }),
+        }),
+      )
       .default([]),
   })
   .refine((n) => n.original || n.sources.length, '请提供出处或明确标记原创')
@@ -76,15 +82,17 @@ const topic = z.strictObject({
 })
 const md = new MarkdownIt({ html: false }).disable('image')
 // Extract only visible text, after focus selection. Identical excerpts keep the same anchor.
-function renderBody(text: string) {
+function renderBody(text: string, sources: z.infer<typeof note>['sources'], focus?: string) {
+  let section = focus
   const tokens = md.parse(text, {})
-  const blocks: { id: string; text: string; heading?: boolean }[] = []
+  const blocks: { id: string; text: string; heading?: boolean; section?: string }[] = []
   const counts = new Map<string, number>()
   for (const [i, token] of tokens.entries()) {
     let target = token
     let value = token.content
     if (token.type === 'inline') {
       target = tokens[i - 1]
+      if (target.tag === 'h2' && target.level === 0) section = token.content
       // Tight lists suppress their paragraph tags.
       if (target.hidden) target = tokens[i - 2]
       value = (token.children ?? [])
@@ -98,7 +106,12 @@ function renderBody(text: string) {
     counts.set(key, count)
     const id = count === 1 ? key : key + '-' + count
     target.attrSet('id', id)
-    blocks.push({ id, text: value, heading: target.type === 'heading_open' || undefined })
+    blocks.push({
+      id,
+      text: value,
+      section: sources.some((s) => section && s.sections?.includes(section)) ? section : undefined,
+      heading: target.type === 'heading_open' || undefined,
+    })
   }
   return { html: md.renderer.render(tokens, md.options, {}), blocks }
 }
@@ -134,6 +147,8 @@ export function parseNote(file: string, raw: string) {
   if (header.errors.length) throw header.errors[0]
   if (header.warnings.length) throw Error(file + ' 文件头含不支持的 YAML 语法')
   const meta = note.parse(header.toJS())
+  const sections = new Set(meta.sources.flatMap((s) => s.sections ?? []))
+  for (const section of sections) sectionText(parts[2], section)
   return { ...meta, body: parts[2] }
 }
 type Files = Record<string, string>
@@ -173,7 +188,7 @@ export function compile(notes: Files, topics: Files) {
         label: item.label,
         explore: item.explore,
         quiz: item.quiz || meta.quiz,
-        ...renderBody(text),
+        ...renderBody(text, meta.sources, item.focus),
       }
     })
     if (t.view === 'timeline')
