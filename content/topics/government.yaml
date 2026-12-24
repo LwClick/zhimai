@@ -8,30 +8,30 @@ cover: colonnade
 order: 9
 items:
   - ref: civil-ranks
-    label: 公务员职务、职级与级别
+    label: 职务、职级与级别
   - ref: council-agencies
     label: 国务院机构与职责
   - ref: office-records
     label: 现任负责人怎么查
   - ref: state-offices
-    label: 历任国家主席与国务院总理
+    label: 历任主席与总理
   - ref: local-government
     label: 地方政府怎么设置
   - ref: party-state-bodies
-    label: 党委、人大、政府、政协和纪委监委
+    label: 五类党政机关
   - ref: state-leadership-history
-    label: 历届委员长、政协主席与监委主任
+    label: 历届委员长与监委主任
   - ref: council-heads
-    label: 国务院组成部门负责人
+    label: 国务院部委负责人
   - ref: civil-service-entry
-    label: 公务员录用、晋升与交流
+    label: 录用、晋升与交流
   - ref: civil-service-exit
-    label: 公务员考核、辞退与退休
+    label: 考核、辞退与退休
   - ref: constitution-history
-    label: 四部宪法与五次修正案
+    label: 四部宪法与修宪
   - ref: npc-legislation
-    label: 法律、法规与规章的效力位阶
+    label: 立法效力位阶
   - ref: gov-four-budgets
-    label: 政府预算的“四本账”
+    label: 政府预算四本账
   - ref: gov-staffing-types
-    label: 行政编、参公、事业编与国企员工
+    label: 四类编制边界

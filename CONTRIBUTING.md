@@ -32,7 +32,7 @@ quiz:
 在自己的项目里找一条约定，写出可以验收它的证据。
 ```
 
-史实与外部资料请提供 `sources`，每条包含 `label` 和 `url`。只有自拟内容可以用 `original: true` 代替出处。日期可选，参考[二大笔记](content/notes/cpc-02.md)，用引号保留年、月、日精度。正文采用 Markdown，禁用嵌入 HTML 和图片加载。自测题可选。
+史实与外部资料请提供 `sources`，每条包含 `label` 和 `url`。只有自拟内容可以用 `original: true` 代替出处。日期可选，参考[二大笔记](content/notes/cpc-02.md)，用引号保留年、月、日精度。日期支持公元前负年份（如 `-0221`）与早期正年份（如 `0618`），禁止写公元 `0` 年；存在断代口径差异时在正文或 `caption` 写明。涉及现任名单或现行法规等时效性内容，注明核对日期与适用版本。正文采用 Markdown，禁用嵌入 HTML 和图片加载。自测题可选。正文表格尽量不超过 4 列，单元格使用短语。
 
 党史与党建笔记的每个二级标题都要有可核对的出处，其他专题也可按节标注。在对应的来源条目中加 `sections`，例如 `sections: [十个明确分别说了什么？, 十三个方面成就在哪一段？]`。逐节核对原文后再填写，名称须与唯一的二级标题完全一致。阅读页每节末尾和搜索命中该节的标题、正文、列表或表格时都会显示「本节出处」。只适用于整篇的资料不填这个字段。参见[指导思想笔记](content/notes/theory-new.md)。
 
@@ -46,7 +46,7 @@ quiz:
 | `relations` 人物关系 | `links` 每项按 `from`、`action`、`to` 写明谁对谁做了什么 | [验收交接](content/notes/scope-check.md) |
 | `comparison` 知识对比 | `columns` 填两个对象，`rows` 每行依次填比较项、左侧说明、右侧说明 | [暂停与回滚](content/notes/scope-boundary.md) |
 
-图在全文末尾显示，只引用某个 `focus` 段落时省略。保留正文里的关键信息，避免读者必须靠颜色或箭头才能理解。
+`organization` 仅用于真实并列或隶属的组织结构，建议 2–4 组，每条 `duties` 不超过 12 字；对比用 `comparison`；上下层级递进不要硬套并列树形图。图在全文末尾显示，只引用某个 `focus` 段落时省略。保留正文里的关键信息，避免读者必须靠颜色或箭头才能理解。
 
 ## 让读者找到它
 
@@ -57,7 +57,7 @@ quiz:
     label: 发布验收
 ```
 
-专题用 `outline` 按作者编排，或 `timeline` 按起始日期排序，未定年条目放最后。`theme` 选择配色，可用 lake、book、blocks、globe。每个专题单独填写 `cover`。例如 `cover: archive` 对应 `public/archive.webp`。在[封面清单](src/lib/covers.ts)登记短名，检查书架、精选横幅和阅读页的裁切。使用独立插图，避免不同专题重复配图。历史专题的装饰性插图不作为史料。
+`label` 控制在 4–10 字，完整问题放在笔记 `title`。专题用 `outline` 按作者编排，或 `timeline` 按起始日期排序，未定年条目放最后。`theme` 选择配色，可用 lake、book、blocks、globe。每个专题独享一张不重复的 `.webp` 封面，无文字、主体偏右中、左侧留白以适配精选横幅渐变，建议 1200×675、小于 80KB。例如 `cover: archive` 对应 `public/archive.webp`，并在[封面清单](src/lib/covers.ts)登记短名。检查书架、精选横幅和阅读页的裁切。历史专题的装饰性插图不作为史料。
 
 使用 `focus` 只展示一个二级标题下的内容，可在专题条目中覆盖 quiz。使用 `explore` 指向也包含同一 ref 的另一专题。若引用的段落发生在另一个时间，可单独填写 `time`，该视图将使用新日期并省略原会议地点。参见 [charter.yaml](content/topics/charter.yaml)。
 

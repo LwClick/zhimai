@@ -85,7 +85,7 @@ nav .active {
   font-weight: 600;
   color: var(--ink);
 }
-.active:after {
+nav .active:after {
   content: '';
   position: absolute;
   bottom: -1px;
@@ -588,7 +588,7 @@ details a {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 10px;
-  margin: 0 0 24px;
+  margin: 14px 0 24px;
   font-size: 0.875rem;
   color: var(--quiet);
 }
@@ -844,7 +844,7 @@ details a {
   }
   .prose th,
   .prose td {
-    min-width: 4.5em;
+    min-width: 6em;
     padding: 8px 6px;
     vertical-align: top;
   }

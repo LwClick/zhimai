@@ -18,7 +18,7 @@
 - 党史与党建 97 篇已逐篇精修，保留原 ID 和 19 个党章摘读入口。补充[指导思想的三组概括](../content/notes/theory-new.md)、[遵义会议前后](../content/notes/meeting-zunyi.md)、[组织程序](../content/notes/org-discipline.md)及精神表述的史料背景。十四大中顾委决议改引人民网的决议正文。
 
 - 13 个专题、124 篇独立笔记，共 145 个静态页面。书架按分类筛选，统计按笔记 ID 去重。「党史与党建」共 9 个专题、99 篇独立笔记，「政治制度」1 个专题、14 篇独立笔记，「中国历史」1 个专题、5 篇独立笔记。
-- [党的基础知识](../content/topics/basics.yaml) 10 节、[党的指导思想](../content/topics/theory.yaml) 7 节、[中国共产党百年历程](../content/topics/history.yaml) 5 节、[中国共产党人精神谱系](../content/topics/spirits.yaml) 15 节。首节附第一批 46 项外部索引。
+- [党的基础知识](../content/topics/basics.yaml) 10 节、[党的指导思想](../content/topics/theory.yaml) 7 节、[中国共产党百年历程](../content/topics/history.yaml) 5 节、[中国共产党人精神谱系](../content/topics/spirits.yaml) 14 节。首节附第一批 46 项外部索引。
 - [大会专题](../content/topics/congress.yaml)从一大到二十大共 20 节，[党章专题](../content/topics/charter.yaml)复用二大至二十大的 19 段正文。[党的组织体系](../content/topics/organization.yaml)共 10 节，按 2022 年党章与配套条例标注条号，配有 4 张图和 10 道自测。另有灰度升级案例和万维网早期历史。
 - [重要历史会议](../content/topics/meetings.yaml)收录 1927 至 2026 年的二十一次会议，含十二届至二十届三中全会，按会期和文件日期区分议程、决议和公报。六届七中全会、十一届六中全会、十九届六中全会与三个历史决议对照页关联。各专题独立配置封面。
 - [历届中央组织机构沿革](../content/topics/central-history.yaml)按 12 个时间节点对照一大至二十大的会议资料和党章条文，含两张对比图、一张关系图与条号对照表。

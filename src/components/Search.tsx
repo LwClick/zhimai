@@ -175,7 +175,16 @@ export default function Search({ indexUrl }: { indexUrl: string }) {
           </p>
           {catalog && !query.trim() && (
             <div className="quick">
-              {['十个明确', '三个务必', '四个意识', '八大', '党的宗旨', '公务员职级', '国务院部门'].map(
+              {[
+                '十个明确',
+                '三个务必',
+                '四个意识',
+                '八大',
+                '党的宗旨',
+                '公务员职级',
+                '国务院部门',
+                '三省六部',
+              ].map(
                 (q) => (
                   <button
                     key={q}

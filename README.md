@@ -13,7 +13,7 @@
 | [党的基础知识](https://lwclick.github.io/zhimai/read/basics/basics-start/) | 根本宗旨、初心使命、最高理想和阶段目标有什么区别？ |
 | [党的指导思想](https://lwclick.github.io/zhimai/read/theory/theory-guide/) | 六项行动指南怎样读？理论写进党章和列入行动指南是同一年吗？ |
 | [中国共产党百年历程](https://lwclick.github.io/zhimai/read/history/history-early/) | 四个历史时期怎样衔接？三份历史决议各回顾哪些年份？ |
-| [中国共产党人精神谱系](https://lwclick.github.io/zhimai/read/spirits/spirits-found/) | 对照首批名单和历史背景，选读十五项，附四十六项资料索引。 |
+| [中国共产党人精神谱系](https://lwclick.github.io/zhimai/read/spirits/spirits-found/) | 对照首批名单和历史背景，选读十四项，附四十六项资料索引。 |
 | [从一大到二十大](https://lwclick.github.io/zhimai/read/congress/cpc-01/) | 2035 年和本世纪中叶分别对应什么目标？ |
 | [党章的演变](https://lwclick.github.io/zhimai/read/charter/cpc-02/) | 科学发展观写入党章和列入行动指南分别是哪一年？ |
 | [党的组织体系](https://lwclick.github.io/zhimai/read/organization/org-overview/) | 全国代表大会选举哪些机构？党组和基层党委怎样产生？ |
