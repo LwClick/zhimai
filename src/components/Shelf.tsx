@@ -8,14 +8,36 @@ import {
   ChevronRight,
 } from 'lucide-react'
 import type { Catalog } from '../lib/data'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useProgress } from '../lib/progress'
+
+function categoryList(catalog: Catalog) {
+  const names = [...new Set(catalog.map((t) => t.category))]
+  const preferred = ['党史与党建', '政治制度', '中国历史']
+  return [
+    '全部',
+    ...preferred.filter((name) => names.includes(name)),
+    ...names.filter((name) => !preferred.includes(name)),
+  ]
+}
+
 export default function Shelf({ catalog }: { catalog: Catalog }) {
   const [index, setIndex] = useState(0)
   const { progress } = useProgress()
   const [category, setCategory] = useState('全部')
-  const categories = ['全部', ...new Set(catalog.map((t) => t.category))]
+  const categories = categoryList(catalog)
   const visible = catalog.filter((t) => category === '全部' || t.category === category)
+  useEffect(() => {
+    const requested = new URLSearchParams(location.search).get('category')
+    if (requested && categories.includes(requested)) setCategory(requested)
+  }, [])
+  function selectCategory(name: string) {
+    setCategory(name)
+    const url = new URL(location.href)
+    if (name === '全部') url.searchParams.delete('category')
+    else url.searchParams.set('category', name)
+    history.replaceState(history.state, '', url.toString())
+  }
   const hero = catalog[index]
   const years = hero.entries.flatMap((e) => (e.year ? [e.year] : []))
   const period =
@@ -68,13 +90,17 @@ export default function Shelf({ catalog }: { catalog: Catalog }) {
       <div className="shelfHead flex items-center justify-between">
         <h2>专题书架</h2>
         <span>
-          {visible.length} 个专题　/　
+          {visible.length} 个专题{' / '}
           {new Set(visible.flatMap((t) => t.entries.map((e) => e.id))).size} 篇笔记
         </span>
       </div>
       <div role="group" aria-label="筛选专题" className="categories">
         {categories.map((name) => (
-          <button key={name} aria-pressed={category === name} onClick={() => setCategory(name)}>
+          <button
+            key={name}
+            aria-pressed={category === name}
+            onClick={() => selectCategory(name)}
+          >
             {name}
           </button>
         ))}

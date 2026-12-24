@@ -1,0 +1,19 @@
+id: ancient-institutions
+title: 中国古代五大制度演变
+category: 中国历史
+summary: 从三公九卿到军机处、从分封郡县到行省督抚，沿中枢、地方、选官、赋税与兵制五条主线读懂古代治理。
+view: outline
+theme: book
+cover: scroll
+order: 10
+items:
+  - ref: inst-central-gov
+    label: 中枢官制演变
+  - ref: inst-local-gov
+    label: 地方行政与防割据
+  - ref: inst-official-selection
+    label: 选官与科举制
+  - ref: inst-tax-land
+    label: 赋税与土地制度
+  - ref: inst-military
+    label: 古代兵制变迁

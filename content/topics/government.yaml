@@ -27,3 +27,11 @@ items:
     label: 公务员录用、晋升与交流
   - ref: civil-service-exit
     label: 公务员考核、辞退与退休
+  - ref: constitution-history
+    label: 四部宪法与五次修正案
+  - ref: npc-legislation
+    label: 法律、法规与规章的效力位阶
+  - ref: gov-four-budgets
+    label: 政府预算的“四本账”
+  - ref: gov-staffing-types
+    label: 行政编、参公、事业编与国企员工

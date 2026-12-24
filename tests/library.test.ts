@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { compile } from '../src/lib/library.ts'
+import { compile, formatDate, formatYear, parseDate } from '../src/lib/library.ts'
 import { readLibrary } from '../scripts/read-library.ts'
 import { join } from 'node:path'
 
@@ -223,6 +223,102 @@ test('会议时间轴区分同年不同月份，保留会期、地点、出处�
     assert.equal(!!e.time?.end, !oneDay, e.id)
     if (e.time?.end) assert.ok(e.time.end > e.time.start)
   }
+})
+
+function dateNote(id: string, time?: string) {
+  return `---
+id: ${id}
+title: ${id}
+summary: 日期测试
+original: true
+${time ? `time: ${time}\n` : ''}---
+正文
+`
+}
+
+function dateTopic(items: [string, string][]) {
+  return `id: date-test
+title: 日期测试
+category: 党史与党建
+summary: 日期测试
+order: 1
+view: timeline
+cover: lake
+items:
+${items.map(([ref, label]) => `  - { ref: ${ref}, label: "${label}" }`).join('\n')}
+`
+}
+
+function compileDate(time: string) {
+  return compile(
+    { 'date-a.md': dateNote('date-a', time) },
+    { 'date-test.yaml': dateTopic([['date-a', '测试']]) },
+  )
+}
+
+test('公元前与早期正年份日期合法解析并正确展示', () => {
+  for (const value of ['-2070', '-0221', '-0202-02', '0618', '618', '1921-07-23'])
+    assert.ok(parseDate(value), value)
+  assert.equal(formatYear('-0221'), '前221')
+  assert.equal(formatYear('0618'), '618')
+  assert.equal(formatYear('1921-07-23'), '1921')
+  assert.equal(formatDate('-0221'), '公元前 221 年')
+  assert.equal(formatDate('-0202-02'), '公元前 202 年 2 月')
+  assert.equal(formatDate('0618'), '618 年')
+  assert.equal(formatDate('1921-07-23'), '1921 年 7 月 23 日')
+})
+
+test('拒绝公元 0 年与不存在的日期', () => {
+  for (const value of ['0', '0000', '-0000', '2024-02-30', '1922-02-31', '1922-13-01'])
+    assert.equal(parseDate(value), undefined, value)
+  for (const value of ['0000', '-0000', '2024-02-30', '1922-13-01'])
+    assert.throws(() => compileDate(`{ start: "${value}" }`), /无效日期/, value)
+})
+
+test('时间区间按实际时间顺序校验，公元前也不倒置', () => {
+  assert.equal(compileDate('{ start: "-0221", end: "-0207" }').length, 1)
+  assert.throws(
+    () => compileDate('{ start: "-0202", end: "-0221" }'),
+    /时间区间倒置/,
+  )
+  assert.throws(
+    () => compileDate('{ start: "1921-07-23", end: "1921-07-22" }'),
+    /时间区间倒置/,
+  )
+})
+
+test('时间轴按数值时间排序，公元前与公元后混排且未定年排最后', () => {
+  const rows: [string, string | undefined, string][] = [
+    ['ce-1927', '1927-08-07', '1927'],
+    ['bce-2070', '-2070', '前2070'],
+    ['undated', undefined, '未定年'],
+    ['ce-1921', '1921-07-23', '1921'],
+    ['bce-0202', '-0202', '前202'],
+    ['bce-0221', '-0221', '前221'],
+    ['early-0025', '0025', '25'],
+    ['early-0618', '0618', '618'],
+  ]
+  const notes = Object.fromEntries(
+    rows.map(([id, start]) => [
+      id + '.md',
+      dateNote(id, start ? `{ start: "${start}" }` : undefined),
+    ]),
+  )
+  const topic = dateTopic(rows.map(([id, , label]) => [id, label]))
+  const entries = compile(notes, { 'date-test.yaml': topic })[0].entries
+  assert.deepEqual(
+    entries.map((e) => e.id),
+    [
+      'bce-2070',
+      'bce-0221',
+      'bce-0202',
+      'early-0025',
+      'early-0618',
+      'ce-1921',
+      'ce-1927',
+      'undated',
+    ],
+  )
 })
 
 test('党史与党建九个专题可按分类查到，每节有自测和出处，精神谱系索引逐项可查', () => {

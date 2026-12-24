@@ -4,6 +4,7 @@ import Layout from '../../../components/Layout.astro'
 import ReadingSize from '../../../components/ReadingSize.astro'
 import Recall from '../../../components/Recall'
 import { library, catalog, base } from '../../../lib/data'
+import { formatDate } from '../../../lib/library'
 import {
   ChevronDown,
   ChevronRight,
@@ -27,15 +28,10 @@ const next = info.entries[i + 1],
 const related = catalog.find((c) => c.id === e.explore)
 const dest = related?.entries.find((r) => r.id === e.id)
 const titleBreak = e.title.indexOf('：') + 1
-const caption =
-  e.time?.caption ??
-  e.time?.start
-    .split('-')
-    .map((v, j) => Number(v) + [' 年 ', ' 月 ', ' 日'][j])
-    .join('')
+const caption = e.time?.caption ?? (e.time ? formatDate(e.time.start) : undefined)
 ---
 
-<Layout title={e.title}>
+<Layout title={e.title} description={e.summary || t.summary}>
   <div class={'read ' + t.theme}>
     <div class="reading-bar">
       <div class="crumb flex items-center gap-2">
@@ -136,7 +132,7 @@ const caption =
         )}
         {e.sources.length > 0 && (
           <details>
-            <summary>资料来源 · {e.sources.length}</summary>
+            <summary>笔记出处 · {e.sources.length}</summary>
             {e.sources.map((s) => (
               <a target="_blank" rel="noopener" href={s.url}>
                 {s.label}

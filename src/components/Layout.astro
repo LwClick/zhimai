@@ -2,7 +2,11 @@
 import { base } from '../lib/data'
 import '../styles/global.css'
 import Search from './Search'
-const { title, learning = false } = Astro.props
+const {
+  title,
+  learning = false,
+  description = '按专题读党史与党建、政治制度与国家机构，跟着案例学项目管理，了解科技史。每节都可以自测。',
+} = Astro.props
 ---
 
 <!doctype html>
@@ -10,10 +14,7 @@ const { title, learning = false } = Astro.props
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      name="description"
-      content="按时间读党史和万维网发展史，跟着案例学项目管理。每节都可以自测。"
-    />
+    <meta name="description" content={description} />
     <title>{title} · 知脉</title>
     <link rel="icon" href={base + 'mark.svg'} type="image/svg+xml" />
   </head>

@@ -1,20 +1,19 @@
 import { parse, parseDocument } from 'yaml'
 import { covers } from './covers.ts'
+import { dateKey, formatDate, formatYear, parseDate, validRange, type ParsedDate } from './date.ts'
 import { z } from 'zod'
 import MarkdownIt from 'markdown-it'
 import { createHash } from 'node:crypto'
 
+export { dateKey, formatDate, formatYear, parseDate, type ParsedDate }
+
 const str = z.string().trim().min(1)
 const id = str.regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
-const date = str.regex(/^\d{4}(?:-\d{2}(?:-\d{2})?)?$/).refine((v) => {
-  const full = (v + '-01-01').slice(0, 10)
-  const d = new Date(full)
-  return !Number.isNaN(+d) && d.toISOString().startsWith(full)
-}, '无效日期')
+const date = str.refine((v) => !!parseDate(v), '无效日期')
 const quiz = z.strictObject({ q: str, a: str })
 const time = z
   .strictObject({ start: date, end: date.optional(), caption: str.optional() })
-  .refine((t) => !t.end || t.end.padEnd(10, '9') >= t.start, '时间区间倒置')
+  .refine((t) => validRange(t.start, t.end), '时间区间倒置')
 
 const group = z.strictObject({ name: str, duties: z.array(str).min(1) })
 const link = z
@@ -211,7 +210,11 @@ export function compile(notes: Files, topics: Files) {
       }
     })
     if (t.view === 'timeline')
-      entries.sort((a, b) => (a.time?.start ?? 'z').localeCompare(b.time?.start ?? 'z'))
+      entries.sort((a, b) => {
+        if (!a.time) return b.time ? 1 : 0
+        if (!b.time) return -1
+        return dateKey(a.time.start) - dateKey(b.time.start)
+      })
     return { ...t, entries }
   })
 }

@@ -4,6 +4,10 @@ import { catalog } from '../lib/data'
 import Study from '../components/Study'
 ---
 
-<Layout title="我的学习" learning>
+<Layout
+  title="我的学习"
+  learning
+  description="查看知脉的本地学习记录与待复习内容，导出或导入 JSON 备份。"
+>
   <Study client:load catalog={catalog} />
 </Layout>

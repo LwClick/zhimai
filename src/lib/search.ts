@@ -1,5 +1,6 @@
 import type { Topic } from './library.ts'
 import type { Catalog } from './data.ts'
+import { formatYear } from './date.ts'
 
 type Entry = Topic['entries'][number]
 type SearchTopic = Pick<Topic, 'title' | 'category'> & {
@@ -19,7 +20,7 @@ export function buildSearchIndex(library: Topic[], base: string): SearchTopic[] 
         label,
         title,
         summary,
-        year: time?.start.slice(0, 4),
+        year: time ? formatYear(time.start) : undefined,
         blocks,
         sources,
       }
@@ -77,6 +78,7 @@ const aliases = new Map(
     职级和级别的区别: '同一个职级',
     政府有哪些部门: '国务院组成部门有哪些',
     国务院有哪些部门: '国务院组成部门有哪些',
+    国务院部门: '国务院组成部门有哪些',
     政府部门: '国务院组成部门有哪些',
     现任总理是谁: '国务院总理是谁',
     现任国务院总理是谁: '国务院总理是谁',

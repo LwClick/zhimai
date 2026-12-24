@@ -4,7 +4,10 @@
 
 ## 已完成
 
-- [公务员与国家机构](../content/topics/government.yaml)在「政治制度」分类下共 10 篇、41 节和 10 道自测，按节列出处。首批覆盖职务职级与级别、国务院机构与分工、[总理和财政部部长任命实例](../content/notes/office-records.md)、[国家主席与总理历届更迭](../content/notes/state-offices.md)。本轮补齐[地方政府](../content/notes/local-government.md)、[党政机关关系](../content/notes/party-state-bodies.md)、[历届委员长与政协主席](../content/notes/state-leadership-history.md)、[26 个组成部门负责人与 2023 年以来变动](../content/notes/council-heads.md)、[公务员录用晋升调任](../content/notes/civil-service-entry.md)和[考核辞退退休](../content/notes/civil-service-exit.md)。名录核对于 2026-12-24，工业和信息化部、自然资源部两个部长岗位按名录空缺列示。支持“政府有哪些部门”“地方政府”“国务院部长”“公务员退休”等问法。
+- 新增「中国历史」分类与[中国古代五大制度演变](../content/topics/ancient-institutions.yaml)专题（配专属竹简封面 `scroll.webp`），共 5 篇（中枢官制、地方行政、选官科举、赋税土地、古代兵制），每篇均配有 `visual` 图表、自测和逐节核实出处。
+- [公务员与国家机构](../content/topics/government.yaml)由 10 篇扩充至 14 篇，补齐[四部宪法与五次修正案](../content/notes/constitution-history.md)、[立法法效力位阶](../content/notes/npc-legislation.md)、[政府预算“四本账”](../content/notes/gov-four-budgets.md)和[行政编、参公、事业编与国企员工](../content/notes/gov-staffing-types.md)，全专题每节均附官方出处与搜索回归测试。
+- 优化阅读与交互体验并升级底层日期引擎：书架分类顺序聚合「党史与党建 / 政治制度 / 中国历史」并同步 URL 查询参数、修正书架统计分隔符与移动端表格折行；知识速查新增 `↑/↓` 键盘选择、清空按钮及新模块常用词；「我的学习」新增纯本地 JSON 导出与容错合并导入；阅读页透传专属页面简介并统一「笔记出处」文案；抽离无依赖的 [date.ts](../src/lib/date.ts) 支持公元前负年份、早期正年份校验、数值时间轴排序与格式化，为后续中国朝代时间轴铺路。
+- [公务员与国家机构](../content/topics/government.yaml)首批及前序 10 篇覆盖职务职级与级别、国务院机构与分工、[总理和财政部部长任命实例](../content/notes/office-records.md)、[国家主席与总理历届更迭](../content/notes/state-offices.md)、[地方政府](../content/notes/local-government.md)、[党政机关关系](../content/notes/party-state-bodies.md)、[历届委员长与政协主席](../content/notes/state-leadership-history.md)、[26 个组成部门负责人与 2023 年以来变动](../content/notes/council-heads.md)、[公务员录用晋升调任](../content/notes/civil-service-entry.md)和[考核辞退退休](../content/notes/civil-service-exit.md)。名录核对于 2026-12-24，工业和信息化部、自然资源部两个部长岗位按名录空缺列示。
 
 - [入党程序](../content/notes/basics-join.md)补充第六条宣誓要求与誓词原文入口。会议时间轴新增[二十届四中全会](../content/notes/meeting-2025.md)和[二十届五中全会](../content/notes/meeting-2026.md)，区分文件通过日和网页日期。
 
@@ -14,7 +17,7 @@
 
 - 党史与党建 97 篇已逐篇精修，保留原 ID 和 19 个党章摘读入口。补充[指导思想的三组概括](../content/notes/theory-new.md)、[遵义会议前后](../content/notes/meeting-zunyi.md)、[组织程序](../content/notes/org-discipline.md)及精神表述的史料背景。十四大中顾委决议改引人民网的决议正文。
 
-- 12 个专题、115 篇独立笔记，共 136 个静态页面。书架按分类筛选，统计按笔记 ID 去重。「党史与党建」共 9 个专题、99 篇独立笔记。
+- 13 个专题、124 篇独立笔记，共 145 个静态页面。书架按分类筛选，统计按笔记 ID 去重。「党史与党建」共 9 个专题、99 篇独立笔记，「政治制度」1 个专题、14 篇独立笔记，「中国历史」1 个专题、5 篇独立笔记。
 - [党的基础知识](../content/topics/basics.yaml) 10 节、[党的指导思想](../content/topics/theory.yaml) 7 节、[中国共产党百年历程](../content/topics/history.yaml) 5 节、[中国共产党人精神谱系](../content/topics/spirits.yaml) 15 节。首节附第一批 46 项外部索引。
 - [大会专题](../content/topics/congress.yaml)从一大到二十大共 20 节，[党章专题](../content/topics/charter.yaml)复用二大至二十大的 19 段正文。[党的组织体系](../content/topics/organization.yaml)共 10 节，按 2022 年党章与配套条例标注条号，配有 4 张图和 10 道自测。另有灰度升级案例和万维网早期历史。
 - [重要历史会议](../content/topics/meetings.yaml)收录 1927 至 2026 年的二十一次会议，含十二届至二十届三中全会，按会期和文件日期区分议程、决议和公报。六届七中全会、十一届六中全会、十九届六中全会与三个历史决议对照页关联。各专题独立配置封面。

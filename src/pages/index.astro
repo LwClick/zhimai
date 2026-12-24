@@ -4,6 +4,9 @@ import Shelf from '../components/Shelf'
 import { catalog } from '../lib/data'
 ---
 
-<Layout title="专题书架">
+<Layout
+  title="专题书架"
+  description="知脉专题书架：党史与党建、政治制度与国家机构、项目管理与科技史，按时间轴或章节阅读，每节可自测。"
+>
   <Shelf client:load catalog={catalog} />
 </Layout>

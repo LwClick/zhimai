@@ -19,23 +19,24 @@
 | [党的组织体系](https://lwclick.github.io/zhimai/read/organization/org-overview/) | 全国代表大会选举哪些机构？党组和基层党委怎样产生？ |
 | [历届中央组织机构沿革](https://lwclick.github.io/zhimai/read/central-history/central-1921/) | 中央局在不同时期指什么？中央书记处成员的产生办法怎样调整？ |
 | [重要历史会议](https://lwclick.github.io/zhimai/read/meetings/meeting-august/) | 遵义会议与扎西会议分别处理了哪一步？[十二届至二十届三中全会](https://lwclick.github.io/zhimai/read/meetings/meeting-1984/)分别审议了哪些文件？[四中全会的规划建议](https://lwclick.github.io/zhimai/read/meetings/meeting-2025/)与[五中全会的决定](https://lwclick.github.io/zhimai/read/meetings/meeting-2026/)如何查阅？ |
-| [公务员与国家机构](https://lwclick.github.io/zhimai/read/government/civil-ranks/) | 职级、录用、考核和退休怎么规定？地方政府和党政机关怎样分工？怎样查国务院部长、历届领导人和任免文件？ |
+| [公务员与国家机构](https://lwclick.github.io/zhimai/read/government/civil-ranks/) | 职级、录用、考核和退休怎么规定？宪法修正、立法位阶、四本预算、行政/事业编边界和国务院部委怎样查阅？ |
+| [中国古代五大制度演变](https://lwclick.github.io/zhimai/read/ancient-institutions/inst-central-gov/) | 三公九卿怎样演变为军机处？分封郡县到行省督抚、科举制、两税法到摊丁入亩和古代兵制怎样变化？ |
 | [项目范围管理](https://lwclick.github.io/zhimai/read/scope/scope-boundary/) | 用一次灰度升级，练习区分范围、交付和验收。自拟练习，非官方考题。 |
 | [万维网的诞生](https://lwclick.github.io/zhimai/read/web/web-proposal/) | 第一款浏览器能写网页吗？ |
 
 项目范围管理案例配有[暂停与回滚对比](https://lwclick.github.io/zhimai/read/scope/scope-boundary/)、[项目组分工图](https://lwclick.github.io/zhimai/read/scope/scope-breakdown/)和[验收人物关系图](https://lwclick.github.io/zhimai/read/scope/scope-check/)。图表随正文字号调整，窄屏改为纵向阅读。写法见[配图说明](CONTRIBUTING.md#给一篇笔记配图)。
 
-书架可以按党史与党建、政治制度、软考高项、科技史筛选。专题数和独立笔记数随筛选变化，精选区仍可切换全站专题。
+书架可以按党史与党建、政治制度、中国历史、软考高项、科技史筛选，并在 URL 中同步当前分类。专题数和独立笔记数随筛选变化，精选区仍可切换全站专题。
 
 手机上，超过六节的专题会收起目录，点「目录」可展开跳转。长目录会自动定位到当前节。阅读页右上角可以切换小号、标准、大号和特大四档字号，选择保存在当前浏览器中。
 
-按 ⌘ K 或 Ctrl K 打开知识速查，可搜正文、章节、标题、摘要、专题、分类和年份。试试“十个明确”“党的宗旨”或“北京政协礼堂”。回车打开第一条，正文命中会定位到高亮段落。一大至二十大也可输入数字或全称，如“18大”“中国共产党第十八次全国代表大会”。也可试试“3会1课”“6大纪律”“党的二十大”。
+按 ⌘ K 或 Ctrl K 打开知识速查，可搜正文、章节、标题、摘要、专题、分类和年份。试试“十个明确”“党的宗旨”“公务员职级”或“三省六部”。可用方向键上下选择，回车打开当前结果，正文命中会定位到高亮段落。一大至二十大也可输入数字或全称，如“18大”“中国共产党第十八次全国代表大会”。也可试试“3会1课”“6大纪律”“党的二十大”。
 
-党史与党建、政治制度专题的每个二级标题下都有「本节出处」，在正文末尾展开即可查阅。搜索命中正文时，结果中也能查看本节资料。党章摘读沿用大会笔记中对应一节的出处。「笔记出处」列出整篇资料，包含其他章节和延伸阅读。
+党史与党建、政治制度、中国历史专题的每个二级标题下都有「本节出处」，在正文末尾展开即可查阅。搜索命中正文时，结果中也能查看本节资料。党章摘读沿用大会笔记中对应一节的出处。「笔记出处」列出整篇资料，包含其他章节和延伸阅读。
 
 首次打开搜索才加载静态索引。每个专题入口只检索该页展示的文字，党章摘读不带入大会全文。常用别名在 [搜索逻辑](src/lib/search.ts) 中维护，按完整查询词匹配。搜索词在浏览器内处理。
 
-阅读完一节，先回想，再展开答案。标成「待复习」的内容会出现在「我的学习」。记录按专题和笔记保存在当前浏览器。修改文字不会清空进度，换设备或清理站点存储后需重新标记。
+阅读完一节，先回想，再展开答案。标成「待复习」的内容会出现在「我的学习」。记录按专题和笔记保存在当前浏览器，支持导出和导入 JSON 备份与合并。修改文字不会清空进度，换设备或清理站点存储后可导入恢复。
 
 ## 本地运行
 

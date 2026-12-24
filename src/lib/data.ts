@@ -1,4 +1,4 @@
-import { compile } from './library.ts'
+import { compile, formatYear } from './library.ts'
 const notes = import.meta.glob('../../content/notes/**/*.md', {
   query: '?raw',
   eager: true,
@@ -19,7 +19,7 @@ export const catalog = library.map((t) => ({
     label,
     title,
     summary,
-    year: time?.start.slice(0, 4),
+    year: time ? formatYear(time.start) : undefined,
     key: t.id + '/' + id,
     url: base + 'read/' + t.id + '/' + id + '/',
   })),

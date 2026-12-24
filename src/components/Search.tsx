@@ -31,12 +31,15 @@ function Highlight({ text, term }: { text: string; term: string }) {
 
 export default function Search({ indexUrl }: { indexUrl: string }) {
   const dialog = useRef<HTMLDialogElement>(null),
-    field = useRef<HTMLInputElement>(null)
+    field = useRef<HTMLInputElement>(null),
+    results = useRef<HTMLDivElement>(null),
+    hitRefs = useRef<(HTMLDivElement | null)[]>([])
   const [query, set] = useState('')
   const [catalog, setCatalog] = useState<ReturnType<typeof buildSearchIndex>>()
   const [failed, setFailed] = useState(false)
+  const [active, setActive] = useState(0)
   const pending = useRef(false)
-  const results = useRef<HTMLDivElement>(null)
+  const scrollOnMove = useRef(false)
   async function load() {
     setFailed(false)
     try {
@@ -51,6 +54,7 @@ export default function Search({ indexUrl }: { indexUrl: string }) {
     pending.current = false
     if (!catalog) void load()
     set('')
+    setActive(0)
     dialog.current?.showModal()
     field.current?.focus()
   }
@@ -66,19 +70,36 @@ export default function Search({ indexUrl }: { indexUrl: string }) {
   }, [catalog])
   useEffect(() => {
     results.current?.scrollTo(0, 0)
+    setActive(0)
   }, [query])
   const hits = searchCatalog(catalog ?? [], query)
-  function goFirst() {
+  hitRefs.current.length = hits.length
+  const current = hits.length ? Math.min(active, hits.length - 1) : 0
+  useEffect(() => {
+    if (!scrollOnMove.current) return
+    scrollOnMove.current = false
+    hitRefs.current[current]?.scrollIntoView({ block: 'nearest' })
+  }, [current])
+  function go() {
     if (!catalog && !failed) pending.current = true
-    if (hits.length) {
+    const hit = hits[current]
+    if (hit) {
       dialog.current?.close()
-      location.href = hits[0].url
+      location.href = hit.url
     }
+  }
+  function move(step: number) {
+    if (!hits.length) return
+    scrollOnMove.current = true
+    setActive((value) => {
+      const index = Math.min(value, hits.length - 1)
+      return Math.min(Math.max(index + step, 0), hits.length - 1)
+    })
   }
   useEffect(() => {
     if (pending.current && catalog && dialog.current?.open) {
       pending.current = false
-      goFirst()
+      go()
     }
   }, [catalog])
   return (
@@ -107,10 +128,34 @@ export default function Search({ indexUrl }: { indexUrl: string }) {
             placeholder="搜知识点、正文、专题或年份"
             aria-label="搜索关键词"
             onKeyDown={(e) => {
-              if (e.key === 'Enter' && !e.nativeEvent.isComposing) goFirst()
+              if (e.nativeEvent.isComposing) return
+              if (e.key === 'Enter') {
+                e.preventDefault()
+                go()
+              } else if (e.key === 'ArrowDown') {
+                e.preventDefault()
+                move(1)
+              } else if (e.key === 'ArrowUp') {
+                e.preventDefault()
+                move(-1)
+              }
             }}
           />
-          <button aria-label="关闭" onClick={() => dialog.current?.close()}>
+          {query && (
+            <button
+              type="button"
+              className="clear"
+              aria-label="清空搜索词"
+              onClick={() => {
+                pending.current = false
+                set('')
+                field.current?.focus()
+              }}
+            >
+              清空
+            </button>
+          )}
+          <button type="button" aria-label="关闭搜索" onClick={() => dialog.current?.close()}>
             <X size={19} />
           </button>
         </div>
@@ -123,28 +168,37 @@ export default function Search({ indexUrl }: { indexUrl: string }) {
             ) : !hits.length ? (
               '没有匹配的笔记，换个关键词试试。'
             ) : query.trim() ? (
-              `找到 ${hits.length} 条结果 · 回车打开第一条`
+              `找到 ${hits.length} 条结果 · ↑↓ 选择，回车打开`
             ) : (
               '常用速查'
             )}
           </p>
           {catalog && !query.trim() && (
             <div className="quick">
-              {['十个明确', '三个务必', '四个意识', '八大', '党的宗旨'].map((q) => (
-                <button
-                  key={q}
-                  onClick={() => {
-                    set(q)
-                    field.current?.focus()
-                  }}
-                >
-                  {q}
-                </button>
-              ))}
+              {['十个明确', '三个务必', '四个意识', '八大', '党的宗旨', '公务员职级', '国务院部门'].map(
+                (q) => (
+                  <button
+                    key={q}
+                    onClick={() => {
+                      set(q)
+                      field.current?.focus()
+                    }}
+                  >
+                    {q}
+                  </button>
+                ),
+              )}
             </div>
           )}
-          {hits.map((e) => (
-            <div className="hit" key={e.key}>
+          {hits.map((e, i) => (
+            <div
+              className={'hit' + (i === current ? ' active' : '')}
+              key={e.key}
+              ref={(node) => {
+                hitRefs.current[i] = node
+              }}
+              onMouseEnter={() => setActive(i)}
+            >
               <a href={e.url} onClick={() => dialog.current?.close()}>
                 <small>
                   {e.topic} · {e.label}

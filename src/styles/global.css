@@ -135,6 +135,19 @@ dialog::backdrop {
   outline: none;
   min-width: 0;
 }
+.field button {
+  flex-shrink: 0;
+}
+.field .clear {
+  font-size: 0.8125rem;
+  color: var(--quiet);
+  padding: 3px 6px;
+  border-radius: 6px;
+}
+.field .clear:hover {
+  color: var(--accent);
+  background: #eeeae1;
+}
 .results {
   padding: 8px;
   max-height: 55vh;
@@ -570,6 +583,28 @@ details a {
   font-weight: 600;
   color: var(--accent);
 }
+.studyActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin: 0 0 24px;
+  font-size: 0.875rem;
+  color: var(--quiet);
+}
+.studyActions button {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 0.875rem;
+  background: #fffefa;
+}
+.studyActions button:hover {
+  border-color: var(--accent);
+}
+.studyActions [role='status'] {
+  flex-basis: 100%;
+}
 .record {
   border-top: 1px solid var(--line);
   padding: 19px 0;
@@ -803,6 +838,22 @@ details a {
   .read {
     --reading-base: 1.1875rem;
   }
+  .prose table {
+    width: auto;
+    min-width: 100%;
+  }
+  .prose th,
+  .prose td {
+    min-width: 4.5em;
+    padding: 8px 6px;
+    vertical-align: top;
+  }
+  .prose td:first-child {
+    min-width: 6.5em;
+  }
+  .prose th {
+    text-wrap: balance;
+  }
   .recall {
     padding: 18px;
   }
@@ -928,6 +979,9 @@ details a {
 .hit mark {
   background: #f5e5bd;
   color: #713620;
+}
+.hit.active > a {
+  background: #eeeae1;
 }
 .prose :target {
   scroll-margin-top: 18vh;

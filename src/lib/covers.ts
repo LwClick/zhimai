@@ -12,4 +12,5 @@ export const covers = [
   'archive',
   'microphone',
   'colonnade',
+  'scroll',
 ] as const

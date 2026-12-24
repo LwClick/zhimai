@@ -336,6 +336,51 @@ test('公务员与国家机构每节有出处，常见问法定位到对应段�
     ['公务员辞退', 'civil-service-exit', '辞退和不得辞退'],
     ['公务员退休', 'civil-service-exit', '退休和提前退休'],
     ['公务员申诉', 'civil-service-exit', '对人事处理不服怎么办？'],
+    ['共同纲领', 'constitution-history', '为什么《共同纲领》起临时宪法作用？'],
+    ['四部宪法', 'constitution-history', '四部宪法分别在哪一年通过？'],
+    ['1999 年修正案', 'constitution-history', '1988、1993、1999 年修正案改了什么？'],
+    ['2018 年修正案', 'constitution-history', '2004 年和 2018 年修正案改了什么？'],
+    ['谁制定哪一类规范', 'npc-legislation', '谁制定哪一类规范？'],
+    ['效力位阶', 'npc-legislation', '效力位阶怎么排？'],
+    ['法律保留', 'npc-legislation', '哪些事项只能由法律定？'],
+    ['部门规章和地方政府规章冲突', 'npc-legislation', '部门规章和地方政府规章冲突找谁裁决？'],
+    ['四本预算怎么组成', 'gov-four-budgets', '四本预算怎么组成？'],
+    ['一般公共预算', 'gov-four-budgets', '一般公共预算收什么、花在哪？'],
+    ['政府性基金预算', 'gov-four-budgets', '政府性基金预算和国有资本经营预算'],
+    ['国有资本经营预算', 'gov-four-budgets', '政府性基金预算和国有资本经营预算'],
+    ['社会保险基金预算', 'gov-four-budgets', '社会保险基金预算为什么不能平衡其他预算？'],
+    ['四本预算之间怎么衔接', 'gov-four-budgets', '四本预算之间怎么衔接？'],
+    ['行政编', 'gov-staffing-types', '行政编和公务员是什么关系？'],
+    ['参公人员', 'gov-staffing-types', '参公人员是不是公务员？'],
+    ['事业编', 'gov-staffing-types', '事业编怎么进人、怎么管理？'],
+    ['国企员工', 'gov-staffing-types', '国企员工适用什么规则？'],
+    ['四类人员最容易混淆', 'gov-staffing-types', '四类人员最容易混淆的地方'],
+  ]) {
+    const hit = find(q)[0]
+    assert.equal(hit?.id, id, q)
+    assert.equal(hit.blocks?.find((b) => hit.url.endsWith('#' + b.id))?.section, section, q)
+    assert.ok(hit.sectionSources?.length, q)
+  }
+})
+
+test('中国古代五大制度演变每节有出处和自测，高频制度词直达对应段落', () => {
+  const topic = library.find((t) => t.id === 'ancient-institutions')!
+  assert.equal(topic.entries.length, 5)
+  for (const entry of topic.entries) {
+    assert.ok(entry.quiz && entry.visual, entry.id)
+    for (const part of entry.parts) assert.ok(part.sources.length, entry.id + ' ' + part.section)
+  }
+  for (const [q, id, section] of [
+    ['三省六部', 'inst-central-gov', '隋唐三省六部与政事堂'],
+    ['军机处', 'inst-central-gov', '清代的议政王大臣会议、南书房与军机处'],
+    ['推恩令', 'inst-local-gov', '汉代郡国并行、推恩令与刺史'],
+    ['犬牙相入', 'inst-local-gov', '元代行省与犬牙相入'],
+    ['九品中正制', 'inst-official-selection', '魏晋南北朝九品中正制'],
+    ['糊名', 'inst-official-selection', '宋代糊名、誊录与殿试定制'],
+    ['两税法', 'inst-tax-land', '唐建中元年两税法'],
+    ['摊丁入亩', 'inst-tax-land', '清代的滋生人丁永不加赋与摊丁入亩'],
+    ['府兵制', 'inst-military', '西魏北周至唐前期的府兵制'],
+    ['卫所制', 'inst-military', '明代卫所制'],
   ]) {
     const hit = find(q)[0]
     assert.equal(hit?.id, id, q)
