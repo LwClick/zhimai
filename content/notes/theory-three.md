@@ -3,14 +3,21 @@ id: theory-three
 title: “三个代表”各自代表什么？
 summary: 同一组内容在党章开头和理论形成的叙述中各有用途。
 sources:
-- {label: 十六大关于党章修正案的决议, url: "https://fuwu.12371.cn/2012/09/27/ARTI1348736322690943.shtml"}
-- {label: 十六大党章 · 总纲及第一条, url: "https://news.12371.cn/2015/03/11/ARTI1426058071921337_all.shtml"}
-- label: 2022 年党章 · 总纲第一段及“三个代表”重要思想段
-  url: https://www.12371.cn/2022/10/26/ARTI1666788342244946.shtml
-- label: 中共第16次全国代表大会资料
-  url: https://www.12371.cn/special/lcddh/ddh16/
-- label: 2021 年历史决议 · 第三部分
-  url: https://www.12371.cn/2021/11/16/ARTI1637053281483114.shtml
+  - label: 十六大关于党章修正案的决议
+    url: https://fuwu.12371.cn/2012/09/27/ARTI1348736322690943.shtml
+    sections: [与党的建设有什么关系？, 同一份党章修正案还改了什么？]
+  - label: 十六大党章 · 总纲及第一条
+    url: https://news.12371.cn/2015/03/11/ARTI1426058071921337_all.shtml
+    sections: [生产力、文化与人民利益, 同一份党章修正案还改了什么？]
+  - label: 2022 年党章 · 总纲第一段及“三个代表”重要思想段
+    url: https://www.12371.cn/2022/10/26/ARTI1666788342244946.shtml
+    sections: [生产力、文化与人民利益]
+  - label: 中共第16次全国代表大会资料
+    url: https://www.12371.cn/special/lcddh/ddh16/
+    sections: [与党的建设有什么关系？]
+  - label: 2021 年历史决议 · 第三部分
+    url: https://www.12371.cn/2021/11/16/ARTI1637053281483114.shtml
+    sections: [与党的建设有什么关系？]
 quiz:
   q: “前进方向”对应哪一项？
   a: 中国先进文化。生产力对应发展要求，人民对应根本利益。

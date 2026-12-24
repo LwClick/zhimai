@@ -3,11 +3,14 @@ id: spirits-march
 title: “两年”和“二万五千里”说的是同一范围吗？
 summary: 一个数字概括多支部队的行动，另一个数字对应中央红军主力。
 sources:
-- {label: 《中国共产党一百年大事记》· 按文中年月查阅, url: "https://www.12371.cn/2021/06/28/ARTI1624828749818652.shtml"}
-- label: 党史百问·长征与长征精神
-  url: https://www.12371.cn/2022/04/13/ARTI1649850555301885.shtml
-- label: 2021 年历史决议 · 第一部分
-  url: https://www.12371.cn/2021/11/16/ARTI1637053281483114.shtml
+  - label: 《中国共产党一百年大事记》· 按文中年月查阅
+    url: https://www.12371.cn/2021/06/28/ARTI1624828749818652.shtml
+    sections: [时间和行程]
+  - label: 党史百问·长征与长征精神
+    url: https://www.12371.cn/2022/04/13/ARTI1649850555301885.shtml
+    sections: [时间和行程, 怎样读长征精神的五层表述？]
+  - label: 2021 年历史决议 · 第一部分
+    url: https://www.12371.cn/2021/11/16/ARTI1637053281483114.shtml
 quiz:
   q: 能把每支长征队伍的行程都写成二万五千里吗？
   a: 不能。该数字对应中央红军主力。

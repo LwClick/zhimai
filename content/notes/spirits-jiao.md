@@ -3,13 +3,17 @@ id: spirits-jiao
 title: 兰考的“三害”具体指什么？
 summary: 兰考县政府刊载的《焦裕禄传》记录了焦裕禄到兰考后调查的几类农业问题。
 sources:
-- {label: 新华社 · 2014 年兰考调研纪实, url: "https://news.12371.cn/2014/03/19/ARTI1395160709815308_all.shtml"}
-- label: 兰考县政府《焦裕禄传》
-  url: https://www.lankao.gov.cn/kfslkxwz/c00360/pc/content/content_1976560526651985920.html
-- label: 九江学院·中国共产党人精神谱系汇总 · 第二十一项
-  url: https://gjjlxy.jju.edu.cn/info/1051/2165.htm
-- label: 共产党员网《精神的追寻》第21集
-  url: https://www.12371.cn/2022/05/30/VIDE1653909006415620.shtml
+  - label: 新华社 · 2014 年兰考调研纪实
+    url: https://news.12371.cn/2014/03/19/ARTI1395160709815308_all.shtml
+    sections: [从调查理解科学求实]
+  - label: 兰考县政府《焦裕禄传》
+    url: https://www.lankao.gov.cn/kfslkxwz/c00360/pc/content/content_1976560526651985920.html
+    sections: [黄河故道上的县, 从调查理解科学求实]
+  - label: 九江学院·中国共产党人精神谱系汇总 · 第二十一项
+    url: https://gjjlxy.jju.edu.cn/info/1051/2165.htm
+    sections: [从调查理解科学求实]
+  - label: 共产党员网《精神的追寻》第21集
+    url: https://www.12371.cn/2022/05/30/VIDE1653909006415620.shtml
 quiz:
   q: 为什么兰考要分设三支调查队？调查汇总成了什么？
   a: 三支队伍分别调查风沙、水患和盐碱地，实地勘查、丈量后绘制了“三害”受灾图。

@@ -5,10 +5,18 @@ summary: 1922 年 7 月，12 名代表在上海出席中共二大。当时全国
 time: {start: "1922-07-16", end: "1922-07-23", caption: 1922 年 7 月 16 日至 23 日}
 place: 上海
 sources:
-  - {label: 共产党员网 · 二大会议概况, url: "https://www.12371.cn/special/lcddh/ddh2/"}
-  - {label: 历届全国代表大会重大决策及其影响, url: "https://news.12371.cn/2017/09/09/ARTI1504914411838839.shtml"}
-  - {label: 1922 年党章原文 · 第四、七、十七条, url: "https://fuwu.12371.cn/2014/12/24/ARTI1419385961662704.shtml"}
-  - {label: 党章历次修订概览, url: "https://www.12371.cn/special/dzxd/shouye/"}
+  - label: 共产党员网 · 二大会议概况
+    url: https://www.12371.cn/special/lcddh/ddh2/
+    sections: [“最高”和“最低”指什么？]
+  - label: 历届全国代表大会重大决策及其影响
+    url: https://news.12371.cn/2017/09/09/ARTI1504914411838839.shtml
+    sections: [“最高”和“最低”指什么？]
+  - label: 1922 年党章原文 · 第四、七、十七条
+    url: https://fuwu.12371.cn/2014/12/24/ARTI1419385961662704.shtml
+    sections: [第一部党章]
+  - label: 党章历次修订概览
+    url: https://www.12371.cn/special/dzxd/shouye/
+    sections: [第一部党章]
 quiz:
   q: 二大的最低纲领提出要反对哪两股势力？
   a: 帝国主义和封建主义。这是当时民主革命的任务。

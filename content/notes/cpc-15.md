@@ -5,13 +5,26 @@ summary: 十四大讲经济体制改革的目标，十五大讲基本经济制�
 time: {start: "1997-09-12", end: "1997-09-18", caption: 1997 年 9 月 12 日至 18 日}
 place: 北京
 sources:
-  - {label: 《中国共产党一百年大事记》· 按文中年月查阅, url: "https://www.12371.cn/2021/06/28/ARTI1624828749818652.shtml"}
-  - {label: 共产党员网 · 十五大会议概况, url: "https://www.12371.cn/special/lcddh/ddh15/"}
-  - {label: 中国共产党新闻网 · 十五大会议概况, url: "https://cpc.people.com.cn/n1/2022/1017/c443712-32546418.html"}
-  - {label: 共产党员网 · 十四大会议概况, url: "https://www.12371.cn/special/lcddh/ddh14/"}
-  - {label: 1992 年《中国共产党章程》· 总纲, url: "https://fuwu.12371.cn/2014/12/24/ARTI1419399356558735.shtml"}
-  - {label: 1997 年《中国共产党章程》· 总纲, url: "https://fuwu.12371.cn/2014/12/24/ARTI1419400342264893_all.shtml"}
-  - {label: 十五大关于《中国共产党章程修正案》的决议, url: "https://fuwu.12371.cn/2014/12/24/ARTI1419402228730282.shtml"}
+  - label: 《中国共产党一百年大事记》· 按文中年月查阅
+    url: https://www.12371.cn/2021/06/28/ARTI1624828749818652.shtml
+  - label: 共产党员网 · 十五大会议概况
+    url: https://www.12371.cn/special/lcddh/ddh15/
+    sections: [大会报告和党章怎样衔接？, 两次大会分别回答了什么问题？]
+  - label: 中国共产党新闻网 · 十五大会议概况
+    url: https://cpc.people.com.cn/n1/2022/1017/c443712-32546418.html
+    sections: [大会报告和党章怎样衔接？]
+  - label: 共产党员网 · 十四大会议概况
+    url: https://www.12371.cn/special/lcddh/ddh14/
+    sections: [两次大会分别回答了什么问题？]
+  - label: 1992 年《中国共产党章程》· 总纲
+    url: https://fuwu.12371.cn/2014/12/24/ARTI1419399356558735.shtml
+    sections: [十五大党章把邓小平理论列入行动指南]
+  - label: 1997 年《中国共产党章程》· 总纲
+    url: https://fuwu.12371.cn/2014/12/24/ARTI1419400342264893_all.shtml
+    sections: [十五大党章把邓小平理论列入行动指南]
+  - label: 十五大关于《中国共产党章程修正案》的决议
+    url: https://fuwu.12371.cn/2014/12/24/ARTI1419402228730282.shtml
+    sections: [大会报告和党章怎样衔接？, 十五大党章把邓小平理论列入行动指南]
 quiz:
   q: 十五大把怎样的所有制格局明确为社会主义初级阶段的一项基本经济制度？
   a: 公有制为主体、多种所有制经济共同发展。建立社会主义市场经济体制则是十四大确定的经济体制改革目标。

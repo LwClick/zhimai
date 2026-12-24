@@ -110,7 +110,22 @@ const caption =
           <span>{e.title.slice(titleBreak)}</span>
         </h1>
         {e.summary && <p class="lead">{e.summary}</p>}
-        <div class="prose" set:html={e.html} />
+        {e.parts.map((part) => (
+          <>
+            <div class="prose" set:html={part.html} />
+            {part.sources.length > 0 && (
+              <details class="section-sources">
+                <summary aria-label={part.section + ' · 本节出处'}>本节出处 · {part.sources.length}</summary>
+                {part.sources.map((source) => (
+                  <a target="_blank" rel="noopener" href={source.url}>
+                    {source.label}
+                    <ArrowUpRight size={14} />
+                  </a>
+                ))}
+              </details>
+            )}
+          </>
+        ))}
         {e.visual && <KnowledgeVisual visual={e.visual} />}
         {related && dest && (
           <a class="related flex items-center gap-3" href={dest.url}>

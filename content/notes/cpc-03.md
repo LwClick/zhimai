@@ -5,11 +5,21 @@ summary: 1923 年 6 月，三十多名代表在广州开会。如何同国民党
 time: {start: "1923-06-12", end: "1923-06-20", caption: 1923 年 6 月 12 日至 20 日}
 place: 广州
 sources:
-  - {label: 2022 年党章 · 第七条, url: "https://www.12371.cn/2022/10/26/ARTI1666788342244946.shtml"}
-  - {label: 1923 年第一次修正章程 · 第二条, url: "https://www.12371.cn/2012/10/25/ARTI1351155520042321.shtml"}
-  - {label: 共产党员网 · 三大会议概况, url: "https://www.12371.cn/special/lcddh/ddh3/"}
-  - {label: 关于国民运动及国民党问题的议决案, url: "https://fuwu.12371.cn/2012/09/17/ARTI1347873783400128.shtml"}
-  - {label: 党章历次修订概览 · 三大修正章程, url: "https://www.12371.cn/special/dzxd/shouye/"}
+  - label: 2022 年党章 · 第七条
+    url: https://www.12371.cn/2022/10/26/ARTI1666788342244946.shtml
+    sections: [第一次修正]
+  - label: 1923 年第一次修正章程 · 第二条
+    url: https://www.12371.cn/2012/10/25/ARTI1351155520042321.shtml
+    sections: [第一次修正]
+  - label: 共产党员网 · 三大会议概况
+    url: https://www.12371.cn/special/lcddh/ddh3/
+    sections: [党员以个人身份加入国民党]
+  - label: 关于国民运动及国民党问题的议决案
+    url: https://fuwu.12371.cn/2012/09/17/ARTI1347873783400128.shtml
+    sections: [党员以个人身份加入国民党]
+  - label: 党章历次修订概览 · 三大修正章程
+    url: https://www.12371.cn/special/dzxd/shouye/
+    sections: [第一次修正]
 quiz:
   q: 三大决定共产党员以什么身份加入国民党？
   a: 以个人身份加入。中国共产党在政治、思想和组织上保持独立。

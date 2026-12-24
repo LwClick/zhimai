@@ -5,12 +5,23 @@ summary: 1977 年的十一大和 1978 年的十一届三中全会都谈到现代
 time: {start: "1977-08-12", end: "1977-08-18", caption: 1977 年 8 月 12 日至 18 日}
 place: 北京
 sources:
-  - {label: 十二大党章 · 第十九条, url: "https://fuwu.12371.cn/2012/09/27/ARTI1348715767823434.shtml"}
-  - {label: 十一届三中全会 · 中央纪委选举, url: "https://news.12371.cn/2013/10/25/ARTI1382682889985144.shtml"}
-  - {label: 共产党员网 · 十一大和十一届三中全会, url: "https://www.12371.cn/special/lcddh/ddh11/"}
-  - {label: 中国共产党新闻网 · 十一大会议概况, url: "https://cpc.people.com.cn/n1/2022/1017/c443712-32546418.html"}
-  - {label: 1977 年《中国共产党章程》· 第十三条, url: "https://fuwu.12371.cn/2012/09/25/ARTI1348552629457727.shtml"}
-  - {label: 共产党员网 · 第八章 十一届三中全会开辟社会主义事业发展新时期, url: "https://fuwu.12371.cn/2012/06/14/ARTI1339658819466719.shtml"}
+  - label: 十二大党章 · 第十九条
+    url: https://fuwu.12371.cn/2012/09/27/ARTI1348715767823434.shtml
+    sections: [十一大党章规定由谁选举纪委？]
+  - label: 十一届三中全会 · 中央纪委选举
+    url: https://news.12371.cn/2013/10/25/ARTI1382682889985144.shtml
+    sections: [1978 年的中央委员会全体会议, 十一大党章规定由谁选举纪委？]
+  - label: 共产党员网 · 十一大和十一届三中全会
+    url: https://www.12371.cn/special/lcddh/ddh11/
+    sections: [1977 年的全国代表大会]
+  - label: 中国共产党新闻网 · 十一大会议概况
+    url: https://cpc.people.com.cn/n1/2022/1017/c443712-32546418.html
+  - label: 1977 年《中国共产党章程》· 第十三条
+    url: https://fuwu.12371.cn/2012/09/25/ARTI1348552629457727.shtml
+    sections: [十一大党章规定由谁选举纪委？]
+  - label: 共产党员网 · 第八章 十一届三中全会开辟社会主义事业发展新时期
+    url: https://fuwu.12371.cn/2012/06/14/ARTI1339658819466719.shtml
+    sections: [1977 年的全国代表大会, 1978 年的中央委员会全体会议]
 quiz:
   q: 把工作中心转到经济建设上来、实行改革开放的决策，是哪次会议作出的？
   a: 1978 年 12 月的十一届三中全会。此前一年召开的十一大已经重申了建设社会主义现代化强国的目标。

@@ -3,11 +3,15 @@ id: basics-start
 title: 一大在 7 月 23 日开幕，为什么纪念日是七一？
 summary: 建党纪念日与一大开幕日相差 22 天。纪念日怎样确定，党旗与党徽分别是什么图案？
 sources:
-- {label: 一大会议资料 · 开幕日和建党纪念日, url: "https://www.12371.cn/special/lcddh/ddh1/"}
-- label: 深圳人大网·七一纪念日的由来
-  url: https://www.szrd.gov.cn/dsxxjy/dszl/content/post_744677.html
-- label: 2022 年党章 · 第五十三至五十五条
-  url: https://www.12371.cn/2022/10/26/ARTI1666788342244946.shtml
+  - label: 一大会议资料 · 开幕日和建党纪念日
+    url: https://www.12371.cn/special/lcddh/ddh1/
+    sections: [两个日期的来历, 纪念日怎样固定下来？]
+  - label: 深圳人大网·七一纪念日的由来
+    url: https://www.szrd.gov.cn/dsxxjy/dszl/content/post_744677.html
+    sections: [两个日期的来历, 纪念日怎样固定下来？]
+  - label: 2022 年党章 · 第五十三至五十五条
+    url: https://www.12371.cn/2022/10/26/ARTI1666788342244946.shtml
+    sections: [党旗和党徽怎样辨认？]
 quiz:
   q: 查一大开幕当天的史料，应按哪个日期找？
   a: 1921 年 7 月 23 日。7 月 1 日是纪念日。

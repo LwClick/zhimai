@@ -5,11 +5,20 @@ summary: 1969 年的大会文件和 1981 年的历史决议都谈到九大。读
 time: {start: "1969-04-01", end: "1969-04-24", caption: 1969 年 4 月 1 日至 24 日}
 place: 北京
 sources:
-  - {label: 共产党员网 · 九大会议概况, url: "https://www.12371.cn/special/lcddh/ddh9/"}
-  - {label: 中国共产党新闻网 · 九大和十大, url: "https://cpc.people.com.cn/n1/2022/1017/c443712-32546418.html"}
-  - {label: 1969 年《中国共产党章程》· 总纲和第八条, url: "https://www.12371.cn/2012/10/25/ARTI1351157166600537.shtml"}
-  - {label: 1956 年《中国共产党章程》· 第三十一条, url: "https://www.12371.cn/2012/10/25/ARTI1351156898801133.shtml"}
-  - {label: 《关于建国以来党的若干历史问题的决议》· 「文化大革命」的十年, url: "https://www.12371.cn/2021/11/09/ARTI1636454249781129.shtml"}
+  - label: 共产党员网 · 九大会议概况
+    url: https://www.12371.cn/special/lcddh/ddh9/
+    sections: [同一场运动，两份文件]
+  - label: 中国共产党新闻网 · 九大和十大
+    url: https://cpc.people.com.cn/n1/2022/1017/c443712-32546418.html
+  - label: 1969 年党章 · 总纲、第八条和第九条
+    url: https://www.12371.cn/2012/10/25/ARTI1351157166600537.shtml
+    sections: [同一场运动，两份文件, 从八大到九大，「五年」指什么？]
+  - label: 1956 年《中国共产党章程》· 第三十一条
+    url: https://www.12371.cn/2012/10/25/ARTI1351156898801133.shtml
+    sections: [从八大到九大，「五年」指什么？]
+  - label: 《关于建国以来党的若干历史问题的决议》· 「文化大革命」的十年
+    url: https://www.12371.cn/2021/11/09/ARTI1636454249781129.shtml
+    sections: [同一场运动，两份文件]
 quiz:
   q: 九大党章与回顾九大的历史决议分别在哪一年通过？
   a: 党章通过于 1969 年。回顾九大的《关于建国以来党的若干历史问题的决议》通过于 1981 年。

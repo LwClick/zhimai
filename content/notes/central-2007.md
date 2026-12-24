@@ -4,9 +4,24 @@ title: 中央政治局向中央全会报告工作的规定写在哪一条？
 summary: 十五大、十六大和十七大党章都在第二十一条规定中央全会的召集办法。2007 年的条文还写明了报告工作和接受监督的关系。
 time: {start: "2007", caption: 1997、2002、2007 年}
 sources:
-  - {label: 1997 年党章 · 第二十一、二十二条, url: "https://fuwu.12371.cn/2014/12/24/ARTI1419400342264893_all.shtml"}
-  - {label: 2002 年党章 · 第二十一、二十二条, url: "https://news.12371.cn/2015/03/11/ARTI1426058071921337_all.shtml"}
-  - {label: 2007 年党章 · 第二十一、二十二条, url: "https://fuwu.12371.cn/2014/12/24/ARTI1419401285134166_all.shtml"}
+  - label: 1997 年党章 · 第二十一、二十二条
+    url: https://fuwu.12371.cn/2014/12/24/ARTI1419400342264893_all.shtml
+    sections: [召集会议]
+  - label: 2002 年党章 · 第二十一、二十二条
+    url: https://news.12371.cn/2015/03/11/ARTI1426058071921337_all.shtml
+    sections: [召集会议]
+  - label: 2007 年党章 · 第二十一、二十二条
+    url: https://fuwu.12371.cn/2014/12/24/ARTI1419401285134166_all.shtml
+    sections: [报告工作]
+  - label: 2012 年党章 · 总纲及第二十一、二十二条
+    url: https://www.12371.cn/2012/11/18/ARTI1353240237279676_all.shtml
+    sections: [报告工作]
+  - label: 2017 年党章 · 第二十二、二十三条
+    url: https://www.12371.cn/2017/10/28/ARTI1509191507150883.shtml
+    sections: [报告工作]
+  - label: 2022 年党章 · 第二十二、二十三条
+    url: https://www.12371.cn/2022/10/26/ARTI1666788342244946.shtml
+    sections: [报告工作]
 visual:
   type: relations
   title: 2007 年党章中的会议与机构

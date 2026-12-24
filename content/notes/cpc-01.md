@@ -5,10 +5,18 @@ summary: 1921 年 7 月，中国共产党第一次全国代表大会在上海开
 time: {start: "1921-07-23", caption: 1921 年 7 月 23 日开幕}
 place: 上海、嘉兴
 sources:
-  - {label: 二大党章 · 第四、七条, url: "https://www.12371.cn/2012/10/25/ARTI1351155336987662.shtml"}
-  - {label: 共产党员网 · 一大会议概况, url: "https://www.12371.cn/special/lcddh/ddh1/"}
-  - {label: 共产党员网 · 党的一大宣告中国共产党正式成立, url: "https://www.12371.cn/2021/04/07/ARTI1617776317059655.shtml"}
-  - {label: 党章历次修订概览 · 一大纲领, url: "https://www.12371.cn/special/dzxd/shouye/"}
+  - label: 二大党章 · 第四、七条
+    url: https://www.12371.cn/2012/10/25/ARTI1351155336987662.shtml
+    sections: [为什么一大有纲领，二大又有党章？]
+  - label: 共产党员网 · 一大会议概况
+    url: https://www.12371.cn/special/lcddh/ddh1/
+    sections: [会场为什么搬到了船上？, 党的名称和第一个纲领, 谁当选了中央局书记？]
+  - label: 共产党员网 · 党的一大宣告中国共产党正式成立
+    url: https://www.12371.cn/2021/04/07/ARTI1617776317059655.shtml
+    sections: [会场为什么搬到了船上？, 谁当选了中央局书记？]
+  - label: 党章历次修订概览 · 一大纲领
+    url: https://www.12371.cn/special/dzxd/shouye/
+    sections: [党的名称和第一个纲领, 为什么一大有纲领，二大又有党章？]
 quiz:
   q: 中共一大通过了第一个纲领。第一部党章又是哪次大会通过的？
   a: 1922 年在上海召开的中共二大。

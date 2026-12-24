@@ -83,8 +83,10 @@ const topic = z.strictObject({
 const md = new MarkdownIt({ html: false }).disable('image')
 // Extract only visible text, after focus selection. Identical excerpts keep the same anchor.
 function renderBody(text: string, sources: z.infer<typeof note>['sources'], focus?: string) {
+  const cited = new Set(sources.flatMap((s) => s.sections ?? []))
   let section = focus
   const tokens = md.parse(text, {})
+  const boundaries = [{ start: 0, section: focus }]
   const blocks: { id: string; text: string; heading?: boolean; section?: string }[] = []
   const counts = new Map<string, number>()
   for (const [i, token] of tokens.entries()) {
@@ -92,7 +94,10 @@ function renderBody(text: string, sources: z.infer<typeof note>['sources'], focu
     let value = token.content
     if (token.type === 'inline') {
       target = tokens[i - 1]
-      if (target.tag === 'h2' && target.level === 0) section = token.content
+      if (target.tag === 'h2' && target.level === 0) {
+        section = token.content
+        if (cited.size) boundaries.push({ start: i - 1, section })
+      }
       // Tight lists suppress their paragraph tags.
       if (target.hidden) target = tokens[i - 2]
       value = (token.children ?? [])
@@ -109,31 +114,42 @@ function renderBody(text: string, sources: z.infer<typeof note>['sources'], focu
     blocks.push({
       id,
       text: value,
-      section: sources.some((s) => section && s.sections?.includes(section)) ? section : undefined,
+      section: section && cited.has(section) ? section : undefined,
       heading: target.type === 'heading_open' || undefined,
     })
   }
-  return { html: md.renderer.render(tokens, md.options, {}), blocks }
+  // Split only at top-level headings, keeping references and anchors from the same parse.
+  const parts = boundaries.flatMap(({ start, section }, i) => {
+    const end = boundaries[i + 1]?.start ?? tokens.length
+    if (start === end) return []
+    const html = md.renderer.render(tokens.slice(start, end), md.options, {})
+    return [
+      { html, section, sources: sources.filter((s) => section && s.sections?.includes(section)) },
+    ]
+  })
+  return { html: parts.map((p) => p.html).join(''), parts, blocks }
 }
 
 // Use Markdown tokens so fenced examples containing "##" do not split a note.
-function sectionText(body: string, focus: string) {
+function sectionReader(body: string) {
   const tokens = md.parse(body, {})
   const headings = tokens.flatMap((token, i) =>
     token.type === 'heading_open' && token.level === 0 && token.tag === 'h2' && token.map
       ? [{ title: tokens[i + 1].content, start: token.map[0], end: token.map[1] }]
       : [],
   )
-  const index = headings.findIndex((h) => h.title === focus)
-  if (index === -1) throw Error('不存在的段落 ' + focus)
-  if (headings.some((h, i) => i !== index && h.title === focus)) throw Error('段落重名 ' + focus)
-  const text = body
-    .split(/\r?\n/)
-    .slice(headings[index].end, headings[index + 1]?.start)
-    .join('\n')
-    .trim()
-  if (!text) throw Error('空段落 ' + focus)
-  return text
+  return (focus: string) => {
+    const index = headings.findIndex((h) => h.title === focus)
+    if (index === -1) throw Error('不存在的段落 ' + focus)
+    if (headings.some((h, i) => i !== index && h.title === focus)) throw Error('段落重名 ' + focus)
+    const text = body
+      .split(/\r?\n/)
+      .slice(headings[index].end, headings[index + 1]?.start)
+      .join('\n')
+      .trim()
+    if (!text) throw Error('空段落 ' + focus)
+    return text
+  }
 }
 
 function unique(entries: { id: string }[]) {
@@ -148,7 +164,10 @@ export function parseNote(file: string, raw: string) {
   if (header.warnings.length) throw Error(file + ' 文件头含不支持的 YAML 语法')
   const meta = note.parse(header.toJS())
   const sections = new Set(meta.sources.flatMap((s) => s.sections ?? []))
-  for (const section of sections) sectionText(parts[2], section)
+  if (sections.size) {
+    const read = sectionReader(parts[2])
+    for (const section of sections) read(section)
+  }
   return { ...meta, body: parts[2] }
 }
 type Files = Record<string, string>
@@ -171,7 +190,7 @@ export function compile(notes: Files, topics: Files) {
       )
         throw Error('专题缺少目标页 ' + item.explore + '/' + item.ref)
       const { body, ...meta } = page
-      const text = item.focus ? sectionText(body, item.focus) : body
+      const text = item.focus ? sectionReader(body)(item.focus) : body
       const version = createHash('sha256')
         .update(JSON.stringify([page, item]))
         .digest('hex')

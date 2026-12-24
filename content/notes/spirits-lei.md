@@ -3,13 +3,17 @@ id: spirits-lei
 title: 怎样区分雷锋的日记和后来的题词？
 summary: 按作者和刊载日期读两种史料。
 sources:
-- {label: 共产党员网 · 雷锋精神与辽宁代表团审议发言, url: "https://www.12371.cn/2021/02/04/ARTI1612416371723492.shtml"}
-- label: 河北省纪委监委《雷锋》
-  url: https://www.hebcdi.gov.cn/2021-03/02/content_8395886.htm
-- label: 九江学院·中国共产党人精神谱系汇总 · 第二十项
-  url: https://gjjlxy.jju.edu.cn/info/1051/2165.htm
-- label: 共产党员网《精神的追寻》第20集
-  url: https://www.12371.cn/2022/07/08/VIDE1657259103628157.shtml
+  - label: 共产党员网 · 雷锋精神与辽宁代表团审议发言
+    url: https://www.12371.cn/2021/02/04/ARTI1612416371723492.shtml
+    sections: [材料各能说明什么？]
+  - label: 河北省纪委监委《雷锋》
+    url: https://www.hebcdi.gov.cn/2021-03/02/content_8395886.htm
+    sections: [日记与杂志, 材料各能说明什么？]
+  - label: 九江学院·中国共产党人精神谱系汇总 · 第二十项
+    url: https://gjjlxy.jju.edu.cn/info/1051/2165.htm
+    sections: [材料各能说明什么？]
+  - label: 共产党员网《精神的追寻》第20集
+    url: https://www.12371.cn/2022/07/08/VIDE1657259103628157.shtml
 quiz:
   q: “向雷锋同志学习”能标作雷锋日记原文吗？
   a: 不能。这是毛泽东题词。

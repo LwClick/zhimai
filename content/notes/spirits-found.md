@@ -3,14 +3,27 @@ id: spirits-found
 title: 建党、百年讲话和首批名单分别发生在何时？
 summary: 一大召开于 1921 年。查“伟大建党精神”的完整表述，要读百年后的讲话。
 sources:
-- label: 2021 年 7 月 1 日庆祝建党百年大会讲话
-  url: https://www.12371.cn/2021/07/15/ARTI1626341883183248.shtml
-- label: 新华社·第一批精神谱系名单
-  url: https://www.news.cn/politics/2021-09/29/c_1127917872.htm
-- label: 中共第1次全国代表大会资料
-  url: https://www.12371.cn/special/lcddh/ddh1/
-- label: 共产党员网《精神的追寻》系列目录
-  url: https://www.12371.cn/2022/05/23/VIDA1653298757318926.shtml
+  - label: 2021 年 7 月 1 日庆祝建党百年大会讲话
+    url: https://www.12371.cn/2021/07/15/ARTI1626341883183248.shtml
+    sections: [2021 年的两份材料]
+  - label: 新华社·第一批精神谱系名单
+    url: https://www.news.cn/politics/2021-09/29/c_1127917872.htm
+    sections: [2021 年的两份材料, 怎样查一次事件与后来的概括？, 首批 46 项查阅索引]
+  - label: 中共第1次全国代表大会资料
+    url: https://www.12371.cn/special/lcddh/ddh1/
+    sections: [从上海到嘉兴]
+  - label: 共产党员网《精神的追寻》系列目录
+    url: https://www.12371.cn/2022/05/23/VIDA1653298757318926.shtml
+    sections: [首批 46 项查阅索引]
+  - label: 共产党员网 · 一大会址与会议议程
+    url: https://www.12371.cn/2021/04/07/ARTI1617776317059655.shtml
+    sections: [从上海到嘉兴]
+  - label: 共产党员网 · 遵义会议的议程和选举
+    url: https://www.12371.cn/2022/11/10/VIDE1668046562408781.shtml
+    sections: [怎样查一次事件与后来的概括？]
+  - label: 遵义会议纪念文章 · 转兵黔北与独立自主
+    url: https://www.12371.cn/2025/01/13/ARTI1736724791941409.shtml
+    sections: [怎样查一次事件与后来的概括？]
 quiz:
   q: 要核对伟大建党精神的四组表述，查 2021 年 7 月的讲话还是 9 月的名单？
   a: 查 7 月 1 日的讲话。9 月 29 日公布的名单列出名称，未逐项展开内涵。

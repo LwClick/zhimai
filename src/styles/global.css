@@ -516,6 +516,18 @@ details a {
   gap: 5px;
   margin-top: 9px;
 }
+.section-sources {
+  margin: 4px 0 12px;
+  font-size: max(1rem, calc(var(--reading-size) * 0.85));
+  overflow-wrap: anywhere;
+}
+.section-sources summary {
+  width: fit-content;
+  color: var(--accent);
+}
+.section-sources svg {
+  flex-shrink: 0;
+}
 .recall {
   font-size: var(--reading-size);
   border-radius: 14px;

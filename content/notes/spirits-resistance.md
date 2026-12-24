@@ -3,13 +3,17 @@ id: spirits-resistance
 title: 抗战精神涉及哪些群体？
 summary: 从抗日民族统一战线看全国抗战，再分辨会议文件与精神表述。
 sources:
-- {label: 新华社 · 2020 年 9 月 3 日座谈会报道, url: "https://www.12371.cn/2020/09/03/ARTI1599135117814625.shtml"}
-- label: 2021 年历史决议 · 第一部分
-  url: https://www.12371.cn/2021/11/16/ARTI1637053281483114.shtml
-- label: 九江学院·中国共产党人精神谱系汇总 · 第七项
-  url: https://gjjlxy.jju.edu.cn/info/1051/2165.htm
-- label: 共产党员网《精神的追寻》第7集
-  url: https://www.12371.cn/2022/05/27/VIDE1653651603167712.shtml
+  - label: 新华社 · 2020 年 9 月 3 日座谈会报道
+    url: https://www.12371.cn/2020/09/03/ARTI1599135117814625.shtml
+    sections: [从局部抗战到全民族抗战, 四层概括]
+  - label: 2021 年历史决议 · 第一部分
+    url: https://www.12371.cn/2021/11/16/ARTI1637053281483114.shtml
+    sections: [从局部抗战到全民族抗战]
+  - label: 九江学院·中国共产党人精神谱系汇总 · 第七项
+    url: https://gjjlxy.jju.edu.cn/info/1051/2165.htm
+    sections: [四层概括]
+  - label: 共产党员网《精神的追寻》第7集
+    url: https://www.12371.cn/2022/05/27/VIDE1653651603167712.shtml
 quiz:
   q: 2020 年座谈会上从哪四个方面概括抗战精神？
   a: 爱国情怀、民族气节、英雄气概和必胜信念。1937 年洛川会议通过的十大纲领属于另一类文件。

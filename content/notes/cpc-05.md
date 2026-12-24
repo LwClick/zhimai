@@ -5,10 +5,23 @@ summary: 1927 年春，82 名代表在武汉出席中共五大。两年前开四
 time: {start: "1927-04-27", end: "1927-05-09", caption: 1927 年 4 月 27 日至 5 月 9 日}
 place: 武汉
 sources:
-  - {label: 共产党员网 · 五大会议概况, url: "https://www.12371.cn/special/lcddh/ddh5/"}
-  - {label: 共产党员网 · 四大时的党员人数, url: "https://www.12371.cn/special/lcddh/ddh4/"}
-  - {label: 1927 年 6 月 1 日修正章程原文, url: "https://fuwu.12371.cn/2012/09/20/ARTI1348125307127901.shtml"}
-  - {label: 党章历次修订概览 · 五大后的修订, url: "https://www.12371.cn/special/dzxd/shouye/"}
+  - label: 共产党员网 · 五大会议概况
+    url: https://www.12371.cn/special/lcddh/ddh5/
+    sections: [两个委员会]
+  - label: 共产党员网 · 四大时的党员人数
+    url: https://www.12371.cn/special/lcddh/ddh4/
+  - label: 1927 年 6 月 1 日修正章程原文
+    url: https://fuwu.12371.cn/2012/09/20/ARTI1348125307127901.shtml
+    sections: [五大闭幕后的党章修订]
+  - label: 党章历次修订概览 · 五大后的修订
+    url: https://www.12371.cn/special/dzxd/shouye/
+    sections: [五大闭幕后的党章修订]
+  - label: 共产党员网 · 五大的选举与会后修章
+    url: https://www.12371.cn/2022/11/10/VIDE1668046562974825.shtml
+    sections: [两个委员会]
+  - label: 共产党员网 · 八七会议与中央临时政治局
+    url: https://www.12371.cn/2022/11/10/VIDE1668046562127759.shtml
+    sections: [五大闭幕后的党章修订]
 quiz:
   q: 五大选举产生的中央监察委员会负责什么？
   a: 负责党的纪律检查和监督。这是党成立以来第一个承担这项职责的中央机构。

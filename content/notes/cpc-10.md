@@ -5,12 +5,24 @@ summary: 对照九大与十大党章，区分指定个人为接班人的段落�
 time: {start: "1973-08-24", end: "1973-08-28", caption: 1973 年 8 月 24 日至 28 日}
 place: 北京
 sources:
-  - {label: 共产党员网 · 十大会议概况, url: "https://www.12371.cn/special/lcddh/ddh10/"}
-  - {label: 中国共产党新闻网 · 九大和十大, url: "https://cpc.people.com.cn/n1/2022/1017/c443712-32546418.html"}
-  - {label: 1969 年《中国共产党章程》· 总纲, url: "https://www.12371.cn/2012/10/25/ARTI1351157166600537.shtml"}
-  - {label: 1973 年《中国共产党章程》· 总纲, url: "https://fuwu.12371.cn/2012/09/25/ARTI1348557085611618.shtml"}
-  - {label: 党章历次修订概览 · 十大党章, url: "https://www.12371.cn/special/dzxd/shouye/"}
-  - {label: 《关于建国以来党的若干历史问题的决议》· 「文化大革命」的十年, url: "https://www.12371.cn/2021/11/09/ARTI1636454249781129.shtml"}
+  - label: 共产党员网 · 十大会议概况
+    url: https://www.12371.cn/special/lcddh/ddh10/
+    sections: [从九大到十大]
+  - label: 中国共产党新闻网 · 九大和十大
+    url: https://cpc.people.com.cn/n1/2022/1017/c443712-32546418.html
+    sections: [从九大到十大]
+  - label: 1969 年《中国共产党章程》· 总纲
+    url: https://www.12371.cn/2012/10/25/ARTI1351157166600537.shtml
+    sections: [十大党章删去了哪段话？]
+  - label: 1973 年《中国共产党章程》· 总纲
+    url: https://fuwu.12371.cn/2012/09/25/ARTI1348557085611618.shtml
+    sections: [十大党章删去了哪段话？]
+  - label: 党章历次修订概览 · 十大党章
+    url: https://www.12371.cn/special/dzxd/shouye/
+    sections: [十大党章删去了哪段话？]
+  - label: 《关于建国以来党的若干历史问题的决议》· 「文化大革命」的十年
+    url: https://www.12371.cn/2021/11/09/ARTI1636454249781129.shtml
+    sections: [从九大到十大]
 quiz:
   q: 十大党章删去指定接班人的段落后，是否还出现“接班人”一词？
   a: 仍然出现。总纲保留了关于培养接班人的表述。

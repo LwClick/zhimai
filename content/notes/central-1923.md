@@ -4,9 +4,15 @@ title: 三大和四大修正章程怎样规定中央执行委员会的职务？
 summary: 两版章程都规定选出九名委员和五名候补委员。职务名称的差别见各自的第十条。
 time: {start: "1923", caption: 1923、1925 年}
 sources:
-  - {label: 1922 年党章 · 第七条, url: "https://www.12371.cn/2012/10/25/ARTI1351155336987662.shtml"}
-  - {label: 1923 年第一次修正章程 · 第八至十条, url: "https://www.12371.cn/2012/10/25/ARTI1351155520042321.shtml"}
-  - {label: 1925 年第二次修正章程 · 第八至十条, url: "https://www.12371.cn/2012/10/25/ARTI1351155714565745.shtml"}
+  - label: 1922 年党章 · 第七条
+    url: https://www.12371.cn/2012/10/25/ARTI1351155336987662.shtml
+    sections: [名额从哪一版开始不同？]
+  - label: 1923 年第一次修正章程 · 第八至十条
+    url: https://www.12371.cn/2012/10/25/ARTI1351155520042321.shtml
+    sections: [名额从哪一版开始不同？, 委员互推的职务]
+  - label: 1925 年第二次修正章程 · 第八至十条
+    url: https://www.12371.cn/2012/10/25/ARTI1351155714565745.shtml
+    sections: [名额从哪一版开始不同？, 委员互推的职务]
 visual:
   type: comparison
   title: 两版修正章程的第八至十条

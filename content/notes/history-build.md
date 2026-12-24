@@ -3,13 +3,18 @@ id: history-build
 title: 工业化与社会主义改造分别涉及什么？
 summary: 过渡时期总路线同时涉及生产能力和生产资料所有制。
 sources:
-- {label: 《中国共产党一百年大事记》· 按文中年月查阅, url: "https://www.12371.cn/2021/06/28/ARTI1624828749818652.shtml"}
-- label: 1981 年《关于建国以来党的若干历史问题的决议》 · 第 9 至 13 段及“文化大革命”的十年
-  url: https://www.12371.cn/2021/11/09/ARTI1636454249781129.shtml
-- label: 2021 年历史决议 · 第二部分
-  url: https://www.12371.cn/2021/11/16/ARTI1637053281483114.shtml
-- label: 中共第8次全国代表大会资料
-  url: https://www.12371.cn/special/lcddh/ddh8/
+  - label: 《中国共产党一百年大事记》· 按文中年月查阅
+    url: https://www.12371.cn/2021/06/28/ARTI1624828749818652.shtml
+    sections: [同一时期的两组工作, 怎样接着读到 1978 年？]
+  - label: 1981 年《关于建国以来党的若干历史问题的决议》 · 第 9 至 13 段及“文化大革命”的十年
+    url: https://www.12371.cn/2021/11/09/ARTI1636454249781129.shtml
+    sections: [怎样接着读到 1978 年？]
+  - label: 2021 年历史决议 · 第二部分
+    url: https://www.12371.cn/2021/11/16/ARTI1637053281483114.shtml
+    sections: [同一时期的两组工作, 怎样接着读到 1978 年？]
+  - label: 中共第8次全国代表大会资料
+    url: https://www.12371.cn/special/lcddh/ddh8/
+    sections: [同一时期的两组工作]
 quiz:
   q: 公私合营与新建钢厂各侧重哪一类变化？
   a: 前者涉及所有制改造，后者涉及工业生产能力建设。

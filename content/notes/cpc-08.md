@@ -5,10 +5,18 @@ summary: 1956 年 9 月，八大第一次会议在北京闭幕。1958 年 5 月�
 time: {start: "1956-09-15", end: "1956-09-27", caption: 1956 年 9 月 15 日至 27 日}
 place: 北京
 sources:
-  - {label: 共产党员网 · 八大会议概况, url: "https://www.12371.cn/special/lcddh/ddh8/"}
-  - {label: 共产党员网 · 八大的报告和主要任务, url: "https://www.12371.cn/2012/06/05/ARTI1338864752932126.shtml"}
-  - {label: 1956 年《中国共产党章程》· 第三十一条, url: "https://www.12371.cn/2012/10/25/ARTI1351156898801133.shtml"}
-  - {label: 国家体育总局 · 中共八大第一次会议和第二次会议, url: "https://www.sport.gov.cn/n4/n133/n137/c322820/content.html"}
+  - label: 共产党员网 · 八大会议概况
+    url: https://www.12371.cn/special/lcddh/ddh8/
+    sections: [1956 年，代表们讨论怎样建设工业国]
+  - label: 共产党员网 · 八大的报告和主要任务
+    url: https://www.12371.cn/2012/06/05/ARTI1338864752932126.shtml
+    sections: [1956 年，代表们讨论怎样建设工业国]
+  - label: 1956 年《中国共产党章程》· 第三十一条
+    url: https://www.12371.cn/2012/10/25/ARTI1351156898801133.shtml
+    sections: [八大党章中的任期和开会次数]
+  - label: 国家体育总局 · 中共八大第一次会议和第二次会议
+    url: https://www.sport.gov.cn/n4/n133/n137/c322820/content.html
+    sections: [八大党章中的任期和开会次数]
 quiz:
   q: 把工作重点转到社会主义建设上来，是八大哪次会议提出的？
   a: 1956 年 9 月的第一次会议。代表们讨论了建设工业国的要求与当时农业国的现实之间的矛盾。

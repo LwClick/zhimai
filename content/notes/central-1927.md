@@ -4,10 +4,18 @@ title: 五大选出了哪些委员会，政治局的产生办法写在哪里？
 summary: 1927 年有两份时间不同的记录。五大在武汉举行，第三次修正章程由中央政治局会议在大会闭幕后议决。
 time: {start: "1927", caption: 1927 年 4 月至 6 月}
 sources:
-  - {label: 《党史上的重要会议》· 中国共产党第五次全国代表大会, url: "https://www.12371.cn/2022/11/10/VIDE1668046562974825.shtml"}
-  - {label: 党章历次修订概览 · 五大闭幕后的修订, url: "https://www.12371.cn/special/dzxd/shouye/"}
-  - {label: 1927 年第三次修正章程 · 第二十二、二十三、二十七条, url: "https://fuwu.12371.cn/2012/09/20/ARTI1348125307127901.shtml"}
-  - {label: 1925 年第二次修正章程 · 第八条, url: "https://www.12371.cn/2012/10/25/ARTI1351155714565745.shtml"}
+  - label: 《党史上的重要会议》· 中国共产党第五次全国代表大会
+    url: https://www.12371.cn/2022/11/10/VIDE1668046562974825.shtml
+    sections: [大会的选举记录]
+  - label: 党章历次修订概览 · 五大闭幕后的修订
+    url: https://www.12371.cn/special/dzxd/shouye/
+    sections: [6 月 1 日的条文]
+  - label: 1927 年第三次修正章程 · 第二十二、二十三、二十七条
+    url: https://fuwu.12371.cn/2012/09/20/ARTI1348125307127901.shtml
+    sections: [6 月 1 日的条文]
+  - label: 1925 年第二次修正章程 · 第八条
+    url: https://www.12371.cn/2012/10/25/ARTI1351155714565745.shtml
+    sections: [大会的选举记录]
 quiz:
   q: 1927 年 6 月 1 日是五大选举中央委员会的日期吗？
   a: 这一天是中央政治局会议议决第三次修正章程的日期。五大的选举在此前已经完成。

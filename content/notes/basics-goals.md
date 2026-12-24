@@ -3,15 +3,21 @@ id: basics-goals
 title: 两个一百年和两步走怎样放在同一条时间线上？
 summary: 前一组按建党、建国两个百年划分，后一组细分第二个百年奋斗目标的进程。
 sources:
-- {label: 十八大报告 · 第三部分, url: "https://www.12371.cn/2012/11/17/ARTI1353154601465336_all.shtml"}
-- label: 2021 年 7 月 1 日庆祝建党百年大会讲话
-  url: https://www.12371.cn/2021/07/15/ARTI1626341883183248.shtml
-- label: 二十大报告 · 第一、三部分
-  url: https://www.12371.cn/2022/10/25/ARTI1666705047474465.shtml
-- label: 2021 年历史决议 · 第四部分
-  url: https://www.12371.cn/2021/11/16/ARTI1637053281483114.shtml
-- label: 2022 年党章 · 总纲战略目标段
-  url: https://www.12371.cn/2022/10/26/ARTI1666788342244946.shtml
+  - label: 十八大报告 · 第三部分
+    url: https://www.12371.cn/2012/11/17/ARTI1353154601465336_all.shtml
+    sections: [为什么还有 2020 年这个日期？]
+  - label: 2021 年 7 月 1 日庆祝建党百年大会讲话
+    url: https://www.12371.cn/2021/07/15/ARTI1626341883183248.shtml
+    sections: [两个百年从哪年起算？, 为什么还有 2020 年这个日期？]
+  - label: 二十大报告 · 第一、三部分
+    url: https://www.12371.cn/2022/10/25/ARTI1666705047474465.shtml
+    sections: [第二个百年目标怎样分两步？]
+  - label: 2021 年历史决议 · 第四部分
+    url: https://www.12371.cn/2021/11/16/ARTI1637053281483114.shtml
+    sections: [两个百年从哪年起算？]
+  - label: 2022 年党章 · 总纲战略目标段
+    url: https://www.12371.cn/2022/10/26/ARTI1666788342244946.shtml
+    sections: [第二个百年目标怎样分两步？]
 quiz:
   q: 2035 年对应第二个百年目标中的哪一步？
   a: 第一步的目标时间，也是第二步的起点。

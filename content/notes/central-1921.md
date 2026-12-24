@@ -4,9 +4,15 @@ title: 一大选出的中央局与二大党章中的中央执行委员会
 summary: 一大会议概况和二大党章分别回答两个问题：大会选出了什么机构，章程怎样规定委员会的组成和任期？
 time: {start: "1921", caption: 1921、1922 年}
 sources:
-  - {label: 1923 年修正章程 · 第八条, url: "https://www.12371.cn/2012/10/25/ARTI1351155520042321.shtml"}
-  - {label: 一大会议概况 · 中央局的选举, url: "https://www.12371.cn/special/lcddh/ddh1/"}
-  - {label: 1922 年党章 · 第七至九条、第十七条、第二十八条, url: "https://www.12371.cn/2012/10/25/ARTI1351155336987662.shtml"}
+  - label: 1923 年修正章程 · 第八条
+    url: https://www.12371.cn/2012/10/25/ARTI1351155520042321.shtml
+    sections: [1922 年的章程]
+  - label: 一大会议概况 · 中央局的选举
+    url: https://www.12371.cn/special/lcddh/ddh1/
+    sections: [1921 年的选举]
+  - label: 1922 年党章 · 第七至九条、第十七条、第二十八条
+    url: https://www.12371.cn/2012/10/25/ARTI1351155336987662.shtml
+    sections: [1921 年的选举, 1922 年的章程]
 quiz:
   q: 二大党章把修改权和解释权分别交给谁？
   a: 全国代表大会有权修改党章，中央执行委员会有权解释党章。

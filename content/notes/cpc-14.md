@@ -5,11 +5,21 @@ summary: 1992 年 6 月，江泽民在中央党校谈到几种改革目标的提
 time: {start: "1992-10-12", end: "1992-10-18", caption: 1992 年 10 月 12 日至 18 日}
 place: 北京
 sources:
-  - {label: 十五大党章 · 总纲, url: "https://fuwu.12371.cn/2014/12/24/ARTI1419400342264893_all.shtml"}
-  - {label: 共产党员网 · 十四大会议概况, url: "https://www.12371.cn/special/lcddh/ddh14/"}
-  - {label: 中国共产党新闻网 · 党的十四大与社会主义市场经济体制, url: "https://cpc.people.com.cn/n1/2022/0812/c443712-32500905.html"}
-  - {label: 共产党员网 · 十三大会议概况, url: "https://www.12371.cn/special/lcddh/ddh13/"}
-  - {label: 1992 年《中国共产党章程》· 总纲, url: "https://fuwu.12371.cn/2014/12/24/ARTI1419399356558735.shtml"}
+  - label: 十五大党章 · 总纲
+    url: https://fuwu.12371.cn/2014/12/24/ARTI1419400342264893_all.shtml
+    sections: [十四大党章怎样表述基本路线？]
+  - label: 共产党员网 · 十四大会议概况
+    url: https://www.12371.cn/special/lcddh/ddh14/
+    sections: [从中央党校的讲话到大会报告]
+  - label: 中国共产党新闻网 · 党的十四大与社会主义市场经济体制
+    url: https://cpc.people.com.cn/n1/2022/0812/c443712-32500905.html
+    sections: [从中央党校的讲话到大会报告]
+  - label: 共产党员网 · 十三大会议概况
+    url: https://www.12371.cn/special/lcddh/ddh13/
+    sections: [十四大党章怎样表述基本路线？]
+  - label: 1992 年《中国共产党章程》· 总纲
+    url: https://fuwu.12371.cn/2014/12/24/ARTI1419399356558735.shtml
+    sections: [十四大党章怎样表述基本路线？]
 quiz:
   q: 按十四大报告的表述，市场在资源配置中起什么作用？
   a: 基础性作用。报告同时说明，市场在国家宏观调控下发挥这一作用。

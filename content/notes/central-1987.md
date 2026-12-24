@@ -4,8 +4,12 @@ title: 十三大怎样修改中央书记处成员的产生办法？
 summary: 1987 年党章部分条文修正案第四项修改了第二十一条的两段文字。一段列出中央全会选举的对象，另一段规定书记处成员怎样产生。
 time: {start: "1987-11-01", caption: 1987 年 11 月 1 日}
 sources:
-  - {label: 1982 年党章 · 第二十一条, url: "https://fuwu.12371.cn/2012/09/27/ARTI1348715767823434.shtml"}
-  - {label: 1987 年党章部分条文修正案 · 第四项, url: "https://fuwu.12371.cn/2012/09/25/ARTI1348563296812880.shtml"}
+  - label: 1982 年党章 · 第二十一条
+    url: https://fuwu.12371.cn/2012/09/27/ARTI1348715767823434.shtml
+    sections: [第一段的选举名单, 第三段的提名与通过]
+  - label: 1987 年党章部分条文修正案 · 第四项
+    url: https://fuwu.12371.cn/2012/09/25/ARTI1348563296812880.shtml
+    sections: [第一段的选举名单, 第三段的提名与通过]
 visual:
   type: comparison
   title: 第二十一条的两次表述

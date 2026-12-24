@@ -5,10 +5,18 @@ summary: 1928 年夏，142 名代表在莫斯科近郊出席中共六大。这�
 time: {start: "1928-06-18", end: "1928-07-11", caption: 1928 年 6 月 18 日至 7 月 11 日}
 place: 莫斯科近郊
 sources:
-  - {label: 六大党章 · 第二章及第三十六、四十三项, url: "https://fuwu.12371.cn/2012/09/21/ARTI1348211491854198.shtml"}
-  - {label: 共产党员网 · 六大会议概况, url: "https://www.12371.cn/special/lcddh/ddh6/"}
-  - {label: 中共六大为何在万里之遥的莫斯科召开？, url: "https://www.12371.cn/2022/09/30/ARTI1664493862169146.shtml"}
-  - {label: 党章历次修订概览 · 六大党章, url: "https://www.12371.cn/special/dzxd/shouye/"}
+  - label: 六大党章 · 第二章及第三十六、四十三项
+    url: https://fuwu.12371.cn/2012/09/21/ARTI1348211491854198.shtml
+    sections: [六大党章中的党员条件]
+  - label: 共产党员网 · 六大会议概况
+    url: https://www.12371.cn/special/lcddh/ddh6/
+    sections: [去莫斯科的路, 大会对形势的判断, 六大党章中的党员条件]
+  - label: 中共六大为何在万里之遥的莫斯科召开？
+    url: https://www.12371.cn/2022/09/30/ARTI1664493862169146.shtml
+    sections: [去莫斯科的路]
+  - label: 党章历次修订概览 · 六大党章
+    url: https://www.12371.cn/special/dzxd/shouye/
+    sections: [六大党章中的党员条件]
 quiz:
   q: 六大为什么选在莫斯科召开？
   a: 国内很难找到安全的会场。当年莫斯科还有几场国际会议，部分代表本来就要前往，也方便同共产国际联系。

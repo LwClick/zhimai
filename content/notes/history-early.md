@@ -3,15 +3,21 @@ id: history-early
 title: 建党后，革命活动的地点和组织形式怎样变化？
 summary: 上海的代表大会、井冈山根据地和延安的七大，分别处在什么阶段？
 sources:
-- {label: 《中国共产党一百年大事记》· 按文中年月查阅, url: "https://www.12371.cn/2021/06/28/ARTI1624828749818652.shtml"}
-- label: 2021 年历史决议 · 第一部分
-  url: https://www.12371.cn/2021/11/16/ARTI1637053281483114.shtml
-- label: 中共第2次全国代表大会资料
-  url: https://www.12371.cn/special/lcddh/ddh2/
-- label: 中共第3次全国代表大会资料
-  url: https://www.12371.cn/special/lcddh/ddh3/
-- label: 共产党员网·井冈山精神
-  url: https://www.12371.cn/2021/03/07/ARTI1615096386218371.shtml
+  - label: 《中国共产党一百年大事记》· 按文中年月查阅
+    url: https://www.12371.cn/2021/06/28/ARTI1624828749818652.shtml
+    sections: [从城市到农村根据地, 从抗战到新中国成立]
+  - label: 2021 年历史决议 · 第一部分
+    url: https://www.12371.cn/2021/11/16/ARTI1637053281483114.shtml
+    sections: [从城市到农村根据地, 从抗战到新中国成立]
+  - label: 中共第2次全国代表大会资料
+    url: https://www.12371.cn/special/lcddh/ddh2/
+    sections: [从城市到农村根据地]
+  - label: 中共第3次全国代表大会资料
+    url: https://www.12371.cn/special/lcddh/ddh3/
+    sections: [从城市到农村根据地]
+  - label: 共产党员网·井冈山精神
+    url: https://www.12371.cn/2021/03/07/ARTI1615096386218371.shtml
+    sections: [从城市到农村根据地]
 quiz:
   q: 进军井冈山与工作重心转向城市各在何时？
   a: 前者在 1927 年，后者是 1949 年七届二中全会的议题。

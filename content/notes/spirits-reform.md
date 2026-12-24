@@ -3,13 +3,17 @@ id: spirits-reform
 title: 为什么讲改革开放常从 1978 年说起？
 summary: 把工作重心的转移、经济体制改革目标和精神概括放在各自的时间位置。
 sources:
-- {label: 《中国共产党一百年大事记》· 按文中年月查阅, url: "https://www.12371.cn/2021/06/28/ARTI1624828749818652.shtml"}
-- label: 2021 年历史决议 · 第三部分
-  url: https://www.12371.cn/2021/11/16/ARTI1637053281483114.shtml
-- label: 九江学院·中国共产党人精神谱系汇总 · 第三十项
-  url: https://gjjlxy.jju.edu.cn/info/1051/2165.htm
-- label: 共产党员网《精神的追寻》第30集
-  url: https://www.12371.cn/2022/05/30/VIDE1653909007311686.shtml
+  - label: 《中国共产党一百年大事记》· 按文中年月查阅
+    url: https://www.12371.cn/2021/06/28/ARTI1624828749818652.shtml
+    sections: [两次会议的不同议题]
+  - label: 2021 年历史决议 · 第三部分
+    url: https://www.12371.cn/2021/11/16/ARTI1637053281483114.shtml
+    sections: [两次会议的不同议题]
+  - label: 九江学院·中国共产党人精神谱系汇总 · 第三十项
+    url: https://gjjlxy.jju.edu.cn/info/1051/2165.htm
+    sections: [精神概括与会议议程]
+  - label: 共产党员网《精神的追寻》第30集
+    url: https://www.12371.cn/2022/05/30/VIDE1653909007311686.shtml
 quiz:
   q: 1979 年先在深圳、珠海试办时用什么名称？何时改称经济特区？
   a: 最初称出口特区，1980 年 5 月改称经济特区。

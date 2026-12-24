@@ -5,11 +5,21 @@ summary: 十六大和十七大都以 2000 年为基准，都把目标定在 2020
 time: {start: "2007-10-15", end: "2007-10-21", caption: 2007 年 10 月 15 日至 21 日}
 place: 北京
 sources:
-  - {label: 《中国共产党一百年大事记》· 按文中年月查阅, url: "https://www.12371.cn/2021/06/28/ARTI1624828749818652.shtml"}
-  - {label: 共产党员网 · 十七大会议概况, url: "https://www.12371.cn/special/lcddh/ddh17/"}
-  - {label: 中国共产党新闻网 · 十七大会议概况, url: "https://cpc.people.com.cn/n1/2022/1017/c443712-32546418.html"}
-  - {label: 共产党员网 · 历史决议学习问答第 46 题第三部分, url: "https://www.12371.cn/2022/02/11/ARTI1644545215012848.shtml"}
-  - {label: 2007 年《中国共产党章程》· 总纲, url: "https://fuwu.12371.cn/2014/12/24/ARTI1419401285134166_all.shtml"}
+  - label: 《中国共产党一百年大事记》· 按文中年月查阅
+    url: https://www.12371.cn/2021/06/28/ARTI1624828749818652.shtml
+    sections: [大会闭幕后的选举]
+  - label: 共产党员网 · 十七大会议概况
+    url: https://www.12371.cn/special/lcddh/ddh17/
+    sections: [科学发展观的四层表述, 十七大党章怎样表述科学发展观？]
+  - label: 中国共产党新闻网 · 十七大会议概况
+    url: https://cpc.people.com.cn/n1/2022/1017/c443712-32546418.html
+    sections: [总量翻两番，人均也一定翻两番吗？]
+  - label: 共产党员网 · 历史决议学习问答第 46 题第三部分
+    url: https://www.12371.cn/2022/02/11/ARTI1644545215012848.shtml
+    sections: [总量翻两番，人均也一定翻两番吗？]
+  - label: 2007 年《中国共产党章程》· 总纲
+    url: https://fuwu.12371.cn/2014/12/24/ARTI1419401285134166_all.shtml
+    sections: [十七大党章怎样表述科学发展观？]
 quiz:
   q: 从十六大到十七大，2020 年翻两番的目标换了基准年吗？
   a: 两次都以 2000 年为基准。十六大看国内生产总值，十七大改看人均国内生产总值。

@@ -3,18 +3,29 @@ id: theory-guide
 title: 党的行动指南和中国特色社会主义理论体系范围一样吗？
 summary: 从党章总纲第二段读起，先分清两个名称的范围，再沿着大会年份查原文。
 sources:
-- {label: 十九大党章 · 总纲, url: "https://www.12371.cn/2017/10/28/ARTI1509191507150883.shtml"}
-- {label: 党章历次修订概览 · 七大及十五大至十九大, url: "https://www.12371.cn/special/dzxd/shouye/"}
-- label: 2022 年党章 · 总纲第二段及其后六段
-  url: https://www.12371.cn/2022/10/26/ARTI1666788342244946.shtml
-- label: 共产党员网·形成中国特色社会主义理论体系
-  url: https://www.12371.cn/2021/11/24/ARTI1637719076170412.shtml
-- label: 二十大报告 · 第二部分
-  url: https://www.12371.cn/2022/10/25/ARTI1666705047474465.shtml
-- label: 中共第17次全国代表大会资料
-  url: https://www.12371.cn/special/lcddh/ddh17/
-- label: 中共第18次全国代表大会资料
-  url: https://cpc.people.com.cn/n1/2022/1017/c443712-32546418.html
+  - label: 十九大党章 · 总纲
+    url: https://www.12371.cn/2017/10/28/ARTI1509191507150883.shtml
+    sections: [哪些年份可以直接对读？]
+  - label: 党章历次修订概览 · 七大及十五大至十九大
+    url: https://www.12371.cn/special/dzxd/shouye/
+    sections: [哪些年份可以直接对读？]
+  - label: 2022 年党章 · 总纲第二段及其后六段
+    url: https://www.12371.cn/2022/10/26/ARTI1666788342244946.shtml
+    sections: [党章按什么顺序列举？]
+  - label: 共产党员网·形成中国特色社会主义理论体系
+    url: https://www.12371.cn/2021/11/24/ARTI1637719076170412.shtml
+    sections: [为什么另有一个理论体系？]
+  - label: 二十大报告 · 第二部分
+    url: https://www.12371.cn/2022/10/25/ARTI1666705047474465.shtml
+    sections: [为什么另有一个理论体系？]
+  - label: 中共第17次全国代表大会资料
+    url: https://www.12371.cn/special/lcddh/ddh17/
+    sections: [哪些年份可以直接对读？]
+  - label: 中共第18次全国代表大会资料
+    url: https://cpc.people.com.cn/n1/2022/1017/c443712-32546418.html
+  - label: 2012 年党章 · 总纲行动指南
+    url: https://www.12371.cn/2012/11/18/ARTI1353240237279676_all.shtml
+    sections: [哪些年份可以直接对读？]
 quiz:
   q: 毛泽东思想在两个范围中的位置有什么区别？
   a: 党章把它列入行动指南。谈中国特色社会主义理论体系时，它属于这一体系所继承发展的理论基础。

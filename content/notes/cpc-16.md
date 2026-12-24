@@ -5,13 +5,27 @@ summary: 21 世纪初，人民生活总体上达到小康水平。不同地区�
 time: {start: "2002-11-08", end: "2002-11-14", caption: 2002 年 11 月 8 日至 14 日}
 place: 北京
 sources:
-  - {label: 《中国共产党一百年大事记》· 按文中年月查阅, url: "https://www.12371.cn/2021/06/28/ARTI1624828749818652.shtml"}
-  - {label: 共产党员网 · 十六大会议概况, url: "https://www.12371.cn/special/lcddh/ddh16/"}
-  - {label: 中国共产党新闻网 · 十六大会议概况, url: "https://cpc.people.com.cn/n1/2022/1017/c443712-32546418.html"}
-  - {label: 共产党员网 · 历史决议学习问答第 46 题第三部分, url: "https://www.12371.cn/2022/02/11/ARTI1644545215012848.shtml"}
-  - {label: 1997 年《中国共产党章程》· 第一条, url: "https://fuwu.12371.cn/2014/12/24/ARTI1419400342264893_all.shtml"}
-  - {label: 2002 年《中国共产党章程》· 总纲、第一条和第五条, url: "https://news.12371.cn/2015/03/11/ARTI1426058071921337_all.shtml"}
-  - {label: 十六大关于《中国共产党章程（修正案）》的决议, url: "https://fuwu.12371.cn/2012/09/27/ARTI1348736322690943.shtml"}
+  - label: 《中国共产党一百年大事记》· 按文中年月查阅
+    url: https://www.12371.cn/2021/06/28/ARTI1624828749818652.shtml
+    sections: [大会闭幕后的一中全会]
+  - label: 共产党员网 · 十六大会议概况
+    url: https://www.12371.cn/special/lcddh/ddh16/
+    sections: [报告的两条线索]
+  - label: 中国共产党新闻网 · 十六大会议概况
+    url: https://cpc.people.com.cn/n1/2022/1017/c443712-32546418.html
+    sections: [从总体小康到全面小康]
+  - label: 共产党员网 · 历史决议学习问答第 46 题第三部分
+    url: https://www.12371.cn/2022/02/11/ARTI1644545215012848.shtml
+    sections: [从总体小康到全面小康]
+  - label: 1997 年《中国共产党章程》· 第一条
+    url: https://fuwu.12371.cn/2014/12/24/ARTI1419400342264893_all.shtml
+    sections: [十六大党章怎样修改申请入党的条件？]
+  - label: 2002 年《中国共产党章程》· 总纲、第一条和第五条
+    url: https://news.12371.cn/2015/03/11/ARTI1426058071921337_all.shtml
+    sections: [十六大党章怎样修改申请入党的条件？]
+  - label: 十六大关于《中国共产党章程（修正案）》的决议
+    url: https://fuwu.12371.cn/2012/09/27/ARTI1348736322690943.shtml
+    sections: [报告的两条线索, 十六大党章怎样修改申请入党的条件？]
 quiz:
   q: 十六大提出全面建设小康社会时，怎样判断当时的小康水平？
   a: 人民生活总体上已达到小康水平，但水平还低，覆盖的方面还不全面，发展也很不平衡。

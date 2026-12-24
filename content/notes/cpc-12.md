@@ -5,12 +5,23 @@ summary: 从 1981 年到 20 世纪末，十二大为经济建设定了一个分�
 time: {start: "1982-09-01", end: "1982-09-11", caption: 1982 年 9 月 1 日至 11 日}
 place: 北京
 sources:
-  - {label: 《中国共产党一百年大事记》· 按文中年月查阅, url: "https://www.12371.cn/2021/06/28/ARTI1624828749818652.shtml"}
-  - {label: 共产党员网 · 十二大会议概况, url: "https://www.12371.cn/special/lcddh/ddh12/"}
-  - {label: 中国共产党新闻网 · 十二大会议概况, url: "https://cpc.people.com.cn/n1/2022/1017/c443712-32546418.html"}
-  - {label: 共产党员网 · 第九章 走自己的路，建设有中国特色的社会主义, url: "https://fuwu.12371.cn/2012/06/14/ARTI1339659116555729.shtml"}
-  - {label: 1982 年《中国共产党章程》· 第十九条和第四十三条, url: "https://fuwu.12371.cn/2012/09/27/ARTI1348715767823434.shtml"}
-  - {label: 1977 年《中国共产党章程》· 第十三条, url: "https://fuwu.12371.cn/2012/09/25/ARTI1348552629457727.shtml"}
+  - label: 《中国共产党一百年大事记》· 按文中年月查阅
+    url: https://www.12371.cn/2021/06/28/ARTI1624828749818652.shtml
+    sections: [二十年的目标分两步走, 十二大党章把选举中央纪委的职权交给谁？]
+  - label: 共产党员网 · 十二大会议概况
+    url: https://www.12371.cn/special/lcddh/ddh12/
+    sections: [二十年的目标分两步走]
+  - label: 中国共产党新闻网 · 十二大会议概况
+    url: https://cpc.people.com.cn/n1/2022/1017/c443712-32546418.html
+  - label: 共产党员网 · 第九章 走自己的路，建设有中国特色的社会主义
+    url: https://fuwu.12371.cn/2012/06/14/ARTI1339659116555729.shtml
+    sections: [二十年的目标分两步走]
+  - label: 1982 年《中国共产党章程》· 第十九条和第四十三条
+    url: https://fuwu.12371.cn/2012/09/27/ARTI1348715767823434.shtml
+    sections: [十二大党章把选举中央纪委的职权交给谁？]
+  - label: 1977 年《中国共产党章程》· 第十三条
+    url: https://fuwu.12371.cn/2012/09/25/ARTI1348552629457727.shtml
+    sections: [十二大党章把选举中央纪委的职权交给谁？]
 quiz:
   q: 十二大提出到 20 世纪末力争翻两番的指标是什么？
   a: 全国工农业年总产值。翻两番就是达到原来的四倍，报告还提出要不断提高经济效益。

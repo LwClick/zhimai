@@ -3,14 +3,18 @@ id: theory-marx
 title: 马克思主义的三个组成部分怎样理解？
 summary: 从工厂中的劳动区分历史唯物主义、政治经济学和科学社会主义，再用一个算例理解剩余价值。
 sources:
-- label: 《在马克思墓前的讲话》学习导读 · 唯物史观与剩余价值
-  url: https://www.nopss.gov.cn/GB/221341/221358/15260868.html
-- label: 全国哲学社会科学工作办公室·马克思主义的组成部分
-  url: https://www.nopss.gov.cn/GB/219506/219508/219517/14460900.html
-- label: 2022 年党章 · 总纲第二、三段
-  url: https://www.12371.cn/2022/10/26/ARTI1666788342244946.shtml
-- label: 2021 年历史决议 · 第一部分
-  url: https://www.12371.cn/2021/11/16/ARTI1637053281483114.shtml
+  - label: 《在马克思墓前的讲话》学习导读 · 唯物史观与剩余价值
+    url: https://www.nopss.gov.cn/GB/221341/221358/15260868.html
+    sections: [从劳动这个例子看三个角度, 剩余价值指什么？]
+  - label: 全国哲学社会科学工作办公室·马克思主义的组成部分
+    url: https://www.nopss.gov.cn/GB/219506/219508/219517/14460900.html
+    sections: [从劳动这个例子看三个角度]
+  - label: 2022 年党章 · 总纲第二、三段
+    url: https://www.12371.cn/2022/10/26/ARTI1666788342244946.shtml
+    sections: [为什么党章写“马克思列宁主义”？]
+  - label: 2021 年历史决议 · 第一部分
+    url: https://www.12371.cn/2021/11/16/ARTI1637053281483114.shtml
+    sections: [为什么党章写“马克思列宁主义”？]
 quiz:
   q: 工资和剩余价值主要在哪一部分讨论？
   a: 马克思主义政治经济学。三个组成部分是按理论内容划分的。

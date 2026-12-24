@@ -5,12 +5,23 @@ summary: 十二大和十三大都提到翻番，也都把小康作为世纪末�
 time: {start: "1987-10-25", end: "1987-11-01", caption: 1987 年 10 月 25 日至 11 月 1 日}
 place: 北京
 sources:
-  - {label: 2021 年历史决议 · 第三部分, url: "https://www.12371.cn/2021/11/16/ARTI1637053281483114.shtml"}
-  - {label: 共产党员网 · 十三大会议概况, url: "https://www.12371.cn/special/lcddh/ddh13/"}
-  - {label: 中国共产党新闻网 · 十三大会议概况, url: "https://cpc.people.com.cn/n1/2022/1017/c443712-32546418.html"}
-  - {label: 共产党员网 · 第九章 十二大与十三大的经济建设目标, url: "https://fuwu.12371.cn/2012/06/14/ARTI1339659116555729.shtml"}
-  - {label: 共产党员网 · 十三大报告中的「三步走」, url: "https://www.12371.cn/2021/03/22/ARTI1616370896518498.shtml"}
-  - {label: 1987 年《中国共产党章程部分条文修正案》· 第十一条, url: "https://fuwu.12371.cn/2012/09/25/ARTI1348563296812880.shtml"}
+  - label: 2021 年历史决议 · 第三部分
+    url: https://www.12371.cn/2021/11/16/ARTI1637053281483114.shtml
+  - label: 共产党员网 · 十三大会议概况
+    url: https://www.12371.cn/special/lcddh/ddh13/
+    sections: [发展安排依据什么判断？]
+  - label: 中国共产党新闻网 · 十三大会议概况
+    url: https://cpc.people.com.cn/n1/2022/1017/c443712-32546418.html
+    sections: [从解决温饱到基本实现现代化]
+  - label: 共产党员网 · 第九章 十二大与十三大的经济建设目标
+    url: https://fuwu.12371.cn/2012/06/14/ARTI1339659116555729.shtml
+    sections: [发展安排依据什么判断？, 同样是翻两番，算的是什么？]
+  - label: 共产党员网 · 十三大报告中的「三步走」
+    url: https://www.12371.cn/2021/03/22/ARTI1616370896518498.shtml
+    sections: [从解决温饱到基本实现现代化, 同样是翻两番，算的是什么？]
+  - label: 1987 年《中国共产党章程部分条文修正案》· 第十一条
+    url: https://fuwu.12371.cn/2012/09/25/ARTI1348563296812880.shtml
+    sections: [十三大怎样修改差额选举的规定？]
 quiz:
   q: 十三大「三步走」中，哪一步开始用人均国民生产总值衡量目标？
   a: 第三步。前两步看全国的国民生产总值，第三步看人均国民生产总值能否达到中等发达国家水平。

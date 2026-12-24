@@ -3,14 +3,20 @@ id: theory-mao
 title: 毛泽东思想的“活的灵魂”指什么？
 summary: 从新民主主义革命的三大法宝、七大报告的三大作风，读到毛泽东思想“活的灵魂”。
 sources:
-- {label: 毛泽东《论联合政府》· 第五部分三种作风, url: "https://fuwu.12371.cn/2012/09/21/ARTI1348215426480519.shtml"}
-- {label: 共产党员网 · 《共产党人》发刊词与三大法宝, url: "https://www.12371.cn/2024/11/25/ARTI1732507261343287.shtml"}
-- label: 2021 年历史决议 · 第一、二部分
-  url: https://www.12371.cn/2021/11/16/ARTI1637053281483114.shtml
-- label: 2022 年党章 · 总纲毛泽东思想段
-  url: https://www.12371.cn/2022/10/26/ARTI1666788342244946.shtml
-- label: 中共第7次全国代表大会资料
-  url: https://www.12371.cn/special/lcddh/ddh7/
+  - label: 毛泽东《论联合政府》· 第五部分三种作风
+    url: https://fuwu.12371.cn/2012/09/21/ARTI1348215426480519.shtml
+    sections: [三大法宝和三大作风怎样区分？]
+  - label: 共产党员网 · 《共产党人》发刊词与三大法宝
+    url: https://www.12371.cn/2024/11/25/ARTI1732507261343287.shtml
+    sections: [三大法宝和三大作风怎样区分？]
+  - label: 2021 年历史决议 · 第一、二部分
+    url: https://www.12371.cn/2021/11/16/ARTI1637053281483114.shtml
+    sections: [从革命道路到建设问题, 三个方面怎样区别？]
+  - label: 2022 年党章 · 总纲毛泽东思想段
+    url: https://www.12371.cn/2022/10/26/ARTI1666788342244946.shtml
+    sections: [从革命道路到建设问题]
+  - label: 中共第7次全国代表大会资料
+    url: https://www.12371.cn/special/lcddh/ddh7/
 quiz:
   q: “活的灵魂”和七大报告中的三大作风可以互换吗？
   a: 不能。前者是实事求是、群众路线、独立自主。七大报告的三大作风另列理论联系实际、密切联系群众和自我批评。

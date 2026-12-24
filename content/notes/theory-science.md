@@ -3,12 +3,20 @@ id: theory-science
 title: 科学发展观怎样回答发展问题？
 summary: 十七大报告分四层说明科学发展观。两版党章又记录了两个不同的时间点。
 sources:
-- label: 2022 年党章 · 总纲科学发展观段
-  url: https://www.12371.cn/2022/10/26/ARTI1666788342244946.shtml
-- label: 中共第17次全国代表大会资料
-  url: https://www.12371.cn/special/lcddh/ddh17/
-- label: 中共第18次全国代表大会资料
-  url: https://cpc.people.com.cn/n1/2022/1017/c443712-32546418.html
+  - label: 2022 年党章 · 总纲科学发展观段
+    url: https://www.12371.cn/2022/10/26/ARTI1666788342244946.shtml
+  - label: 中共第17次全国代表大会资料
+    url: https://www.12371.cn/special/lcddh/ddh17/
+    sections: [四层表述, 写入与列入相隔五年]
+  - label: 中共第18次全国代表大会资料
+    url: https://cpc.people.com.cn/n1/2022/1017/c443712-32546418.html
+    sections: [写入与列入相隔五年]
+  - label: 2007 年党章 · 总纲科学发展观段
+    url: https://fuwu.12371.cn/2014/12/24/ARTI1419401285134166_all.shtml
+    sections: [写入与列入相隔五年]
+  - label: 2012 年党章 · 总纲行动指南
+    url: https://www.12371.cn/2012/11/18/ARTI1353240237279676_all.shtml
+    sections: [写入与列入相隔五年]
 quiz:
   q: “以人为本”和“统筹兼顾”分别处在哪一层？
   a: 以人为本是核心，统筹兼顾是根本方法。

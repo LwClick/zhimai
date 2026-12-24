@@ -5,11 +5,21 @@ summary: 1925 年 1 月，20 名代表在上海出席中共四大。他们代表
 time: {start: "1925-01-11", end: "1925-01-22", caption: 1925 年 1 月 11 日至 22 日}
 place: 上海
 sources:
-  - {label: 2022 年党章 · 第三十条, url: "https://www.12371.cn/2022/10/26/ARTI1666788342244946.shtml"}
-  - {label: 1922 年党章 · 第四条, url: "https://www.12371.cn/2012/10/25/ARTI1351155336987662.shtml"}
-  - {label: 1925 年第二次修正章程 · 第五、十条, url: "https://www.12371.cn/2012/10/25/ARTI1351155714565745.shtml"}
-  - {label: 共产党员网 · 四大会议概况, url: "https://www.12371.cn/special/lcddh/ddh4/"}
-  - {label: 党章历次修订概览 · 第二次修正章程, url: "https://www.12371.cn/special/dzxd/shouye/"}
+  - label: 2022 年党章 · 第三十条
+    url: https://www.12371.cn/2022/10/26/ARTI1666788342244946.shtml
+    sections: [支部成为基层单位]
+  - label: 1922 年党章 · 第四条
+    url: https://www.12371.cn/2012/10/25/ARTI1351155336987662.shtml
+    sections: [支部成为基层单位]
+  - label: 1925 年第二次修正章程 · 第五、十条
+    url: https://www.12371.cn/2012/10/25/ARTI1351155714565745.shtml
+    sections: [支部成为基层单位]
+  - label: 共产党员网 · 四大会议概况
+    url: https://www.12371.cn/special/lcddh/ddh4/
+    sections: [国共合作后，谁来领导民主革命？]
+  - label: 党章历次修订概览 · 第二次修正章程
+    url: https://www.12371.cn/special/dzxd/shouye/
+    sections: [国共合作后，谁来领导民主革命？]
 quiz:
   q: 四大把党的基层单位定为什么？最少需要几名党员？
   a: 支部。按当时的章程，三名党员就可以成立一个支部。

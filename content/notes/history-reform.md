@@ -3,15 +3,21 @@ id: history-reform
 title: 农村改革、城市改革和市场经济体制如何衔接？
 summary: 从工作中心的转移到经济体制目标的提出，中间经历了哪些步骤？
 sources:
-- {label: 《中国共产党一百年大事记》· 按文中年月查阅, url: "https://www.12371.cn/2021/06/28/ARTI1624828749818652.shtml"}
-- label: 2021 年历史决议 · 第三部分
-  url: https://www.12371.cn/2021/11/16/ARTI1637053281483114.shtml
-- label: 中共第12次全国代表大会资料
-  url: https://www.12371.cn/special/lcddh/ddh12/
-- label: 中共第13次全国代表大会资料
-  url: https://www.12371.cn/special/lcddh/ddh13/
-- label: 中共第14次全国代表大会资料
-  url: https://www.12371.cn/special/lcddh/ddh14/
+  - label: 《中国共产党一百年大事记》· 按文中年月查阅
+    url: https://www.12371.cn/2021/06/28/ARTI1624828749818652.shtml
+    sections: [从农村到城市, 从建立到完善]
+  - label: 2021 年历史决议 · 第三部分
+    url: https://www.12371.cn/2021/11/16/ARTI1637053281483114.shtml
+    sections: [从农村到城市]
+  - label: 中共第12次全国代表大会资料
+    url: https://www.12371.cn/special/lcddh/ddh12/
+    sections: [从建立到完善]
+  - label: 中共第13次全国代表大会资料
+    url: https://www.12371.cn/special/lcddh/ddh13/
+    sections: [从建立到完善]
+  - label: 中共第14次全国代表大会资料
+    url: https://www.12371.cn/special/lcddh/ddh14/
+    sections: [从建立到完善]
 quiz:
   q: 十四大提出改革目标与十四届三中全会通过决定相隔多久？
   a: 约一年，分别在 1992 年和 1993 年。

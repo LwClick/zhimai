@@ -5,8 +5,12 @@ summary: 从通道、黎平、猴场到遵义，先后讨论行军方向和军�
 time: {start: "1935-01-15", end: "1935-01-17", caption: 1935 年 1 月 15 日至 17 日}
 place: 贵州遵义
 sources:
-  - {label: 共产党员网 · 遵义会议的议程和起草安排, url: "https://www.12371.cn/2022/11/10/VIDE1668046562408781.shtml"}
-  - {label: 共产党员网 · 通道、黎平、猴场与扎西会议各节, url: "https://www.12371.cn/2025/01/13/ARTI1736724791941409.shtml"}
+  - label: 共产党员网 · 遵义会议的议程和起草安排
+    url: https://www.12371.cn/2022/11/10/VIDE1668046562408781.shtml
+    sections: [为什么在长征途中开会？, 从起草到通过]
+  - label: 共产党员网 · 通道、黎平、猴场与扎西会议各节
+    url: https://www.12371.cn/2025/01/13/ARTI1736724791941409.shtml
+    sections: [从湘江到遵义，行军方向怎样改变？, 为什么在长征途中开会？, 从起草到通过]
 visual:
   type: comparison
   title: 同一份决议的两个时间节点

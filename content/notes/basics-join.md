@@ -3,10 +3,12 @@ id: basics-join
 title: 成为预备党员时，党龄开始计算了吗？
 summary: 申请、接收为预备党员和转为正式党员是三个不同节点。
 sources:
-- label: 2022 年党章 · 第一至七条
-  url: https://www.12371.cn/2022/10/26/ARTI1666788342244946.shtml
-- label: 共产党员网《党籍》
-  url: https://www.12371.cn/2023/11/28/STUD1701138145435185.shtml
+  - label: 2022 年党章 · 第一至七条
+    url: https://www.12371.cn/2022/10/26/ARTI1666788342244946.shtml
+    sections: [从申请到接收, 两个起算点, 权利和义务还包括哪些？]
+  - label: 共产党员网《党籍》
+    url: https://www.12371.cn/2023/11/28/STUD1701138145435185.shtml
+    sections: [两个起算点]
 quiz:
   q: 已经有党籍的预备党员能否在支部大会上表决？
   a: 不能。预备党员没有表决权，党龄也尚未开始计算。

@@ -3,18 +3,27 @@ id: theory-deng
 title: 从“建设有中国特色的社会主义”到邓小平理论
 summary: 十二大、十四大和十五大的材料，分别记录开幕词、党章论述和行动指南的变化。
 sources:
-- label: 2022 年党章 · 总纲邓小平理论段
-  url: https://www.12371.cn/2022/10/26/ARTI1666788342244946.shtml
-- label: 2021 年历史决议 · 第三部分
-  url: https://www.12371.cn/2021/11/16/ARTI1637053281483114.shtml
-- label: 中共第12次全国代表大会资料
-  url: https://www.12371.cn/special/lcddh/ddh12/
-- label: 中共第14次全国代表大会资料
-  url: https://www.12371.cn/special/lcddh/ddh14/
-- label: 中共第15次全国代表大会资料
-  url: https://www.12371.cn/special/lcddh/ddh15/
-- label: 共产党员网·1992 年南方谈话
-  url: https://www.12371.cn/2021/12/08/ARTI1638969388582281.shtml
+  - label: 2022 年党章 · 总纲邓小平理论段
+    url: https://www.12371.cn/2022/10/26/ARTI1666788342244946.shtml
+    sections: [什么是社会主义，怎样建设社会主义？]
+  - label: 2021 年历史决议 · 第三部分
+    url: https://www.12371.cn/2021/11/16/ARTI1637053281483114.shtml
+    sections: [什么是社会主义，怎样建设社会主义？]
+  - label: 中共第12次全国代表大会资料
+    url: https://www.12371.cn/special/lcddh/ddh12/
+    sections: [什么是社会主义，怎样建设社会主义？]
+  - label: 中共第14次全国代表大会资料
+    url: https://www.12371.cn/special/lcddh/ddh14/
+    sections: [什么是社会主义，怎样建设社会主义？]
+  - label: 中共第15次全国代表大会资料
+    url: https://www.12371.cn/special/lcddh/ddh15/
+    sections: [哪一年列入行动指南？]
+  - label: 共产党员网·1992 年南方谈话
+    url: https://www.12371.cn/2021/12/08/ARTI1638969388582281.shtml
+    sections: [什么是社会主义，怎样建设社会主义？]
+  - label: 1997 年党章 · 总纲行动指南
+    url: https://fuwu.12371.cn/2014/12/24/ARTI1419400342264893_all.shtml
+    sections: [哪一年列入行动指南？]
 quiz:
   q: 问建立社会主义市场经济体制的改革目标和邓小平理论列入行动指南，分别查哪次大会？
   a: 前者查十四大，后者查十五大。

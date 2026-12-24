@@ -3,14 +3,18 @@ id: basics-ideals
 title: 最高理想、共同理想和中国梦有什么区别？
 summary: 日常说的“伟大愿景”可能指不同目标。看原文说的是社会理想、民族复兴，还是一个具体年份。
 sources:
-- label: 上海市纪委监委转载 · 《哥达纲领批判》中的两个阶段
-  url: https://www.shjjjc.gov.cn/shsjjjcw/ywyla/content/4a0c43a2-8982-4f33-b570-ed65dbeb9ca5.html
-- label: 2022 年党章 · 总纲第一段及社会主义先进文化段
-  url: https://www.12371.cn/2022/10/26/ARTI1666788342244946.shtml
-- label: 2021 年历史决议 · 序言、第四部分
-  url: https://www.12371.cn/2021/11/16/ARTI1637053281483114.shtml
-- label: 二十大报告 · 第三部分
-  url: https://www.12371.cn/2022/10/25/ARTI1666705047474465.shtml
+  - label: 上海市纪委监委转载 · 《哥达纲领批判》中的两个阶段
+    url: https://www.shjjjc.gov.cn/shsjjjcw/ywyla/content/4a0c43a2-8982-4f33-b570-ed65dbeb9ca5.html
+    sections: [说到分配，两个阶段怎样区分？]
+  - label: 2022 年党章 · 总纲最高理想、基本经济制度及社会主义先进文化段
+    url: https://www.12371.cn/2022/10/26/ARTI1666788342244946.shtml
+    sections: [最高理想与共同理想, 说到分配，两个阶段怎样区分？, 中国梦与阶段目标]
+  - label: 2021 年历史决议 · 序言、第四部分
+    url: https://www.12371.cn/2021/11/16/ARTI1637053281483114.shtml
+    sections: [中国梦与阶段目标]
+  - label: 二十大报告 · 第三部分
+    url: https://www.12371.cn/2022/10/25/ARTI1666705047474465.shtml
+    sections: [中国梦与阶段目标]
 quiz:
   q: “到 2035 年基本实现社会主义现代化”能用来回答党的最终目标是什么吗？
   a: 不能。2035 年对应现代化的阶段目标，党的最高理想和最终目标是实现共产主义。

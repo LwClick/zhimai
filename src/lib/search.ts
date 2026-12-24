@@ -29,6 +29,16 @@ export function buildSearchIndex(library: Topic[], base: string): SearchTopic[] 
 
 const aliases = new Map(
   Object.entries({
+    党的最高理想: '最高理想',
+    党的最终目标: '最高理想',
+    '3会1课': '三会一课',
+    '6大纪律': '六大纪律',
+    '5种处分': '五种处分',
+    '4项基本原则': '四项基本原则',
+    '5位一体': '五位一体',
+    '4个全面': '四个全面',
+    '3大法宝': '三大法宝',
+    '3大作风': '三大作风',
     中国共产党的性质: '党的性质',
     中国共产党的根本宗旨: '根本宗旨',
     中国共产党人的初心和使命: '初心使命',
@@ -58,7 +68,8 @@ const congressNumbers =
   '一 二 三 四 五 六 七 八 九 十 十一 十二 十三 十四 十五 十六 十七 十八 十九 二十'.split(' ')
 for (const [i, number] of congressNumbers.entries()) {
   const label = '中共' + number + '大'
-  for (const prefix of ['', '中共', '中国共产党']) {
+  aliases.set('党的' + number + '大', label)
+  for (const prefix of ['', '中共', '中国共产党', '党的']) {
     aliases.set(prefix + (i + 1) + '大', label)
     for (const n of [number, i + 1]) aliases.set(prefix + '第' + n + '次全国代表大会', label)
   }
@@ -99,16 +110,20 @@ export function searchCatalog(catalog: SearchTopic[], query: string) {
           match(metadata),
         ].indexOf(true)
         if (rank < 0) return []
+        const excerpt = input && rank <= 1 && blocks[0]?.section === title
         const context = block
           ? block.text + (heading ? '　' + (blocks[blocks.indexOf(block) + 1]?.text ?? '') : '')
-          : summary
+          : excerpt
+            ? blocks[0].text
+            : summary
         const term = terms.find((t) => matchPosition(context, t) >= 0) ?? input
         const pos = matchPosition(context, term)
         const start = Math.max(0, pos - 32)
         const end = Math.max(start + 110, pos + term.length)
         const snippet =
           (start ? '…' : '') + context.slice(start, end) + (end < context.length ? '…' : '')
-        const section = block ? block.section : undefined
+        // In an excerpt the section heading is the page title, outside the body.
+        const section = block ? block.section : excerpt ? title : undefined
         const sectionSources = section
           ? entry.sources?.filter((s) => s.sections?.includes(section))
           : undefined
@@ -120,7 +135,12 @@ export function searchCatalog(catalog: SearchTopic[], query: string) {
             rank,
             snippet,
             term,
-            url: block && (rank > 2 || alias || section) ? entry.url + '#' + block.id : entry.url,
+            url:
+              block &&
+              (rank > 2 || alias || section) &&
+              !(entry.key.startsWith('congress/') && rank === 0)
+                ? entry.url + '#' + block.id
+                : entry.url,
           },
         ]
       }),

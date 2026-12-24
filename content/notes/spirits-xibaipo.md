@@ -3,13 +3,23 @@ id: spirits-xibaipo
 title: “两个务必”是在什么场合提出的？
 summary: 七届二中全会召开时，中共中央即将面对全国执政条件下的工作。
 sources:
-- {label: 二十大报告 · 开篇, url: "https://www.12371.cn/2022/10/25/ARTI1666705047474465.shtml"}
-- label: 2021 年历史决议 · 第二部分
-  url: https://www.12371.cn/2021/11/16/ARTI1637053281483114.shtml
-- label: 九江学院·中国共产党人精神谱系汇总 · 第九项
-  url: https://gjjlxy.jju.edu.cn/info/1051/2165.htm
-- label: 共产党员网《精神的追寻》第9集
-  url: https://www.12371.cn/2022/05/27/VIDE1653651602867690.shtml
+  - label: 二十大报告 · 开篇
+    url: https://www.12371.cn/2022/10/25/ARTI1666705047474465.shtml
+    sections: [两项作风要求]
+  - label: 2021 年历史决议 · 第二部分七届二中全会的两项要求
+    url: https://www.12371.cn/2021/11/16/ARTI1637053281483114.shtml
+    sections: [两项作风要求]
+  - label: 九江学院·中国共产党人精神谱系汇总 · 第九项
+    url: https://gjjlxy.jju.edu.cn/info/1051/2165.htm
+    sections: [两项作风要求]
+  - label: 共产党员网《精神的追寻》第9集
+    url: https://www.12371.cn/2022/05/27/VIDE1653651602867690.shtml
+  - label: 共产党员网 · 西柏坡会议与工作重心转移
+    url: https://news.12371.cn/2015/04/13/ARTI1428889774780878.shtml
+    sections: [工作重心的变化]
+  - label: 共产党员网 · 七届二中全会的会期和议题
+    url: https://www.12371.cn/2022/11/15/VIDE1668470102928507.shtml
+    sections: [工作重心的变化]
 quiz:
   q: 两个务必是在新中国成立前还是成立后提出的？
   a: 成立前。全会在 1949 年 3 月，新中国在同年 10 月成立。

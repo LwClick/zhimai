@@ -3,11 +3,24 @@ id: basics-layout
 title: 经济建设、改革和新发展理念分别在哪一组？
 summary: 从五位一体、四个全面和新发展理念，读到基本经济制度中的所有制、分配制度与市场经济体制。
 sources:
-- {label: 十九大党章 · 总纲战略布局段, url: "https://www.12371.cn/2017/10/28/ARTI1509191507150883.shtml"}
-- label: 2022 年党章 · 总纲社会主义初级阶段、基本路线段
-  url: https://www.12371.cn/2022/10/26/ARTI1666788342244946.shtml
-- label: 二十大报告 · 第四部分
-  url: https://www.12371.cn/2022/10/25/ARTI1666705047474465.shtml
+  - label: 十九大党章 · 总纲战略布局段
+    url: https://www.12371.cn/2017/10/28/ARTI1509191507150883.shtml
+    sections: [四项战略安排和五个理念]
+  - label: 2022 年党章 · 总纲社会主义初级阶段、基本路线段
+    url: https://www.12371.cn/2022/10/26/ARTI1666788342244946.shtml
+    sections: [五个建设领域, 四项战略安排和五个理念, 基本经济制度怎样分三层理解？]
+  - label: 二十大报告 · 第四部分
+    url: https://www.12371.cn/2022/10/25/ARTI1666705047474465.shtml
+    sections: [四项战略安排和五个理念, 基本经济制度怎样分三层理解？]
+  - label: 十四大会议概况 · 经济体制改革目标
+    url: https://www.12371.cn/special/lcddh/ddh14/
+    sections: [基本经济制度怎样分三层理解？]
+  - label: 十五大会议概况 · 基本经济制度
+    url: https://www.12371.cn/special/lcddh/ddh15/
+    sections: [基本经济制度怎样分三层理解？]
+  - label: 十八届三中全会公报 · 资源配置
+    url: https://news.12371.cn/2013/11/12/ARTI1384256994216543.shtml
+    sections: [基本经济制度怎样分三层理解？]
 quiz:
   q: “绿色”和“生态文明建设”分别属于哪一组？
   a: 绿色属于新发展理念，生态文明建设属于“五位一体”总体布局。

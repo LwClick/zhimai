@@ -5,12 +5,24 @@ summary: 目标年仍是 2020 年，基准年换成了 2010 年。除了经济�
 time: {start: "2012-11-08", end: "2012-11-14", caption: 2012 年 11 月 8 日至 14 日}
 place: 北京
 sources:
-  - {label: 《中国共产党一百年大事记》· 按文中年月查阅, url: "https://www.12371.cn/2021/06/28/ARTI1624828749818652.shtml"}
-  - {label: 中国共产党新闻网 · 十八大会议概况, url: "https://cpc.people.com.cn/n1/2022/1017/c443712-32546418.html"}
-  - {label: 胡锦涛在十八大上的报告 · 第三部分, url: "https://www.12371.cn/2012/11/17/ARTI1353154601465336_all.shtml"}
-  - {label: 共产党员网 · 十六大至十八大的翻番指标对照, url: "https://www.12371.cn/2012/11/08/ARTI1352376859070205.shtml"}
-  - {label: 2007 年《中国共产党章程》· 总纲, url: "https://fuwu.12371.cn/2014/12/24/ARTI1419401285134166_all.shtml"}
-  - {label: 2012 年《中国共产党章程》· 总纲, url: "https://www.12371.cn/2012/11/18/ARTI1353240237279676_all.shtml"}
+  - label: 《中国共产党一百年大事记》· 按文中年月查阅
+    url: https://www.12371.cn/2021/06/28/ARTI1624828749818652.shtml
+    sections: [大会之后的选举]
+  - label: 中国共产党新闻网 · 十八大会议概况
+    url: https://cpc.people.com.cn/n1/2022/1017/c443712-32546418.html
+    sections: [大会之后的选举]
+  - label: 胡锦涛在十八大上的报告 · 第三部分
+    url: https://www.12371.cn/2012/11/17/ARTI1353154601465336_all.shtml
+    sections: [从「全面建设」到「全面建成」]
+  - label: 共产党员网 · 十六大至十八大的翻番指标对照
+    url: https://www.12371.cn/2012/11/08/ARTI1352376859070205.shtml
+    sections: [从「全面建设」到「全面建成」]
+  - label: 2007 年《中国共产党章程》· 总纲
+    url: https://fuwu.12371.cn/2014/12/24/ARTI1419401285134166_all.shtml
+    sections: [十八大党章把科学发展观列入行动指南]
+  - label: 2012 年《中国共产党章程》· 总纲
+    url: https://www.12371.cn/2012/11/18/ARTI1353240237279676_all.shtml
+    sections: [十八大党章把科学发展观列入行动指南]
 quiz:
   q: 十八大提出的两个「翻一番」分别看什么指标？以哪一年为基准？
   a: 国内生产总值和城乡居民人均收入。两项都以 2010 年为基准，目标是到 2020 年各达到原来的两倍。

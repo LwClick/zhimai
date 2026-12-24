@@ -3,12 +3,17 @@ id: spirits-yanan
 title: 延安精神的四个方面怎样对应？
 summary: 从七大报告中的群众工作，读到后来对延安精神的概括。
 sources:
-- label: 共产党员网·延安精神
-  url: https://www.12371.cn/2022/10/28/ARTI1666937494835229.shtml
-- label: 中共第7次全国代表大会资料
-  url: https://www.12371.cn/special/lcddh/ddh7/
-- label: 共产党员网《精神的追寻》第6集
-  url: https://www.12371.cn/2022/05/27/VIDE1653651602409656.shtml
+  - label: 共产党员网·延安精神
+    url: https://www.12371.cn/2022/10/28/ARTI1666937494835229.shtml
+    sections: [政治方向、思想路线、宗旨与创业精神]
+  - label: 中共第7次全国代表大会资料
+    url: https://www.12371.cn/special/lcddh/ddh7/
+    sections: [延安时期的一次大会]
+  - label: 共产党员网《精神的追寻》第6集
+    url: https://www.12371.cn/2022/05/27/VIDE1653651602409656.shtml
+  - label: 毛泽东《论联合政府》· 第五部分
+    url: https://fuwu.12371.cn/2012/09/21/ARTI1348215426480519.shtml
+    sections: [延安时期的一次大会, 政治方向、思想路线、宗旨与创业精神]
 quiz:
   q: 自力更生、艰苦奋斗在这组表述中对应哪一方面？
   a: 创业精神。

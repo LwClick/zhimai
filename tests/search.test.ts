@@ -151,7 +151,7 @@ test('按二级标题关联出处，列表、表格沿用所在节，未标注�
     const hit = find(q).find((h) => h.id === 'theory-new')!
     assert.equal(hit.sectionSources?.length, count, q)
   }
-  assert.equal(find('北京政协礼堂')[0].sectionSources, undefined)
+  assert.equal(find('万维网')[0].sectionSources, undefined)
   const path = Object.keys(notes).find((k) => k.endsWith('theory-new.md'))!
   assert.throws(
     () =>
@@ -221,4 +221,66 @@ test('性质、宗旨、初心、群众路线与核心价值观分别定位正�
       )
     }
   }
+})
+
+test('党史与党建每节正文都有出处，摘读只显示相同标题下的资料', () => {
+  const topics = library.filter((t) => t.category === '党史与党建')
+  const full = new Map(
+    topics
+      .filter((t) => t.id !== 'charter')
+      .flatMap((t) => t.entries.map((e) => [e.id, e] as const)),
+  )
+  assert.equal(full.size, 97)
+  for (const t of topics)
+    for (const e of t.entries) {
+      assert.equal(e.parts.map((p) => p.html).join(''), e.html)
+      for (const part of e.parts) {
+        assert.ok(part.section && part.sources.length, e.id + ' ' + part.section)
+        assert.ok(part.sources.every((s) => s.sections?.includes(part.section!)))
+        assert.ok(part.html.trim())
+      }
+      for (const block of e.blocks) {
+        const part = e.parts.find((p) => p.html.includes('id="' + block.id + '"'))
+        assert.equal(part?.section, block.section, e.id + ' ' + block.text)
+      }
+      if (t.id === 'charter') {
+        assert.equal(e.parts.length, 1)
+        assert.equal(e.parts[0].section, e.title)
+        const sources = full.get(e.id)!.parts.find((p) => p.section === e.title)!.sources
+        const hit = find(e.title).find((h) => h.key === 'charter/' + e.id)!
+        assert.deepEqual(hit.sectionSources, sources, e.id)
+      }
+    }
+})
+
+test('会议与精神谱系目录词可以直达对应笔记及本节出处', () => {
+  for (const t of library.filter((t) => ['meetings', 'spirits'].includes(t.id)))
+    for (const e of t.entries) {
+      const hit = find(e.label)[0]
+      assert.equal(hit.id, e.id, e.label)
+      assert.ok(hit.sectionSources?.length, e.label)
+      assert.match(hit.url, /#p-/)
+    }
+})
+
+test('常用简称和数字写法定位正确的章节', () => {
+  for (const [q, id, section] of [
+    ['党的最高理想', 'basics-ideals', '最高理想与共同理想'],
+    ['党的最终目标', 'basics-ideals', '最高理想与共同理想'],
+    ['中国梦', 'basics-ideals', '中国梦与阶段目标'],
+    ['3会1课', 'basics-life', '支部日常有哪些会议？'],
+    ['6大纪律', 'basics-rules', '纪律按什么划分？'],
+    ['5种处分', 'basics-rules', '处分怎样列举？'],
+    ['4项基本原则', 'basics-line', '中心与两个基本点'],
+    ['5位一体', 'basics-layout', '五个建设领域'],
+    ['4个全面', 'basics-layout', '四项战略安排和五个理念'],
+    ['3大法宝', 'theory-mao', '三大法宝和三大作风怎样区分？'],
+    ['3大作风', 'cpc-07', '工作也会积灰'],
+  ]) {
+    const hit = find(q)[0]
+    assert.equal(hit.id, id, q)
+    assert.equal(hit.blocks?.find((b) => hit.url.endsWith('#' + b.id))?.section, section, q)
+    assert.ok(hit.sectionSources?.length, q)
+  }
+  assert.equal(find('党的二十大')[0].key, 'congress/cpc-20')
 })

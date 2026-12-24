@@ -3,15 +3,21 @@ id: history-century
 title: 从“全面建成”到宣布完成，中间有哪些节点？
 summary: 从精准扶贫、最后九个贫困县退出，到建党百年大会宣布目标实现，三个时间点怎样衔接？
 sources:
-- {label: 《中国共产党一百年大事记》· 按文中年月查阅, url: "https://www.12371.cn/2021/06/28/ARTI1624828749818652.shtml"}
-- label: 2021 年历史决议 · 第四部分
-  url: https://www.12371.cn/2021/11/16/ARTI1637053281483114.shtml
-- label: 2021 年 7 月 1 日庆祝建党百年大会讲话
-  url: https://www.12371.cn/2021/07/15/ARTI1626341883183248.shtml
-- label: 二十大报告 · 第一、三部分
-  url: https://www.12371.cn/2022/10/25/ARTI1666705047474465.shtml
-- label: 中共第18次全国代表大会资料
-  url: https://cpc.people.com.cn/n1/2022/1017/c443712-32546418.html
+  - label: 《中国共产党一百年大事记》· 按文中年月查阅
+    url: https://www.12371.cn/2021/06/28/ARTI1624828749818652.shtml
+    sections: [目标与时间表, 从精准扶贫到贫困县退出]
+  - label: 2021 年历史决议 · 第四部分
+    url: https://www.12371.cn/2021/11/16/ARTI1637053281483114.shtml
+    sections: [从精准扶贫到贫困县退出, 2021 年的两份材料]
+  - label: 2021 年 7 月 1 日庆祝建党百年大会讲话
+    url: https://www.12371.cn/2021/07/15/ARTI1626341883183248.shtml
+    sections: [2021 年的两份材料]
+  - label: 二十大报告 · 第一、三部分
+    url: https://www.12371.cn/2022/10/25/ARTI1666705047474465.shtml
+    sections: [目标与时间表, 从精准扶贫到贫困县退出]
+  - label: 中共第18次全国代表大会资料
+    url: https://cpc.people.com.cn/n1/2022/1017/c443712-32546418.html
+    sections: [目标与时间表]
 quiz:
   q: 全面建成小康社会的目标年份和百年大会宣布年份分别是哪年？
   a: 目标年份是 2020 年，百年大会在 2021 年举行。
