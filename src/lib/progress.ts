@@ -27,26 +27,6 @@ export function byEntry(data: Record<string, unknown>): Progress {
   return result
 }
 
-export function parseProgress(text: string): Progress {
-  let data: unknown
-  try {
-    data = JSON.parse(text)
-  } catch {
-    throw Error('文件不是有效的 JSON')
-  }
-  if (!data || typeof data !== 'object' || Array.isArray(data))
-    throw Error('记录文件格式不正确')
-  return byEntry(data as Record<string, unknown>)
-}
-
-export function mergeProgress(current: Progress, incoming: Progress): Progress {
-  const merged: Progress = { ...current }
-  for (const [key, record] of Object.entries(byEntry(incoming))) {
-    if (!merged[key] || merged[key].time < record.time) merged[key] = record
-  }
-  return merged
-}
-
 function load(): Progress {
   try {
     const data = JSON.parse(localStorage.getItem(storageKey) || '{}')
@@ -83,8 +63,5 @@ export function useProgress(current?: string) {
   function update(key: string, state: State) {
     write({ ...progress, ...load(), [key]: { time: Date.now(), state } })
   }
-  function merge(incoming: Progress) {
-    return write(mergeProgress(load(), incoming))
-  }
-  return { progress, update, merge, error }
+  return { progress, update, error }
 }

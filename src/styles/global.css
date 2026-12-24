@@ -583,28 +583,6 @@ details a {
   font-weight: 600;
   color: var(--accent);
 }
-.studyActions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 10px;
-  margin: 14px 0 24px;
-  font-size: 0.875rem;
-  color: var(--quiet);
-}
-.studyActions button {
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  padding: 4px 12px;
-  font-size: 0.875rem;
-  background: #fffefa;
-}
-.studyActions button:hover {
-  border-color: var(--accent);
-}
-.studyActions [role='status'] {
-  flex-basis: 100%;
-}
 .record {
   border-top: 1px solid var(--line);
   padding: 19px 0;
