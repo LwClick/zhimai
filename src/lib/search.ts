@@ -29,6 +29,13 @@ export function buildSearchIndex(library: Topic[], base: string): SearchTopic[] 
 
 const aliases = new Map(
   Object.entries({
+    中国共产党的性质: '党的性质',
+    中国共产党的根本宗旨: '根本宗旨',
+    中国共产党人的初心和使命: '初心使命',
+    初心和使命: '初心使命',
+    党的群众路线: '群众路线',
+    '24字社会主义核心价值观': '社会主义核心价值观',
+    社会主义核心价值观24字: '社会主义核心价值观',
     党的宗旨: '根本宗旨',
     党的根本宗旨: '根本宗旨',
     中国共产党的宗旨: '根本宗旨',

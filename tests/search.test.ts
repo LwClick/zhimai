@@ -184,3 +184,41 @@ test('基础知识和会议速查区分历史决议、党章与两份报告', ()
     )
   }
 })
+
+test('性质、宗旨、初心、群众路线与核心价值观分别定位正文并列出对应文献', () => {
+  const charter = 'ARTI1666788342244946.shtml'
+  const resolution = 'ARTI1637053281483114.shtml'
+  const values = ['ARTI1353154601465336_all.shtml', 'ARTI1399975095805631.shtml']
+  for (const [queries, context, sources] of [
+    [['党的性质', '中国共产党的性质'], '工人阶级的先锋队', [charter]],
+    [
+      ['党的宗旨', '中国共产党的根本宗旨', '全心全意为人民服务'],
+      '党章第二条',
+      [charter, resolution],
+    ],
+    [
+      ['初心使命', '初心和使命', '中国共产党人的初心和使命', '党的初心和使命'],
+      '为中国人民谋幸福',
+      [charter, resolution],
+    ],
+    [['群众路线', '党的群众路线'], '历史决议', [charter, resolution]],
+    [
+      ['社会主义核心价值观', '24字社会主义核心价值观', '社会主义核心价值观２４字'],
+      '三组“倡导”',
+      values,
+    ],
+    [['爱国、敬业、诚信、友善'], '诚信', values],
+  ] as const) {
+    for (const q of queries) {
+      const hit = find(q)[0]
+      assert.equal(hit.key, 'basics/basics-purpose', q)
+      assert.match(hit.url, /#p-/)
+      assert.ok(hit.snippet.includes(context), q)
+      assert.deepEqual(
+        hit.sectionSources?.map((s) => s.url.split('/').pop()),
+        sources,
+        q,
+      )
+    }
+  }
+})
