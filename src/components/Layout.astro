@@ -1,5 +1,5 @@
 ---
-import { catalog, base } from '../lib/data'
+import { base } from '../lib/data'
 import '../styles/global.css'
 import Search from './Search'
 const { title, learning = false } = Astro.props
@@ -32,7 +32,7 @@ const { title, learning = false } = Astro.props
             我的学习
           </a>
         </nav>
-        <Search catalog={catalog} client:load />
+        <Search indexUrl={base + 'search.json'} client:load />
         <a
           class="repo"
           href="https://github.com/LwClick/zhimai"

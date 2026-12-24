@@ -75,6 +75,34 @@ const topic = z.strictObject({
     .min(1),
 })
 const md = new MarkdownIt({ html: false }).disable('image')
+// Extract only visible text, after focus selection. Identical excerpts keep the same anchor.
+function renderBody(text: string) {
+  const tokens = md.parse(text, {})
+  const blocks: { id: string; text: string; heading?: boolean }[] = []
+  const counts = new Map<string, number>()
+  for (const [i, token] of tokens.entries()) {
+    let target = token
+    let value = token.content
+    if (token.type === 'inline') {
+      target = tokens[i - 1]
+      // Tight lists suppress their paragraph tags.
+      if (target.hidden) target = tokens[i - 2]
+      value = (token.children ?? [])
+        .map((child) => (child.type.endsWith('break') ? ' ' : child.content))
+        .join('')
+    } else if (token.type !== 'fence' && token.type !== 'code_block') continue
+    value = value.trim()
+    if (!value) continue
+    const key = 'p-' + createHash('sha256').update(value).digest('hex').slice(0, 12)
+    const count = (counts.get(key) ?? 0) + 1
+    counts.set(key, count)
+    const id = count === 1 ? key : key + '-' + count
+    target.attrSet('id', id)
+    blocks.push({ id, text: value, heading: target.type === 'heading_open' || undefined })
+  }
+  return { html: md.renderer.render(tokens, md.options, {}), blocks }
+}
+
 // Use Markdown tokens so fenced examples containing "##" do not split a note.
 function sectionText(body: string, focus: string) {
   const tokens = md.parse(body, {})
@@ -145,7 +173,7 @@ export function compile(notes: Files, topics: Files) {
         label: item.label,
         explore: item.explore,
         quiz: item.quiz || meta.quiz,
-        html: md.render(text),
+        ...renderBody(text),
       }
     })
     if (t.view === 'timeline')

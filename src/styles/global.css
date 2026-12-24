@@ -874,3 +874,51 @@ details a {
     font-size: 14px;
   }
 }
+
+.results {
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+}
+.results p,
+.results details {
+  font-size: 0.875rem;
+  color: var(--quiet);
+}
+.quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 16px 16px;
+}
+.quick button {
+  font-size: 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 4px 10px;
+}
+.hit {
+  border-top: 1px solid var(--line);
+  padding: 5px 0 10px;
+}
+.hit details {
+  margin: 0 16px;
+}
+.hit summary {
+  color: var(--red);
+}
+.hit details a {
+  padding: 5px 0;
+}
+.snippet {
+  margin-top: 4px;
+  font-size: 0.95rem;
+}
+.hit mark {
+  background: #f5e5bd;
+  color: #713620;
+}
+.prose :target {
+  scroll-margin-top: 18vh;
+  background-color: var(--tint);
+  outline: 4px solid var(--tint);
+}
