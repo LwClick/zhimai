@@ -1,7 +1,7 @@
 id: meetings
 title: 重要历史会议
 category: 党史与党建
-summary: 从八七会议到二十届三中全会，按时间查阅十九次会议，了解工作重心的变化，对照三份历史决议。
+summary: 从八七会议到二十届五中全会，按时间查阅二十一次会议，了解工作重心的变化，对照三份历史决议。
 view: timeline
 theme: globe
 cover: microphone
@@ -45,3 +45,7 @@ items:
     label: 十九届六中全会
   - ref: meeting-2024
     label: 二十届三中全会
+  - ref: meeting-2025
+    label: 二十届四中全会
+  - ref: meeting-2026
+    label: 二十届五中全会

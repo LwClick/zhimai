@@ -213,6 +213,8 @@ test('会议时间轴区分同年不同月份，保留会期、地点、出处�
       '2018-02-26',
       '2021-11-08',
       '2024-07-15',
+      '2025-10-20',
+      '2026-10-26',
     ],
   )
   for (const e of entries) {
@@ -240,7 +242,7 @@ test('党史与党建九个专题可按分类查到，每节有自测和出处�
     assert.ok(topic, id)
     for (const entry of topic.entries) {
       assert.ok(entry.sources.length && entry.quiz?.q && entry.quiz.a, entry.id)
-      assert.ok(!entry.html.includes('~'), entry.id)
+      assert.ok(!entry.blocks.some((block) => block.text.includes('~')), entry.id)
     }
   }
   const index = topicsInCategory.find((t) => t.id === 'spirits')!.entries[0]

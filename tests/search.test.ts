@@ -230,7 +230,7 @@ test('党史与党建每节正文都有出处，摘读只显示相同标题下�
       .filter((t) => t.id !== 'charter')
       .flatMap((t) => t.entries.map((e) => [e.id, e] as const)),
   )
-  assert.equal(full.size, 97)
+  assert.equal(full.size, 99)
   for (const t of topics)
     for (const e of t.entries) {
       assert.equal(e.parts.map((p) => p.html).join(''), e.html)
@@ -283,4 +283,63 @@ test('常用简称和数字写法定位正确的章节', () => {
     assert.ok(hit.sectionSources?.length, q)
   }
   assert.equal(find('党的二十大')[0].key, 'congress/cpc-20')
+})
+
+test('补充的知识点可用问句查到原文和分节出处', () => {
+  for (const [q, id] of [
+    ['党的宗旨是什么？', 'basics-purpose'],
+    ['入党誓词', 'basics-join'],
+    ['二十届四中全会', 'meeting-2025'],
+    ['二十届五中全会', 'meeting-2026'],
+  ]) {
+    const hit = find(q)[0]
+    assert.equal(hit.id, id)
+    assert.ok(hit.sectionSources?.length)
+    assert.match(hit.url, /#p-/)
+  }
+  assert.deepEqual(keys('是什么？'), [])
+  assert.ok(find('是什么？').every((hit) => hit.term === '是什么？'))
+})
+
+test('公务员与国家机构每节有出处，常见问法定位到对应段落', () => {
+  const topic = library.find((t) => t.id === 'government')!
+  for (const entry of topic.entries) {
+    assert.ok(entry.quiz, entry.id)
+    for (const part of entry.parts) assert.ok(part.sources.length, part.section)
+  }
+  for (const [q, id, section] of [
+    ['公务员职级', 'civil-ranks', '公务员职级与领导职务'],
+    ['职级和级别的区别', 'civil-ranks', '同一个职级能对应几个级别？'],
+    ['政府有哪些部门？', 'council-agencies', '国务院组成部门有哪些？'],
+    ['人口普查', 'council-agencies', '中央预算和人口普查分别找谁？'],
+    ['现任国务院总理是谁？', 'office-records', '国务院总理是谁？'],
+    ['现任财政部长是谁？', 'office-records', '财政部部长是谁？'],
+    ['历届国家主席', 'state-offices', '历任国家主席'],
+    ['历任总理', 'state-offices', '历任国务院总理'],
+    ['地方政府', 'local-government', '地方政府分哪几级？'],
+    ['街道办事处', 'local-government', '乡镇和街道是什么关系？'],
+    ['党政机关', 'party-state-bodies', '五类机构各是什么性质？'],
+    ['人大和政府的关系', 'party-state-bodies', '人大和政府是什么关系？'],
+    ['政协', 'party-state-bodies', '政协和人大、政府有什么不同？'],
+    ['纪委监委', 'party-state-bodies', '纪委监委为什么合署办公？'],
+    ['合署办公', 'party-state-bodies', '纪委监委为什么合署办公？'],
+    ['全国人大常委会委员长', 'state-leadership-history', '历届全国人大常委会委员长'],
+    ['全国政协主席', 'state-leadership-history', '历届全国政协主席'],
+    ['国家监委主任', 'state-leadership-history', '国家监委主任从 2018 年算起'],
+    ['国务院部长', 'council-heads', '26 个组成部门与现任负责人'],
+    ['现任部长是谁', 'council-heads', '26 个组成部门与现任负责人'],
+    ['公务员录用', 'civil-service-entry', '录用要经过哪些环节？'],
+    ['公务员考试', 'civil-service-entry', '哪些职位要考试录用？'],
+    ['公务员晋升', 'civil-service-entry', '领导职务和职级怎么晋升？'],
+    ['公务员调任', 'civil-service-entry', '调任、转任和挂职有什么区别？'],
+    ['公务员考核', 'civil-service-exit', '年度考核分哪几个等次？'],
+    ['公务员辞退', 'civil-service-exit', '辞退和不得辞退'],
+    ['公务员退休', 'civil-service-exit', '退休和提前退休'],
+    ['公务员申诉', 'civil-service-exit', '对人事处理不服怎么办？'],
+  ]) {
+    const hit = find(q)[0]
+    assert.equal(hit?.id, id, q)
+    assert.equal(hit.blocks?.find((b) => hit.url.endsWith('#' + b.id))?.section, section, q)
+    assert.ok(hit.sectionSources?.length, q)
+  }
 })

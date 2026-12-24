@@ -11,4 +11,5 @@ export const covers = [
   'ginkgo',
   'archive',
   'microphone',
+  'colonnade',
 ] as const
